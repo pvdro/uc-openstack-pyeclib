@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bab6814e_b5d511e6",
+        "filename": "ChangeLog",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2016-05-26T17:51:23Z",
+      "side": 1,
+      "message": "nit: s/spurrious/spurious/",
+      "range": {
+        "startLine": 4,
+        "startChar": 13,
+        "endLine": 4,
+        "endChar": 22
+      },
+      "revId": "fa05588d923131578fda1a1b27a041baa431978e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
