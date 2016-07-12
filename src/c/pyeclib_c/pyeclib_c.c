@@ -395,7 +395,11 @@ pyeclib_c_get_segment_info(PyObject *self, PyObject *args)
      * This will retrieve fragment_size calculated by liberasurecode with
      * specified backend.
      */
-    fragment_size = liberasurecode_get_fragment_size(pyeclib_handle->ec_desc, data_len);
+
+    if(liberasurecode_get_fragment_size(pyeclib_handle->ec_desc, data_len, &fragment_size)!=0){
+        pyeclib_c_seterr(-ENOMEM, "pyeclib_c_get_segment_info ERROR: ");
+	return NULL;
+    }
 
     /* Segment size is the user-provided segment size */
     segment_size = data_len;
@@ -407,7 +411,10 @@ pyeclib_c_get_segment_info(PyObject *self, PyObject *args)
      * the minimum segment size.
      */
 
-    fragment_size = liberasurecode_get_fragment_size(pyeclib_handle->ec_desc, segment_size);
+    if(liberasurecode_get_fragment_size(pyeclib_handle->ec_desc, segment_size, &fragment_size)!=0){
+        pyeclib_c_seterr(-ENOMEM, "pyeclib_c_get_segment_info ERROR: ");
+	return NULL;
+    }
 
     last_segment_size = data_len - (segment_size * (num_segments - 1)); 
 
@@ -423,7 +430,10 @@ pyeclib_c_get_segment_info(PyObject *self, PyObject *args)
       last_segment_size = last_segment_size + segment_size;
     } 
     
-    last_fragment_size = liberasurecode_get_fragment_size(pyeclib_handle->ec_desc, last_segment_size);
+    if(liberasurecode_get_fragment_size(pyeclib_handle->ec_desc, last_segment_size, &last_fragment_size)!=0){
+        pyeclib_c_seterr(-ENOMEM, "pyeclib_c_get_segment_info ERROR: ");
+	return NULL;
+    }
   }
 
   /* Add header to fragment sizes */
