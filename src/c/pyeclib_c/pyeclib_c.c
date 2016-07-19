@@ -452,14 +452,57 @@ pyeclib_c_get_segment_info(PyObject *self, PyObject *args)
   if (NULL == ret_dict) {
     pyeclib_c_seterr(-ENOMEM, "pyeclib_c_get_segment_info ERROR: ");
   } else {
-    PyDict_SetItem(ret_dict, PyString_FromString("segment_size\0"), PyInt_FromLong(segment_size));
-    PyDict_SetItem(ret_dict, PyString_FromString("last_segment_size\0"), PyInt_FromLong(last_segment_size));
-    PyDict_SetItem(ret_dict, PyString_FromString("fragment_size\0"), PyInt_FromLong(fragment_size));
-    PyDict_SetItem(ret_dict, PyString_FromString("last_fragment_size\0"), PyInt_FromLong(last_fragment_size));
-    PyDict_SetItem(ret_dict, PyString_FromString("num_segments\0"), PyInt_FromLong(num_segments));
+    // TODO: NULL handling for each item
+    PyObject *segment_size_key = PyString_FromString("segment_size\0");
+    PyObject *segment_size_value = PyInt_FromLong(segment_size);
+    PyObject *last_segment_size_key = PyString_FromString("last_segment_size\0");
+    PyObject *last_segment_size_value = PyInt_FromLong(last_segment_size);
+    PyObject *fragment_size_key = PyString_FromString("fragment_size\0");
+    PyObject *fragment_size_value = PyInt_FromLong(fragment_size);
+    PyObject *last_fragment_size_key = PyString_FromString("last_fragment_size\0");
+    PyObject *last_fragment_size_value = PyInt_FromLong(last_fragment_size);
+    PyObject *num_segments_key = PyString_FromString("num_segments\0");
+    PyObject *num_segments_value = PyInt_FromLong(num_segments);
+
+    if(PyDict_SetItem(ret_dict, segment_size_key, segment_size_value)){
+        pyeclib_c_seterr(-ENOMEM, "pyeclib_c_get_segment_info ERROR: ");
+        ret_dict = NULL;
+	goto exit;
+    }
+
+    if(PyDict_SetItem(ret_dict, last_segment_size_key, last_segment_size_value)){
+        pyeclib_c_seterr(-ENOMEM, "pyeclib_c_get_segment_info ERROR: ");
+        ret_dict = NULL;
+	goto exit;
+    }
+    if(PyDict_SetItem(ret_dict, fragment_size_key, fragment_size_value)){
+        pyeclib_c_seterr(-ENOMEM, "pyeclib_c_get_segment_info ERROR: ");
+        ret_dict = NULL;
+	goto exit;
+    }
+    if(PyDict_SetItem(ret_dict, last_fragment_size_key, last_fragment_size_value)){
+        pyeclib_c_seterr(-ENOMEM, "pyeclib_c_get_segment_info ERROR: ");
+        ret_dict = NULL;
+	goto exit;
+    }
+    if(PyDict_SetItem(ret_dict, num_segments_key, num_segments_value)){
+        pyeclib_c_seterr(-ENOMEM, "pyeclib_c_get_segment_info ERROR: ");
+        ret_dict = NULL;
+	goto exit;
+    }
+    Py_DECREF(segment_size_key);
+    Py_DECREF(segment_size_value);
+    Py_DECREF(last_segment_size_key);
+    Py_DECREF(last_segment_size_value);
+    Py_DECREF(fragment_size_key);
+    Py_DECREF(fragment_size_value);
+    Py_DECREF(last_fragment_size_key);
+    Py_DECREF(last_fragment_size_value);
+    Py_DECREF(num_segments_key);
+    Py_DECREF(num_segments_value);
   }
-  
-  return ret_dict;
+exit:
+    return ret_dict;
 }
 
 
