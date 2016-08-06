@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bacf61ea_2bf08166",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 8433
+      },
+      "writtenOn": "2016-08-06T16:34:59Z",
+      "side": 1,
+      "message": "Is it still possible to leak when there is an error?  That is, should we try to decrement the refcnt if key/value is not NULL?",
+      "revId": "e60cdd220f811670d89dfc27011e81949c369e8f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
