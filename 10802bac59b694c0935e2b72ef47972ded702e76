@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ac969e8_6649eed0",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 17363
+      },
+      "writtenOn": "2016-08-12T21:13:02Z",
+      "side": 1,
+      "message": "I think it\u0027s reasonable to have a versioned dependency on liberasurecode. I would prefer pyeclib to throw an exception if an incompatible version is loaded and packaging can ensure that the situation does not arise. This particular bit of backwards compatibility is not a huge deal, but I don\u0027t think it\u0027s necessary. What are others opinions on this?",
+      "revId": "10802bac59b694c0935e2b72ef47972ded702e76",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ac969e8_6620cef8",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 17363
+      },
+      "writtenOn": "2016-08-12T21:13:02Z",
+      "side": 1,
+      "message": "We should codify the minimum version and do a comparison check.",
+      "revId": "10802bac59b694c0935e2b72ef47972ded702e76",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
