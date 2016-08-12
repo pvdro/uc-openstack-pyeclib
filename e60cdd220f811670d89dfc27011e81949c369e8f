@@ -16,6 +16,24 @@
       "revId": "e60cdd220f811670d89dfc27011e81949c369e8f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad45d7e_9ce60342",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-08-12T02:42:17Z",
+      "side": 1,
+      "message": "I don\u0027t think there is possible leak in error case because this block will be back to \"exit\" statement (See line 507) and all key/value pairs\u0027 refcnt in the dict will be Py_XDECREF\u0027ed.\n\nDoes it make you sense?",
+      "parentUuid": "bacf61ea_2bf08166",
+      "revId": "e60cdd220f811670d89dfc27011e81949c369e8f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
