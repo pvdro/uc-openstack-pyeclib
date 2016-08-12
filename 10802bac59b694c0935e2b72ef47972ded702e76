@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7ac969e8_95036e0d",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-08-12T23:33:24Z",
+      "side": 1,
+      "message": "It may be good idea to raise Exception instead of backward compatibility *in the future* but I believe we need this right now.\n\nThe biggest reason I think so is that packaging repository is still using older version liberasurecode. i.e. bindep (liberasurecode-dev[dpkg], liberasurecode-devel[rpm])cannot install the newest liberasurecode supports check_backend_available.\n\nThis makes us hard to setup gate job unless we make the install script from source for liberasurecode. If we do so, probably this one also will be unnecessary.\n\nI think, this can be a tentative way until package repo updated so the procedure orders are:\n\n1. merge this as is (i.e. backward compatible)\n2. liberasurecode-dev, liberasurecode-devel updated in package repo\n3. change backward compatibility to raise Exception if older liberasurecode loaded\n\nThought?",
+      "parentUuid": "7ac969e8_6649eed0",
+      "revId": "10802bac59b694c0935e2b72ef47972ded702e76",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ac969e8_6620cef8",
         "filename": "pyeclib/ec_iface.py",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-12T21:13:02Z",
       "side": 1,
       "message": "We should codify the minimum version and do a comparison check.",
+      "revId": "10802bac59b694c0935e2b72ef47972ded702e76",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ac969e8_d5e16600",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-08-12T23:33:24Z",
+      "side": 1,
+      "message": "If we raise an exception when a module defined variable assigned, all time we import the module, we will get the error. i.e. we cannot use the module anymore with incompatible liberasurecode. That might be fair but it cannot make us to pass the gate job (i.e. unit test which import this module will get errors) forever until package repo is updated.",
+      "parentUuid": "7ac969e8_6620cef8",
       "revId": "10802bac59b694c0935e2b72ef47972ded702e76",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
