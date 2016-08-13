@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7ac969e8_60c54e5a",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 17363
+      },
+      "writtenOn": "2016-08-13T00:05:57Z",
+      "side": 1,
+      "message": "Makes sense. I did not know about the gate job situation. I think we should re move this code before the next iteration of pyeclib, but it\u0027s fine to get the gate job to pass.",
+      "parentUuid": "7ac969e8_95036e0d",
+      "revId": "10802bac59b694c0935e2b72ef47972ded702e76",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ac969e8_6620cef8",
         "filename": "pyeclib/ec_iface.py",
         "patchSetId": 5
