@@ -232,6 +232,12 @@ Quick Start
     * liberasurecode v1.2.0 or greater [3]
     * Erasure code backend libraries, gf-complete and Jerasure [1],[2], ISA-L [4] etc
 
+    An example for ubuntu to install dependency packages:
+      $ sudo apt-get install python-dev python-pip
+      $ sudo pip install -U bindep
+      $ sudo bindep -f bindep.txt
+      $ sudo pip install -U -r test-requirement.txt
+
   Install PyECLib::
 
     $ sudo python setup.py install
