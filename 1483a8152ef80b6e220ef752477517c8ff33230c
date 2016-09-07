@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a89bdaa_eca29298",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 7485
+      },
+      "writtenOn": "2016-09-07T05:29:37Z",
+      "side": 1,
+      "message": "Minor nit.  Can you format these with spaces after if, and before { as:\n\n   if (min_segment_size \u003c 0) {",
+      "revId": "1483a8152ef80b6e220ef752477517c8ff33230c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
