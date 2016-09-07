@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a89bdaa_bb60c202",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 7485
+      },
+      "writtenOn": "2016-09-07T03:31:08Z",
+      "side": 1,
+      "message": "Remove.",
+      "revId": "7cd8e04cc865193115183c153ff07ae7234cb44a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
