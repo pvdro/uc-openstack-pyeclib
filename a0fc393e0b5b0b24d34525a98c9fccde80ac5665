@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a89bdaa_4e961640",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 7485
+      },
+      "writtenOn": "2016-09-07T03:52:34Z",
+      "side": 1,
+      "message": "s/Ivalid/Invalid",
+      "range": {
+        "startLine": 120,
+        "startChar": 37,
+        "endLine": 120,
+        "endChar": 43
+      },
+      "revId": "a0fc393e0b5b0b24d34525a98c9fccde80ac5665",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a89bdaa_2e91d247",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 7485
+      },
+      "writtenOn": "2016-09-07T03:52:34Z",
+      "side": 1,
+      "message": "s/Ivalid/Invalid",
+      "range": {
+        "startLine": 119,
+        "startChar": 30,
+        "endLine": 119,
+        "endChar": 36
+      },
+      "revId": "a0fc393e0b5b0b24d34525a98c9fccde80ac5665",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
