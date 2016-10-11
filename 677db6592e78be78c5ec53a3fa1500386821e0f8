@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6399be_04ae052e",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-10-11T23:23:59Z",
+      "side": 1,
+      "message": "So the idea is that \n\nimport_class(\"pyeclib.ec_iface\", \"ECBooBerries\")\n\n... would fail and it\u0027s better to return a null pointer to indicate the error",
+      "revId": "677db6592e78be78c5ec53a3fa1500386821e0f8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_c4408d59",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-10-11T23:23:59Z",
+      "side": 1,
+      "message": "is this the bit that segfaults when s is NULL?",
+      "revId": "677db6592e78be78c5ec53a3fa1500386821e0f8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_447f1daa",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-10-11T23:23:59Z",
+      "side": 1,
+      "message": "and then this is just to check if getting the \"error object\" failed?",
+      "revId": "677db6592e78be78c5ec53a3fa1500386821e0f8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_644a6185",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-10-11T23:23:59Z",
+      "side": 1,
+      "message": "already did what where now?",
+      "revId": "677db6592e78be78c5ec53a3fa1500386821e0f8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
