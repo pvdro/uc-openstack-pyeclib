@@ -90,6 +90,9 @@ static PyObject * pyeclib_c_liberasurecode_version(PyObject *self, PyObject *arg
 static PyObject *import_class(const char *module, const char *cls)
 {
     PyObject *s = PyImport_ImportModule(module);
+    if (s == NULL) {
+        return NULL;
+    }
     return (PyObject *) PyObject_GetAttrString(s, cls);
 }
 
@@ -187,8 +190,12 @@ pyeclib_c_seterr(int ret, const char * prefix)
             strcat(err, "Unknown error");
             break;
     }
-    strcat(err, ". Please inspect syslog for liberasurecode error report.");
-    PyErr_SetString(eo, err);
+    if (eo) {
+      strcat(err, ". Please inspect syslog for liberasurecode error report.");
+      PyErr_SetString(eo, err);
+    }
+    /* else, error occurred and PyImport_ImportModule or PyObject_GetAttrString
+     * already called PyErr_SetString */
 }
 
 static int stderr_fd;
