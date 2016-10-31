@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "fa6399be_3f3236f2",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2016-10-31T21:18:25Z",
+      "side": 1,
+      "message": "Yup, was getting something like\n\n #0  0x00000000004dedb1 in PyObject_GetAttrString ()\n #1  0x00007ffff4bb7dbb in import_class (cls\u003d0x7ffff4bb99be \"ECInvalidParameter\",\n     module\u003d0x7ffff4bb9930 \"pyeclib.ec_iface\") at src/c/pyeclib_c/pyeclib_c.c:93\n #2  pyeclib_c_seterr (ret\u003dret@entry\u003d-206,\n     prefix\u003dprefix@entry\u003d0x7ffff4bb9a4b \"pyeclib_c_encode ERROR: \")\n     at src/c/pyeclib_c/pyeclib_c.c:165\n #3  0x00007ffff4bb9669 in pyeclib_c_encode (self\u003d\u003coptimized out\u003e, args\u003d\u003coptimized out\u003e)\n     at src/c/pyeclib_c/pyeclib_c.c:536\n\n(only the line numbers are all messed up, \u0027cause I was working on something else)\n\nStill not entirely sure why that happened, though. pyeclib.ec_iface should totally be importable and expose ECInvalidParameter. And `tox -e py35` works fine against master; this only came up because my tests in https://review.openstack.org/#/c/385185/1/test/test_pyeclib_api.py were originally using native strings.",
+      "parentUuid": "fa6399be_c4408d59",
+      "revId": "677db6592e78be78c5ec53a3fa1500386821e0f8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa6399be_447f1daa",
         "filename": "src/c/pyeclib_c/pyeclib_c.c",
         "patchSetId": 1
@@ -64,6 +82,24 @@
       "writtenOn": "2016-10-11T23:23:59Z",
       "side": 1,
       "message": "already did what where now?",
+      "revId": "677db6592e78be78c5ec53a3fa1500386821e0f8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_1f4c926f",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2016-10-31T21:18:25Z",
+      "side": 1,
+      "message": "\"we\" isn\u0027t actually correct now; it was for a bit while I was poking around, but then I realized PyImport_ImportModule and PyObject_GetAttrString would take care of it for me.",
+      "parentUuid": "fa6399be_644a6185",
       "revId": "677db6592e78be78c5ec53a3fa1500386821e0f8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
