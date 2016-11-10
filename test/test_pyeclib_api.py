@@ -154,8 +154,8 @@ class TestPyECLibDriver(unittest.TestCase):
                     _m = 5
                 driver = ECDriver(k=10, m=_m, ec_type=_type, validate=True)
                 available_ec_types.append(_type)
-            except Exception as e:
-                # ignore any errors, assume backend not available
+            except ECBackendNotSupported as e:
+                # ignore ECBackendNotSupported, assume backend not available
                 continue
         self.assertEqual(available_ec_types, VALID_EC_TYPES)
 

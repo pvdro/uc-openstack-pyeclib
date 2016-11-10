@@ -31,9 +31,12 @@
 #include <bytesobject.h>
 #include <liberasurecode/erasurecode.h>
 
+
 #if ( LIBERASURECODE_VERSION < _VERSION(1,1,0) )
 #include <liberasurecode/erasurecode_helpers.h>
 #endif
+
+#define COMPATIBLE_LIBERASURECODE_VERSION _VERSION(1,3,1)
 
 /* Compat layer for python <= 2.6 */
 #include "capsulethunk.h"
@@ -181,6 +184,21 @@ pyeclib_c_seterr(int ret, const char * prefix)
                               "ECOutOfMemory");
             strcat(err, "Out of memory");
             break;
+	case -ELIBERASURECODE_INCOMPATIBLE:
+            eo = import_class("pyeclib.ec_iface",
+                              "ECIncompatibleLiberasurecode");
+            strcat(err, "Older incompatible backend found. ");
+            // extract the version number to be readable
+            int major = COMPATIBLE_LIBERASURECODE_VERSION >> 16;
+            int minor = (COMPATIBLE_LIBERASURECODE_VERSION - (major << 16)) >> 8;
+            int rev = (COMPATIBLE_LIBERASURECODE_VERSION - (major << 16) - (minor << 8));
+            char version_str[10];
+            sprintf(version_str, ">=%d.%d.%d", major, minor, rev);
+
+            // append version info and "required" word
+            strcat(err, version_str);
+            strcat(err, " required");
+            break;
         default:
             eo = import_class("pyeclib.ec_iface",
                               "ECDriverError");
@@ -229,6 +247,21 @@ static void restore_stderr(void)
 static PyObject *
 pyeclib_c_init(PyObject *self, PyObject *args)
 {
+
+#if ( LIBERASURECODE_VERSION < COMPATIBLE_LIBERASURECODE_VERSION )
+  // FIXME: Right now we don't have a way to know the on-load
+  //        libeasurecode version so check the version from
+  //        erasurecode_version.h via macro defined at building
+  //        python - c binding. In the future, an API like
+  //        get_liberasurecode_version available, it would be
+  //        great to use for comparing the actual so object
+  //        version with COMPATIBLE_LIBERASURECODE_VERSION.
+  //        Or perhaps liberasurecode-dev >= 1.3.1 in bindep.txt
+  //        could be a solution for this after packagers support
+  //        the version.
+  pyeclib_c_seterr(-ELIBERASURECODE_INCOMPATIBLE, "pyeclib_c_init ERROR: ");
+  return NULL;
+#endif
   pyeclib_t *pyeclib_handle = NULL;
   PyObject *pyeclib_obj_handle = NULL;
   int k, m, hd = 0, validate = 0;

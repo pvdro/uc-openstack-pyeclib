@@ -27,34 +27,17 @@ from .enum import unique
 from .utils import create_instance
 from .utils import positive_int_value
 from pyeclib_c import get_liberasurecode_version
+from pyeclib_c import check_backend_available as c_check_backend_available
 
 
 def check_backend_available(backend_name):
-    try:
-        from pyeclib_c import check_backend_available
-
-        if backend_name.startswith('flat_xor_hd'):
-            int_type = PyECLib_EC_Types.get_by_name('flat_xor_hd')
-        else:
-            int_type = PyECLib_EC_Types.get_by_name(backend_name)
-        if not int_type:
-            return False
-        return check_backend_available(int_type.value)
-    except ImportError:
-        # check_backend_available has been supported since
-        # liberasurecode>=1.2.0 so we need to define the func for older
-        # liberasurecode version
-
-        # select available k, m values
-        if backend_name.startswith('flat_xor_hd'):
-            k, m = (10, 5)
-        else:
-            k, m = (10, 4)
-        try:
-            driver = ECDriver(ec_type=backend_name, k=k, m=m)
-        except ECDriverError:
-            return False
-        return True
+    if backend_name.startswith('flat_xor_hd'):
+        int_type = PyECLib_EC_Types.get_by_name('flat_xor_hd')
+    else:
+        int_type = PyECLib_EC_Types.get_by_name(backend_name)
+    if not int_type:
+        return False
+    return c_check_backend_available(int_type.value)
 
 
 def PyECLibVersion(z, y, x):
@@ -493,6 +476,11 @@ class ECInsufficientFragments(ECDriverError):
 
 # Out of memory
 class ECOutOfMemory(ECDriverError):
+    pass
+
+
+# Incompatible liberasurecode shared object (.so)
+class ECIncompatibleLiberasurecode(ECDriverError):
     pass
 
 
