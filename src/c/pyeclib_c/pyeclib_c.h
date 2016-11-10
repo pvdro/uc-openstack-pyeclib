@@ -41,3 +41,5 @@ typedef struct pyeclib_s
 
 #endif
 
+/* TODO: consider the best number for this */
+#define ELIBERASURECODE_INCOMPATIBLE		300

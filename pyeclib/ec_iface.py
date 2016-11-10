@@ -496,6 +496,11 @@ class ECOutOfMemory(ECDriverError):
     pass
 
 
+# Incompatible liberasurecode shared object (.so)
+class ECIncompatibleLiberasurecode(ECDriverError):
+    pass
+
+
 # PyECLib helper for "available" EC types
 ALL_EC_TYPES = [
     'jerasure_rs_vand',
