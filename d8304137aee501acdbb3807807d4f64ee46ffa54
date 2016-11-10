@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a629dbe_ed3eff26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2016-11-10T00:32:42Z",
+      "side": 1,
+      "message": "This might be worth adding as a comment in the test itself.",
+      "range": {
+        "startLine": 21,
+        "startChar": 59,
+        "endLine": 23,
+        "endChar": 65
+      },
+      "revId": "d8304137aee501acdbb3807807d4f64ee46ffa54",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_8d8023f9",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2016-11-10T00:32:42Z",
+      "side": 1,
+      "message": "Is it worth having something more like\n\n \u0027\u0027.join(random.choose(string.letters) for x in xrange(1024 ** 2))\n\n? Or even\n\n os.urandom(1024 ** 2)\n\n? I wonder whether we might miss some decode errors by using such a regular test pattern.",
+      "revId": "d8304137aee501acdbb3807807d4f64ee46ffa54",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_edcd1f86",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2016-11-10T00:32:42Z",
+      "side": 1,
+      "message": "Why do we only do it for Reed-Solomon?\n\nI guess because it fails for flat_xor_hd: 3 -- but how about we just skip that one? flat_xor_hd_4 and shss seem to pass.",
+      "revId": "d8304137aee501acdbb3807807d4f64ee46ffa54",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_2da9d77b",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2016-11-10T00:32:42Z",
+      "side": 1,
+      "message": "Worth having m/k in the assertion message?\n\nHow about we go add a __repr__ to ECDriver and then make it more like\n\n \"assertion fail in decode %r from:%s\" % (\n     pyeclib_driver, list(check_frags_dict))",
+      "revId": "d8304137aee501acdbb3807807d4f64ee46ffa54",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
