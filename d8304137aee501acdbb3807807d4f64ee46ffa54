@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a629dbe_c37f42de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-11-10T09:03:07Z",
+      "side": 1,
+      "message": "OK, do that.",
+      "parentUuid": "9a629dbe_ed3eff26",
+      "range": {
+        "startLine": 21,
+        "startChar": 59,
+        "endLine": 23,
+        "endChar": 65
+      },
+      "revId": "d8304137aee501acdbb3807807d4f64ee46ffa54",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a629dbe_8d8023f9",
         "filename": "test/test_pyeclib_api.py",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2016-11-10T00:32:42Z",
       "side": 1,
       "message": "Is it worth having something more like\n\n \u0027\u0027.join(random.choose(string.letters) for x in xrange(1024 ** 2))\n\n? Or even\n\n os.urandom(1024 ** 2)\n\n? I wonder whether we might miss some decode errors by using such a regular test pattern.",
+      "revId": "d8304137aee501acdbb3807807d4f64ee46ffa54",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_664764bc",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-11-10T09:03:07Z",
+      "side": 1,
+      "message": "Sure. Random string sounds better. It might be worth to run a few times? Do we make it in follow-up?",
+      "parentUuid": "9a629dbe_8d8023f9",
       "revId": "d8304137aee501acdbb3807807d4f64ee46ffa54",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "9a629dbe_06122809",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-11-10T09:03:07Z",
+      "side": 1,
+      "message": "I don\u0027t think flat_xor_hd_4 can work. But it comes from my lazy work, exactly. Basically this greedy test is designed to run with k fragments. However, xor code can take m parity more than hd param. that means, in flat_xor world, IIRC, \n\nAt least:\nm \u003e hd \u0026\u0026 k + m - hd required to ensure to decode\n\nfeeding only k fragments may/or not be decode-able.\n\nIf you prefer to decipher the decode-able patterns from [1], that\u0027s great you can add the tests here :-)\n\nSpeaking of shss, hmm... i didn\u0027t think it\u0027s urgent because the users are only us, right now. My priority at that time was for doing this for jerasure_rs_xxxx, isa_l_rs_xxx, liberasurecode_rs_vand which can be choosed frequently due to OSS. However, turn to my thought, perhaps,\n\n if \u0027flat_xor\u0027 in str(pyeclib_driver.ec_type):\n    continue\n\ncould be better?\n\n1: https://github.com/openstack/liberasurecode/blob/master/include/xor_codes/xor_hd_code_defs.h",
+      "parentUuid": "9a629dbe_edcd1f86",
+      "revId": "d8304137aee501acdbb3807807d4f64ee46ffa54",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a629dbe_2da9d77b",
         "filename": "test/test_pyeclib_api.py",
         "patchSetId": 1
@@ -70,6 +130,24 @@
       "writtenOn": "2016-11-10T00:32:42Z",
       "side": 1,
       "message": "Worth having m/k in the assertion message?\n\nHow about we go add a __repr__ to ECDriver and then make it more like\n\n \"assertion fail in decode %r from:%s\" % (\n     pyeclib_driver, list(check_frags_dict))",
+      "revId": "d8304137aee501acdbb3807807d4f64ee46ffa54",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_26facc75",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-11-10T09:03:07Z",
+      "side": 1,
+      "message": "Good idea but i\u0027d like to pend the __repr__ change into follow-up because that needs more changes and another tests.\n\nSimply I\u0027d like to add the k/m values like L539. Is that ok for you?",
+      "parentUuid": "9a629dbe_2da9d77b",
       "revId": "d8304137aee501acdbb3807807d4f64ee46ffa54",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
