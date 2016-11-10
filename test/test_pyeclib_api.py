@@ -36,6 +36,7 @@ from pyeclib.ec_iface import ECDriver
 from pyeclib.ec_iface import ECDriverError
 from pyeclib.ec_iface import ECInsufficientFragments
 from pyeclib.ec_iface import ECInvalidFragmentMetadata
+from pyeclib.ec_iface import ECBackendInstanceNotAvailable
 from pyeclib.ec_iface import PyECLib_EC_Types
 from pyeclib.ec_iface import ALL_EC_TYPES
 from pyeclib.ec_iface import VALID_EC_TYPES
@@ -156,9 +157,10 @@ class TestPyECLibDriver(unittest.TestCase):
                     _m = 5
                 ECDriver(k=10, m=_m, ec_type=_type, validate=True)
                 available_ec_types.append(_type)
-            except Exception:
-                # ignore any errors, assume backend not available
-                pass
+            except ECBackendInstanceNotAvailable:
+                # ignore ECBackendInstanceNotAvailable, assume backend not
+                # available
+                continue
         self.assertEqual(available_ec_types, VALID_EC_TYPES)
 
     def test_valid_algo(self):

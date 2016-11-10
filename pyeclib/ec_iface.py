@@ -27,6 +27,7 @@ from .enum import unique
 from .utils import create_instance
 from .utils import positive_int_value
 from pyeclib_c import get_liberasurecode_version
+from pyeclib_c import check_backend_available as c_check_backend_available
 
 import logging
 from logging.handlers import SysLogHandler
@@ -36,31 +37,13 @@ logger.addHandler(syslog_handler)
 
 
 def check_backend_available(backend_name):
-    try:
-        from pyeclib_c import check_backend_available
-
-        if backend_name.startswith('flat_xor_hd'):
-            int_type = PyECLib_EC_Types.get_by_name('flat_xor_hd')
-        else:
-            int_type = PyECLib_EC_Types.get_by_name(backend_name)
-        if not int_type:
-            return False
-        return check_backend_available(int_type.value)
-    except ImportError:
-        # check_backend_available has been supported since
-        # liberasurecode>=1.2.0 so we need to define the func for older
-        # liberasurecode version
-
-        # select available k, m values
-        if backend_name.startswith('flat_xor_hd'):
-            k, m = (10, 5)
-        else:
-            k, m = (10, 4)
-        try:
-            driver = ECDriver(ec_type=backend_name, k=k, m=m)
-        except ECDriverError:
-            return False
-        return True
+    if backend_name.startswith('flat_xor_hd'):
+        int_type = PyECLib_EC_Types.get_by_name('flat_xor_hd')
+    else:
+        int_type = PyECLib_EC_Types.get_by_name(backend_name)
+    if not int_type:
+        return False
+    return c_check_backend_available(int_type.value)
 
 
 def PyECLibVersion(z, y, x):
@@ -510,6 +493,11 @@ class ECOutOfMemory(ECDriverError):
     pass
 
 
+# Incompatible liberasurecode shared object (.so)
+class ECIncompatibleLiberasurecode(ECDriverError):
+    pass
+
+
 # PyECLib helper for "available" EC types
 ALL_EC_TYPES = [
     'jerasure_rs_vand',
@@ -535,6 +523,11 @@ VALID_EC_TYPES = _PyECLibValidECTypes()
 
 def _liberasurecode_version():
     version_int = get_liberasurecode_version()
+    # liberasurecode < 1.3.1 is incompatible
+    required_version = ((1 << 16) + (3 << 8) + 1)
+    if version_int < required_version:
+        raise ECIncompatibleLiberasurecode(
+            'Incompatible liberasurecode version found; 1.3.1 >= required')
     version_hex_str = hex(version_int)
     version_hex_str = version_hex_str.lstrip('0x')
     major = str(int(version_hex_str[-6:-4]))
