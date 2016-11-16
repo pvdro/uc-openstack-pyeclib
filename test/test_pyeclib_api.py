@@ -21,6 +21,7 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
 # THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+import os
 import random
 from string import ascii_letters, ascii_uppercase, digits
 import sys
@@ -511,39 +512,40 @@ class TestPyECLibDriver(unittest.TestCase):
                             last_fragment_size == len(
                                 encoded_fragments[0]))
 
-    def test_rs_greedy_decode_reconstruct_combination(self):
+    def test_greedy_decode_reconstruct_combination(self):
         # the testing spec defined at get_pyeclib_testspec() method
         # and if you want to test either other parameters or backends,
         # you can add the spec you want to test there.
         pyeclib_drivers = self.get_pyeclib_testspec()
-        orig_data = 'a' * 1024 * 1024
+        orig_data = os.urandom(1024 ** 2)
         for pyeclib_driver in pyeclib_drivers:
-            if 'rs' not in str(pyeclib_driver.ec_type):
-                continue
             encoded = pyeclib_driver.encode(orig_data)
             # make all fragment like (index, frag_data) format to feed
             # to combinations
             frags = [(i, frag) for i, frag in enumerate(encoded)]
 
-            for check_frags in combinations(frags, pyeclib_driver.k):
-                check_frags_dict = dict(check_frags)
-                decoded = pyeclib_driver.decode(check_frags_dict.values())
+            if pyeclib_driver.ec_type == PyECLib_EC_Types.flat_xor_hd:
+                # flat_xord_hd is guaranteed to work with 2 or 3 failures
+                tolerable_failures = pyeclib_driver.hd - 1
+            else:
+                # ... while others can tolerate more
+                tolerable_failures = pyeclib_driver.m
+
+            for holes in combinations(frags, tolerable_failures):
+                indexes, check_frags = zip(*(pair for pair in frags
+                                             if pair not in holes))
+                decoded = pyeclib_driver.decode(check_frags)
                 self.assertEqual(
                     orig_data, decoded,
-                    "assertion fail in decode %s %s+%s from:%s" %
-                    (pyeclib_driver.ec_type, pyeclib_driver.k,
-                     pyeclib_driver.m, list(check_frags_dict)))
-                holes = [index for index in range(pyeclib_driver.k) if
-                         index not in check_frags_dict]
-                for hole in holes:
+                    "assertion fail in decode %s from:%s" %
+                    (pyeclib_driver, indexes))
+                for hole, frag in holes:
                     reconed = pyeclib_driver.reconstruct(
-                        check_frags_dict.values(), [hole])[0]
+                        check_frags, [hole])[0]
                     self.assertEqual(
-                        encoded[hole], reconed,
-                        "assertion fail in reconstruct %s %s+%s target:%s "
-                        "from:%s" % (pyeclib_driver.ec_type, pyeclib_driver.k,
-                                     pyeclib_driver.m, hole,
-                                     list(check_frags_dict)))
+                        frag, reconed,
+                        "assertion fail in reconstruct %s target:%s "
+                        "from:%s" % (pyeclib_driver, hole, indexes))
 
     def test_rs(self):
         pyeclib_drivers = self.get_pyeclib_testspec()
@@ -668,6 +670,18 @@ class TestPyECLibDriver(unittest.TestCase):
         self.assertEqual(usage, resource.getrusage(resource.RUSAGE_SELF)[2],
                          'Memory usage is increased unexpectedly %s - %s' %
                          (usage, resource.getrusage(resource.RUSAGE_SELF)[2]))
+
+    def test_pyeclib_driver_repr_expression(self):
+        pyeclib_drivers = self.get_pyeclib_testspec()
+        for driver in pyeclib_drivers:
+            if driver.ec_type.name == 'flat_xor_hd':
+                name = 'flat_xor_hd_%s' % driver.hd
+            else:
+                name = driver.ec_type.name
+
+            self.assertEqual(
+                "ECDriver(ec_type='%s', k=%s, m=%s)" %
+                (name, driver.k, driver.m), repr(driver))
 
 
 if __name__ == '__main__':
