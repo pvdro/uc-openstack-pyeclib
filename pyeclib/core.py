@@ -84,8 +84,8 @@ class ECPyECLibDriver(object):
             raise ECInsufficientFragments(
                 "Not enough fragments given in ECPyECLibDriver.decode")
 
-        return pyeclib_c.decode(self.handle, fragment_payloads, fragment_len,
-                                ranges, force_metadata_checks)
+        return pyeclib_c.decode(self.handle, list(fragment_payloads),
+                                fragment_len, ranges, force_metadata_checks)
 
     def reconstruct(self, fragment_payloads, indexes_to_reconstruct):
         fragment_len = self._validate_and_return_fragment_size(
@@ -95,7 +95,7 @@ class ECPyECLibDriver(object):
                 "Invalid fragment payload in ECPyECLibDriver.reconstruct")
 
         reconstructed_data = []
-        _fragment_payloads = fragment_payloads[:]
+        _fragment_payloads = list(fragment_payloads)
 
         # Reconstruct the data, then the parity
         # The parity cannot be reconstructed until
