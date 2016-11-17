@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a77a97e_e36a9580",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-11-17T07:25:43Z",
+      "side": 1,
+      "message": "On my first impression, why not call \u0027list\u0027 before checking \u0027len\u0027 at L83 but it seems safe if we expects fragment_payloads should be just tuple or list.",
+      "range": {
+        "startLine": 87,
+        "startChar": 45,
+        "endLine": 87,
+        "endChar": 69
+      },
+      "revId": "82d0b668c9d3ec5a869c7d59a7645a783251a76f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_4338a9ef",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-11-17T07:25:43Z",
+      "side": 1,
+      "message": "Ok, you are doing opposite approach from mine that collect all holes frags combination and check with the available rest. That seems to work well and seems less code...\n\nBut it looks a bit tricky from the purpose and if you want to just avoid the translation of dict for py3, \n\nhttps://gist.github.com/bloodeagle40234/1939f4fd6e9020ec916c3bc7c62ba11a\n\ncan be an intermediate solution for that.\n\nI think it\u0027s ok to go with current code but to make the reader easy to understand, I like to add more inline comments how the greedy test is running here.",
+      "revId": "82d0b668c9d3ec5a869c7d59a7645a783251a76f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
