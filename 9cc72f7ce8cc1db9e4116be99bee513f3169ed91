@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a77a97e_185510f9",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-11-18T02:37:26Z",
+      "side": 1,
+      "message": "Good catch! Unless do that, we see IndexError instead.",
+      "revId": "9cc72f7ce8cc1db9e4116be99bee513f3169ed91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_f8a134f9",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-11-18T02:37:26Z",
+      "side": 1,
+      "message": "I\u0027m realizing to want to swap those if conditions because if an empty fragment_payloads list incoming, latter ECInsufficientFragments seems suitable for the situation but it\u0027s ok to pend it to in follow-up.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 71
+      },
+      "revId": "9cc72f7ce8cc1db9e4116be99bee513f3169ed91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a77a97e_53b12946",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-11-18T02:37:26Z",
+      "side": 1,
+      "message": "nits) Just,\n\n available_fragments \u003d [frag for i, frag in enumurate(encoded_fragments) if i not in idx_to_remove]\n\n???",
+      "range": {
+        "startLine": 247,
+        "startChar": 16,
+        "endLine": 249,
+        "endChar": 46
+      },
+      "revId": "9cc72f7ce8cc1db9e4116be99bee513f3169ed91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
