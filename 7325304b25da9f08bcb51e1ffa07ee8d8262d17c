@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a74a57a_91012f6d",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 12261
+      },
+      "writtenOn": "2016-11-25T17:13:31Z",
+      "side": 1,
+      "message": "nit: s/since/because of\n\nAlso, maybe a note indicating that we need to reinstall pyeclib after upgrading liberasurecode?",
+      "revId": "7325304b25da9f08bcb51e1ffa07ee8d8262d17c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
