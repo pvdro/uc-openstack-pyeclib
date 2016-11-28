@@ -16,6 +16,24 @@
       "revId": "7325304b25da9f08bcb51e1ffa07ee8d8262d17c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_38602101",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-11-28T02:20:03Z",
+      "side": 1,
+      "message": "I like that idea, will do soon, thanks.",
+      "parentUuid": "5a74a57a_91012f6d",
+      "revId": "7325304b25da9f08bcb51e1ffa07ee8d8262d17c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
