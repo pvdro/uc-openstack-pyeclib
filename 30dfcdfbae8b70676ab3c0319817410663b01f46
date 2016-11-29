@@ -16,6 +16,52 @@
       "revId": "30dfcdfbae8b70676ab3c0319817410663b01f46",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_d1fd10b2",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 7485
+      },
+      "writtenOn": "2016-11-29T04:05:43Z",
+      "side": 1,
+      "message": "s/future/near future",
+      "range": {
+        "startLine": 544,
+        "startChar": 42,
+        "endLine": 544,
+        "endChar": 48
+      },
+      "revId": "30dfcdfbae8b70676ab3c0319817410663b01f46",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_f1d5ac1b",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 7485
+      },
+      "writtenOn": "2016-11-29T04:05:43Z",
+      "side": 1,
+      "message": "We don\u0027t really need to rebuild/reinstall pyeclib, or do we?",
+      "range": {
+        "startLine": 546,
+        "startChar": 43,
+        "endLine": 546,
+        "endChar": 50
+      },
+      "revId": "30dfcdfbae8b70676ab3c0319817410663b01f46",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
