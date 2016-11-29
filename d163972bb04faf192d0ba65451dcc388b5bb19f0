@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a74a57a_34a2899b",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-11-29T18:59:25Z",
+      "side": 1,
+      "message": "rebuild.... liberasurecode?",
+      "revId": "d163972bb04faf192d0ba65451dcc388b5bb19f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
