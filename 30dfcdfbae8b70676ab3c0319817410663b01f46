@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5a74a57a_b14df4c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-11-29T04:23:08Z",
+      "side": 1,
+      "message": "Exactly, I\u0027m keeping the task to do that, thanks.",
+      "parentUuid": "5a74a57a_61565d2b",
+      "revId": "30dfcdfbae8b70676ab3c0319817410663b01f46",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a74a57a_d1fd10b2",
         "filename": "pyeclib/ec_iface.py",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "5a74a57a_d148b0b5",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-11-29T04:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a74a57a_d1fd10b2",
+      "range": {
+        "startLine": 544,
+        "startChar": 42,
+        "endLine": 544,
+        "endChar": 48
+      },
+      "revId": "30dfcdfbae8b70676ab3c0319817410663b01f46",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a74a57a_f1d5ac1b",
         "filename": "pyeclib/ec_iface.py",
         "patchSetId": 3
@@ -53,6 +95,30 @@
       "writtenOn": "2016-11-29T04:05:43Z",
       "side": 1,
       "message": "We don\u0027t really need to rebuild/reinstall pyeclib, or do we?",
+      "range": {
+        "startLine": 546,
+        "startChar": 43,
+        "endLine": 546,
+        "endChar": 50
+      },
+      "revId": "30dfcdfbae8b70676ab3c0319817410663b01f46",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_d171900d",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-11-29T04:23:08Z",
+      "side": 1,
+      "message": "we don\u0027t want to rebuild actually but it is needed for now. That is because get_liberasurecode_version at L529 refers erasurecode_version.h so that it was defined when pyeclib_c was built.\n\nFor now, we have a couple of choices to detect *actual* .so file version as follows:\n\n1. adding sort of liberasurecode_get_version as a liberasurecode function and then change get_liberasurecode_version function to use it instead of referring header file.\n\n2. doing small file encode and call get_libec_version with an encoded fragment. For now, it\u0027s only way to find the .so lib version actually but I think this is not good idea because the fragment encoding is obviously overhead and wasted.\n\nAnyway, I think, this is a quick fix to notice users what happens in your erasure code so the message can be accepted.",
+      "parentUuid": "5a74a57a_f1d5ac1b",
       "range": {
         "startLine": 546,
         "startChar": 43,
