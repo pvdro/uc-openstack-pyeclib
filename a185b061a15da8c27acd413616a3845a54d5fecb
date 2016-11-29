@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a74a57a_6640ce36",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-11-29T22:35:58Z",
+      "side": 0,
+      "message": "again, return NULL on failure\n\nhttps://docs.python.org/2.7/c-api/object.html?highlight\u003dpyobject_getattrstring#c.PyObject_GetAttrString\n\nSo we seem to be doing the right thing here.",
+      "revId": "a185b061a15da8c27acd413616a3845a54d5fecb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}

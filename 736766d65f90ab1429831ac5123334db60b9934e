@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a74a57a_4624b2ae",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-11-29T22:35:58Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure this is correct\n\nhttps://docs.python.org/2.7/c-api/import.html#c.PyImport_ImportModule",
+      "revId": "736766d65f90ab1429831ac5123334db60b9934e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_86ca4a6d",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-11-29T22:35:58Z",
+      "side": 1,
+      "message": "I don\u0027t like this comment.\n\nI agree, it\u0027s not obvious to me that we should just let that the other error come out; but, I think it\u0027s just my newbie-ness.\n\nIt seems like this is the *recommend* pattern, based on my reading of the docs[1]\n\n    When a function must fail because some function it called failed, it\n    generally doesn’t set the error indicator; the function it called\n    already set it.\n\nThere\u0027s something in there about \"handling the error and clearing the exception\" but nothing about changing the error, so I don\u0027t know what else we would do...\n\nStill, IMHO it\u0027s totally inscrutable from the callers perspective:\n\n    ubuntu@saio:/vagrant/pyeclib$ nosetests test/test_pyeclib_api.py:TestPyECLibDriver.test_liberasurecode_insufficient_frags_error\n    E\n    \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n    ERROR: test_liberasurecode_insufficient_frags_error (test.test_pyeclib_api.TestPyECLibDriver)\n    ----------------------------------------------------------------------\n    Traceback (most recent call last):\n      File \"/vagrant/pyeclib/test/test_pyeclib_api.py\", line 605, in test_liberasurecode_insufficient_frags_error\n        [fragments[0]], [1, 2, 3, 4, 5, 6])\n      File \"/usr/lib/python2.7/unittest/case.py\", line 473, in assertRaises\n        callableObj(*args, **kwargs)\n      File \"/vagrant/pyeclib/pyeclib/ec_iface.py\", line 280, in reconstruct\n        available_fragment_payloads, missing_fragment_indexes)\n      File \"/vagrant/pyeclib/pyeclib/core.py\", line 109, in reconstruct\n        self.handle, _fragment_payloads, fragment_len, index)\n    AttributeError: \u0027module\u0027 object has no attribute \u0027ECInsufficientFraments\u0027\n\nOur only hope is that it\u0027s useful to the pyeclib developer once we realize that it\u0027s not the pyeclib_c.reconstruct python frame that raised the error but some mysterious CPython stack down below that who misspelled ECInsufficientFra*g*ments?\n\nBut what do you do?\n\n1. https://docs.python.org/2.7/c-api/exceptions.html?highlight\u003dpyerr_setstring#exception-handling",
+      "revId": "736766d65f90ab1429831ac5123334db60b9934e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
