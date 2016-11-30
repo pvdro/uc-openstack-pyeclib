@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a74a57a_57f7fe8b",
+        "filename": "test/test_pyeclib_c.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2016-11-30T00:25:01Z",
+      "side": 1,
+      "message": "No *args, **kwargs?",
+      "revId": "985b85900f30547c10328f57b0a5591a59e1c01e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_3787e2d8",
+        "filename": "test/test_pyeclib_c.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2016-11-30T00:25:01Z",
+      "side": 1,
+      "message": "Could we just\n\n return unittest.skipIf(backend not in VALID_EC_TYPES,\n                        \"%s backend is not available\" % backend)\n\n?",
+      "revId": "985b85900f30547c10328f57b0a5591a59e1c01e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_972ef6a3",
+        "filename": "test/test_pyeclib_c.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2016-11-30T00:25:01Z",
+      "side": 1,
+      "message": "I agree that if we haven\u0027t yielded anything, it\u0027s appropriate to raise SkipTest. However, it bothers me that as a developer I could run tests, see no skips, yet still not have the full coverage I was expecting.\n\nMakes me wish for the subTest context manager from Python 3.4 [1]. I suppose we could always further marry ourselves to nose [2] or roll our own [3], though...\n\n[1] https://docs.python.org/3/library/unittest.html#distinguishing-test-iterations-using-subtests\n[2] https://nose.readthedocs.io/en/latest/writing_tests.html#test-generators\n[3] http://stackoverflow.com/a/4455312",
+      "revId": "985b85900f30547c10328f57b0a5591a59e1c01e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_37b442d0",
+        "filename": "tox.ini",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2016-11-30T00:25:01Z",
+      "side": 1,
+      "message": "Is there any sort of C linting we should be doing for src/ ?",
+      "revId": "985b85900f30547c10328f57b0a5591a59e1c01e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}

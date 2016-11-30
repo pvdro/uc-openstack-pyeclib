@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a74a57a_322a902d",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2016-11-30T00:25:01Z",
+      "side": 0,
+      "message": "Does this change the memory characteristics at all? IIRC I cribbed this (or Kota provided it) for the formatted metadata leak, and I wasn\u0027t sure how necessary it was.",
+      "revId": "cc6f4bba26ee2a1e2dc18e17131ff5b5fbe7d6d9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_923364f6",
+        "filename": "test/test_pyeclib_c.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2016-11-30T00:25:01Z",
+      "side": 0,
+      "message": "I think we\u0027ve lost some useful information here. None of the assertions tell you which ec_type was under test; the only way to determine it during a failure was to read up from the bottom of the captured output, looking for this.",
+      "revId": "cc6f4bba26ee2a1e2dc18e17131ff5b5fbe7d6d9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
