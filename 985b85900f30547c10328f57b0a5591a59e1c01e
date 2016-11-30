@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5a74a57a_cce45cae",
+        "filename": "test/test_pyeclib_c.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-11-30T02:37:52Z",
+      "side": 1,
+      "message": "this is quite -1\u0027able IMHO - good catch #willfix (using the suggestion below)",
+      "parentUuid": "5a74a57a_57f7fe8b",
+      "revId": "985b85900f30547c10328f57b0a5591a59e1c01e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a74a57a_3787e2d8",
         "filename": "test/test_pyeclib_c.py",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-30T00:25:01Z",
       "side": 1,
       "message": "Could we just\n\n return unittest.skipIf(backend not in VALID_EC_TYPES,\n                        \"%s backend is not available\" % backend)\n\n?",
+      "revId": "985b85900f30547c10328f57b0a5591a59e1c01e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_4cd04cca",
+        "filename": "test/test_pyeclib_c.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-11-30T02:37:52Z",
+      "side": 1,
+      "message": "I think so!  bad habit from py2.6 - good catch.",
+      "parentUuid": "5a74a57a_3787e2d8",
       "revId": "985b85900f30547c10328f57b0a5591a59e1c01e",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5a74a57a_6cd508b8",
+        "filename": "test/test_pyeclib_c.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-11-30T02:37:52Z",
+      "side": 1,
+      "message": "so want subTest :\u0027(\n\nit\u0027s probably backedported in some oslo lib we don\u0027t use :\u0027(",
+      "parentUuid": "5a74a57a_972ef6a3",
+      "revId": "985b85900f30547c10328f57b0a5591a59e1c01e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a74a57a_37b442d0",
         "filename": "tox.ini",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2016-11-30T00:25:01Z",
       "side": 1,
       "message": "Is there any sort of C linting we should be doing for src/ ?",
+      "revId": "985b85900f30547c10328f57b0a5591a59e1c01e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_cc053c15",
+        "filename": "tox.ini",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-11-30T02:37:52Z",
+      "side": 1,
+      "message": "i can\u0027t barely spell c",
+      "parentUuid": "5a74a57a_37b442d0",
       "revId": "985b85900f30547c10328f57b0a5591a59e1c01e",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false

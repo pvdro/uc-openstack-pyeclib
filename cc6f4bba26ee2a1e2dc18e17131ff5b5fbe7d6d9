@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5a74a57a_4c592c8e",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-11-30T02:37:52Z",
+      "side": 0,
+      "message": "not that I could tell - looked like cargo cult to me",
+      "parentUuid": "5a74a57a_322a902d",
+      "revId": "cc6f4bba26ee2a1e2dc18e17131ff5b5fbe7d6d9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a74a57a_923364f6",
         "filename": "test/test_pyeclib_c.py",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-30T00:25:01Z",
       "side": 0,
       "message": "I think we\u0027ve lost some useful information here. None of the assertions tell you which ec_type was under test; the only way to determine it during a failure was to read up from the bottom of the captured output, looking for this.",
+      "revId": "cc6f4bba26ee2a1e2dc18e17131ff5b5fbe7d6d9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_2c4eb096",
+        "filename": "test/test_pyeclib_c.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-11-30T02:37:52Z",
+      "side": 0,
+      "message": "yes, this is a common problem with tests that hit a bunch of scenarios in a loop (again subTest, gah!)\n\nI don\u0027t think the prints are an acceptable solution either - updating the asserts would be the way to go; but i don\u0027t think it\u0027s needed and wouldn\u0027t care to do it.\n\nI fully admit the iter_availabe_types infrastructure is unrelated to the linting change - I can definitely back out the refactoring out if it\u0027s a blocker for you.",
+      "parentUuid": "5a74a57a_923364f6",
       "revId": "cc6f4bba26ee2a1e2dc18e17131ff5b5fbe7d6d9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
