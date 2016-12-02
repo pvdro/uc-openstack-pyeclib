@@ -30,6 +30,7 @@
 #include <math.h>
 #include <bytesobject.h>
 #include <liberasurecode/erasurecode.h>
+#include <limits.h>
 
 #if ( LIBERASURECODE_VERSION < _VERSION(1,1,0) )
 #include <liberasurecode/erasurecode_helpers.h>
@@ -1213,7 +1214,16 @@ pyeclib_c_check_backend_available(PyObject *self, PyObject *args)
 
 static PyObject*
 pyeclib_c_liberasurecode_version(PyObject *self, PyObject *args) {
-    return PyInt_FromLong(LIBERASURECODE_VERSION);
+    // TODO: do we need this if macro ???
+    // #if ( LIBERASURECODE_VERSION >= _VERSION(1,3,2) )
+    uint32_t version = liberasurecode_get_version();
+    if (version > LONG_MAX){
+        // overflowed version number may be a problem so raise error
+	// and set -500 to cause ECDriver error with unknown status
+        pyeclib_c_seterr(-500, "overflowed liberasurecode version found");
+	return NULL;
+    }
+    return PyInt_FromLong((long)version);
 }
 
 static PyMethodDef PyECLibMethods[] = {
