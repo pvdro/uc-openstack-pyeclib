@@ -1213,7 +1213,9 @@ pyeclib_c_check_backend_available(PyObject *self, PyObject *args)
 
 static PyObject*
 pyeclib_c_liberasurecode_version(PyObject *self, PyObject *args) {
-    return PyInt_FromLong(LIBERASURECODE_VERSION);
+    // TODO: do we need this if macro ???
+    // #if ( LIBERASURECODE_VERSION >= _VERSION(1,3,2) )
+    return PyInt_FromLong(liberasurecode_get_version());
 }
 
 static PyMethodDef PyECLibMethods[] = {
