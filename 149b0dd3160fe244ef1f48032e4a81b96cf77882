@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a71b18c_95ef7a86",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2016-12-02T20:25:33Z",
+      "side": 1,
+      "message": "I think this depends on whether we\u0027re going to continue supporting old versions. How quickly can we get a hard dep on \u003e\u003d 1.3.2, so pyeclib won\u0027t even *build* without it?\n\nIf we continue supporting old versions, something like\n\n #if ( LIBERASURECODE_VERSION \u003e\u003d _VERSION(1,3,2) )\n     return PyInt_FromLong(liberasurecode_get_version());\n #else\n     return PyInt_FromLong(LIBERASURECODE_VERSION);\n #endif\n\nseems not terrible.",
+      "revId": "149b0dd3160fe244ef1f48032e4a81b96cf77882",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
