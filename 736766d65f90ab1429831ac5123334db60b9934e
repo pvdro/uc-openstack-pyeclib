@@ -33,6 +33,24 @@
       "revId": "736766d65f90ab1429831ac5123334db60b9934e",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_0208b690",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-12-02T07:50:13Z",
+      "side": 1,
+      "message": "From my limited understanding, importing non-existing exception class or calling pyeclib_c_set_err more than once would be side effect for another bug, right?\n\nSo, perhaps, in the error statement, should we call\n\n Py_Err_Clear();  // unset the current indicator\n\nAnd then, set some standard exception for python in [1]?\n\nSystemError, RuntimeError or if no class exist, AttributeError may be good as Clay said?\n\nHow do you think of?\n\n1: https://docs.python.org/2.7/c-api/exceptions.html#standard-exceptions",
+      "parentUuid": "5a74a57a_86ca4a6d",
+      "revId": "736766d65f90ab1429831ac5123334db60b9934e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
