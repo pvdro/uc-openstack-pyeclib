@@ -221,6 +221,10 @@ class TestPyECLibDriver(unittest.TestCase):
                                             chksum_type=csum))
             pyeclib_drivers.append(ECDriver(k=11, m=7, ec_type=_type4,
                                             chksum_type=csum))
+        if not pyeclib_drivers:
+            raise AssertionError(
+                'get_pyeclib_testspec should return at least 1 driver')
+
         return pyeclib_drivers
 
     def test_small_encode(self):
@@ -692,7 +696,7 @@ class TestPyECLibDriver(unittest.TestCase):
         # 1. Prepare the expected memory allocation
         encoded = ec_driver.encode(b'aaa')
         ec_driver.get_metadata(encoded[0], formatted=True)
-        loop_range = range(1000)
+        loop_range = range(8000)
 
         # 2. Get current memory usage
         baseline_usage = resource.getrusage(resource.RUSAGE_SELF)[2]
@@ -706,6 +710,8 @@ class TestPyECLibDriver(unittest.TestCase):
         self.assertEqual(baseline_usage, new_usage,
                          'Memory usage is increased unexpectedly %s -> %s' %
                          (baseline_usage, new_usage))
+        # just adding to know this path was used to run
+        raise Exception()
 
 
 if __name__ == '__main__':
