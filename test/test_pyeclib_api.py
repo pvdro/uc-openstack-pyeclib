@@ -221,6 +221,10 @@ class TestPyECLibDriver(unittest.TestCase):
                                             chksum_type=csum))
             pyeclib_drivers.append(ECDriver(k=11, m=7, ec_type=_type4,
                                             chksum_type=csum))
+        if not pyeclib_drivers:
+            raise AssertionError(
+                'get_pyeclib_testspec should return at least 1 driver')
+
         return pyeclib_drivers
 
     def test_small_encode(self):
