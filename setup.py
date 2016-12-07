@@ -102,7 +102,10 @@ class build(_build):
         sys.exit(-1)
 
     def run(self):
-        self.check_liberasure()
+        if 'LIBERASURECODE_DIR' not in os.environ:
+            self.check_liberasure()
+        # else, assume we know what we're doing
+
         _build.run(self)
 
 
@@ -167,6 +170,8 @@ module = Extension('pyeclib_c',
                                  '%s/include/liberasurecode' % sys.prefix,
                                  '%s/include' % sys.prefix],
                    libraries=['erasurecode'],
+                   library_dirs=['%s/lib' % sys.prefix],
+                   runtime_library_dirs=['%s/lib' % sys.prefix],
                    # The extra arguments are for debugging
                    # extra_compile_args=['-g', '-O0'],
                    sources=['src/c/pyeclib_c/pyeclib_c.c'])
