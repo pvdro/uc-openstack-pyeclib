@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_2dd4f045",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 9625
+      },
+      "writtenOn": "2016-12-07T19:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a71b18c_fbbd51d8",
+      "revId": "64c5d0464c41bf05f0845dc37c767fe1c4ada1f7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_20b5d87d",
         "filename": "README.rst",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2016-12-07T19:15:58Z",
       "side": 1,
       "message": "Might be nice for these to be actual footnotes.\n\nAlso, it looks like Jerasure is [1], not [2]?",
+      "range": {
+        "startLine": 9,
+        "startChar": 36,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "64c5d0464c41bf05f0845dc37c767fe1c4ada1f7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_2d6230ae",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 9625
+      },
+      "writtenOn": "2016-12-07T19:58:41Z",
+      "side": 1,
+      "message": "changed it from 2 to 1, not sure i understand your comment about it being actual footnotes, are they not already?",
+      "parentUuid": "3a71b18c_20b5d87d",
       "range": {
         "startLine": 9,
         "startChar": 36,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_ed68388a",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 9625
+      },
+      "writtenOn": "2016-12-07T19:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a71b18c_004e1c96",
+      "range": {
+        "startLine": 11,
+        "startChar": 68,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "64c5d0464c41bf05f0845dc37c767fe1c4ada1f7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_40165456",
         "filename": "README.rst",
         "patchSetId": 1
@@ -76,6 +142,30 @@
       "writtenOn": "2016-12-07T19:15:58Z",
       "side": 1,
       "message": "We probably should have added liberasurecode_rs_cauchy earlier.",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "64c5d0464c41bf05f0845dc37c767fe1c4ada1f7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_90aef7e5",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 9625
+      },
+      "writtenOn": "2016-12-07T19:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a71b18c_40165456",
       "range": {
         "startLine": 40,
         "startChar": 6,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_d0b86f2d",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 9625
+      },
+      "writtenOn": "2016-12-07T19:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a71b18c_7b0f812e",
+      "range": {
+        "startLine": 42,
+        "startChar": 88,
+        "endLine": 42,
+        "endChar": 100
+      },
+      "revId": "64c5d0464c41bf05f0845dc37c767fe1c4ada1f7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_7b3dc1ba",
         "filename": "README.rst",
         "patchSetId": 1
@@ -122,6 +236,30 @@
       "writtenOn": "2016-12-07T19:15:58Z",
       "side": 1,
       "message": "This rendered rather strangely compared to the other tools; should it be on its own (indented) line?\n\nMaybe it should go up with the other tools?",
+      "range": {
+        "startLine": 48,
+        "startChar": 38,
+        "endLine": 48,
+        "endChar": 66
+      },
+      "revId": "64c5d0464c41bf05f0845dc37c767fe1c4ada1f7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_1081074e",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 9625
+      },
+      "writtenOn": "2016-12-07T19:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a71b18c_7b3dc1ba",
       "range": {
         "startLine": 48,
         "startChar": 38,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_9067d7e9",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 9625
+      },
+      "writtenOn": "2016-12-07T19:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a71b18c_3b5c29ed",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 58
+      },
+      "revId": "64c5d0464c41bf05f0845dc37c767fe1c4ada1f7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_5b71e576",
         "filename": "README.rst",
         "patchSetId": 1
@@ -168,6 +330,30 @@
       "writtenOn": "2016-12-07T19:15:58Z",
       "side": 1,
       "message": "Nor is this.",
+      "range": {
+        "startLine": 240,
+        "startChar": 1,
+        "endLine": 240,
+        "endChar": 33
+      },
+      "revId": "64c5d0464c41bf05f0845dc37c767fe1c4ada1f7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_70723baf",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 9625
+      },
+      "writtenOn": "2016-12-07T19:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a71b18c_5b71e576",
       "range": {
         "startLine": 240,
         "startChar": 1,
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_109ae7c5",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 9625
+      },
+      "writtenOn": "2016-12-07T19:58:41Z",
+      "side": 1,
+      "message": "removed the entire line completely",
+      "parentUuid": "3a71b18c_3b13490f",
+      "range": {
+        "startLine": 242,
+        "startChar": 52,
+        "endLine": 242,
+        "endChar": 91
+      },
+      "revId": "64c5d0464c41bf05f0845dc37c767fe1c4ada1f7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_db2a552f",
         "filename": "README.rst",
         "patchSetId": 1
@@ -214,6 +424,30 @@
       "writtenOn": "2016-12-07T19:15:58Z",
       "side": 1,
       "message": "Also not formatted as a code block.",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 34
+      },
+      "revId": "64c5d0464c41bf05f0845dc37c767fe1c4ada1f7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_b064d3e5",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 9625
+      },
+      "writtenOn": "2016-12-07T19:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a71b18c_db2a552f",
       "range": {
         "startLine": 248,
         "startChar": 0,
