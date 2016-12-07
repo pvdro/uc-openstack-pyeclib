@@ -102,7 +102,10 @@ class build(_build):
         sys.exit(-1)
 
     def run(self):
-        self.check_liberasure()
+        if 'LIBERASURECODE_DIR' not in os.environ:
+            self.check_liberasure()
+        # else, assume we know what we're doing
+
         _build.run(self)
 
 
@@ -156,17 +159,27 @@ class install(_install):
         print("**                                                 ")
         print("***************************************************")
 
+include_dirs = [
+    default_python_incdir,
+    'src/c/pyeclib_c',
+    '/usr/include',
+    '/usr/include/liberasurecode',
+    '%s/include/liberasurecode' % sys.prefix,
+    '%s/include' % sys.prefix,
+]
+library_dirs = []
+
+if 'LIBERASURECODE_DIR' in os.environ:
+    include_dirs.append(os.environ['LIBERASURECODE_DIR'] + '/include')
+    library_dirs.append(os.environ['LIBERASURECODE_DIR'] + '/lib')
 
 module = Extension('pyeclib_c',
                    define_macros=[('MAJOR VERSION', '1'),
                                   ('MINOR VERSION', '3')],
-                   include_dirs=[default_python_incdir,
-                                 'src/c/pyeclib_c',
-                                 '/usr/include',
-                                 '/usr/include/liberasurecode',
-                                 '%s/include/liberasurecode' % sys.prefix,
-                                 '%s/include' % sys.prefix],
+                   include_dirs=include_dirs,
                    libraries=['erasurecode'],
+                   library_dirs=library_dirs,
+                   runtime_library_dirs=library_dirs,
                    # The extra arguments are for debugging
                    # extra_compile_args=['-g', '-O0'],
                    sources=['src/c/pyeclib_c/pyeclib_c.c'])
