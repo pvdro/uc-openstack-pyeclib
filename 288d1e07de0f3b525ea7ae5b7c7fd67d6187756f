@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_e12bdf92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-12-07T21:49:45Z",
+      "side": 1,
+      "message": "there\u0027s probably some other bug lurking at 40M iterations - but ain\u0027t no body got time for that.",
+      "parentUuid": "3a71b18c_954c85c9",
+      "revId": "288d1e07de0f3b525ea7ae5b7c7fd67d6187756f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_5504ad48",
         "filename": "src/c/pyeclib_c/pyeclib_c.c",
         "patchSetId": 2
@@ -36,6 +54,41 @@
       "writtenOn": "2016-12-06T06:20:12Z",
       "side": 1,
       "message": "As I point out the python c api docs in the bug report, Py_BuildValue will copy the buffer from the malloc-ed memory spaces and it can be responsible for free-ing after building, i.e. we need to free the buffer here to avoid memory leak.\n\nThat makes me sense.",
+      "revId": "288d1e07de0f3b525ea7ae5b7c7fd67d6187756f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_815dcb4a",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-12-07T21:49:45Z",
+      "side": 1,
+      "message": "yeah, pretty sure that\u0027s how this works",
+      "parentUuid": "3a71b18c_5504ad48",
+      "revId": "288d1e07de0f3b525ea7ae5b7c7fd67d6187756f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_e102ff0a",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2016-12-07T21:49:45Z",
+      "side": 1,
+      "message": "couple orders of magnitude normally does the trick!  this seems stable for me.",
       "revId": "288d1e07de0f3b525ea7ae5b7c7fd67d6187756f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
