@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a71b18c_2d73014f",
+        "filename": "setup.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-12-08T04:42:08Z",
+      "side": 1,
+      "message": "Does it resolve a bug https://bugs.launchpad.net/pyeclib/+bug/1641074 ?\n\nOr just set it as meatdata?",
+      "range": {
+        "startLine": 181,
+        "startChar": 5,
+        "endLine": 181,
+        "endChar": 56
+      },
+      "revId": "598af73b55110cdeb1008b35f142a7ebd1a6316d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
