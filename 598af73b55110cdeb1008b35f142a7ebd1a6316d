@@ -22,6 +22,30 @@
       "revId": "598af73b55110cdeb1008b35f142a7ebd1a6316d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_e5674be8",
+        "filename": "setup.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 9625
+      },
+      "writtenOn": "2016-12-08T13:37:23Z",
+      "side": 1,
+      "message": "Kota, to be honest, that\u0027s an attempt at fixing that bug. I\u0027m not sure yet whether it will work or not. The pypi web interface does not allow changing it there, if this doesn\u0027t work I will try something else. Either way I think this change here is harmless if it doesn\u0027t work.",
+      "parentUuid": "3a71b18c_2d73014f",
+      "range": {
+        "startLine": 181,
+        "startChar": 5,
+        "endLine": 181,
+        "endChar": 56
+      },
+      "revId": "598af73b55110cdeb1008b35f142a7ebd1a6316d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
