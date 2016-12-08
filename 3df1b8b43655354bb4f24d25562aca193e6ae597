@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a71b18c_182cc9aa",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2016-12-08T00:18:58Z",
+      "side": 1,
+      "message": "Nope! But we *will* need to do some dynamic loading :-/\n\nI wrote up http://paste.openstack.org/show/591738/ to test the change in liberasurecode; I think we\u0027ll want something similar here:\n\n hLib \u003d dlopen(\"liberasurecode.so\", RTLD_LAZY);\n dlerror();\n dlsym(hLib, \"liberasurecode_get_version\");\n err \u003d dlerror();\n if (err) {\n   dlclose(hLib);\n   /* it\u0027s the only version we know about, so hope for the best :-/\n      i guess at least it preserves existing behavior? */\n   return PyInt_FromLong(LIBERASURECODE_VERSION);\n }\n dlclose(hLib);\n /* presumably we\u0027re now safe to use liberasurecode_get_version() */\n\nWe actually might want to do that *anyway* so we can still compile against the old distro packages; the result of dysym is a pointer to the function.",
+      "revId": "3df1b8b43655354bb4f24d25562aca193e6ae597",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
