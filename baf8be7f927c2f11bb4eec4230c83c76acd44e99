@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a71b18c_2e203149",
+        "filename": "setup.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2016-12-08T20:45:34Z",
+      "side": 1,
+      "message": "I don\u0027t know whether that will actually have any impact. Of PEPs 241, 314, and 345, I think https://www.python.org/dev/peps/pep-0345/#project-url-multiple-use is our closest bet if we\u0027re gonna do this in setup.py/cfg? I think this might be something that we have to fix on PyPI\u0027s website.\n\nShouldn\u0027t *hurt*, though.",
+      "revId": "baf8be7f927c2f11bb4eec4230c83c76acd44e99",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
