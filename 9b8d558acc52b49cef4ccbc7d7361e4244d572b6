@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a6eadb0_3e8f3bcd",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2016-12-15T04:48:22Z",
+      "side": 1,
+      "message": "Looks good cleanup!\n\nAnd each item is in stack allocation (not heap) so it\u0027s safe to add PyBuildValue. And then Py_BuildValue will copy the data and it has owenership for the dict item.\n\nMake sense.",
+      "range": {
+        "startLine": 453,
+        "startChar": 13,
+        "endLine": 459,
+        "endChar": 34
+      },
+      "revId": "9b8d558acc52b49cef4ccbc7d7361e4244d572b6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
