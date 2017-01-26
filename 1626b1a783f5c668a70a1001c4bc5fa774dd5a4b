@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a461143_d96a4b1a",
+        "filename": "pyeclib/enum.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2017-01-26T02:18:32Z",
+      "side": 1,
+      "message": "One could argue that the space was added for clarity; I could go either way here.",
+      "revId": "1626b1a783f5c668a70a1001c4bc5fa774dd5a4b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a461143_995fe371",
+        "filename": "pyeclib/enum.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2017-01-26T02:18:32Z",
+      "side": 1,
+      "message": "This introduces, rather than fixes, a typo.",
+      "range": {
+        "startLine": 766,
+        "startChar": 50,
+        "endLine": 766,
+        "endChar": 54
+      },
+      "revId": "1626b1a783f5c668a70a1001c4bc5fa774dd5a4b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}

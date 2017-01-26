@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a461143_194773bc",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2017-01-26T02:18:32Z",
+      "side": 0,
+      "message": "I think the real error is that there should be a period on this line.",
+      "range": {
+        "startLine": 101,
+        "startChar": 41,
+        "endLine": 101,
+        "endChar": 47
+      },
+      "revId": "ee6e409d835f2ca4a3e0c7757761a8f2ebd680ed",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a461143_59173ba3",
+        "filename": "pyeclib/enum.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2017-01-26T02:18:32Z",
+      "side": 0,
+      "message": "Pretty sure this is actually talking about Python\u0027s int type.",
+      "range": {
+        "startLine": 293,
+        "startChar": 32,
+        "endLine": 293,
+        "endChar": 35
+      },
+      "revId": "ee6e409d835f2ca4a3e0c7757761a8f2ebd680ed",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
