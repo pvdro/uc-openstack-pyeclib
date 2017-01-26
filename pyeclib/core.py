@@ -99,7 +99,7 @@ class ECPyECLibDriver(object):
         reconstructed_data = []
 
         # Reconstruct the data, then the parity
-        # The parity cannot be reconstructed until
+        # cannot be reconstructed until
         # after all data is reconstructed
         indexes_to_reconstruct.sort()
         _indexes_to_reconstruct = indexes_to_reconstruct[:]

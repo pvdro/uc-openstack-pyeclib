@@ -268,7 +268,7 @@ class EnumMeta(type):
         #
         # However, if the new class implements its own __reduce_ex__, do not
         # sabotage -- it's on them to make sure it works correctly.  We use
-        # __reduce_ex__ instead of any of the others as it is preferred by
+        # __reduce_ex__ instead of the others as it is preferred by
         # pickle over __reduce__, and it handles all pickle protocols.
         unpicklable = False
         if '__reduce_ex__' not in classdict:
@@ -290,7 +290,7 @@ class EnumMeta(type):
                     continue
                 setattr(enum_class, name, enum_method)
 
-        # method resolution and int's are not playing nice
+        # method resolution and its are not playing nice
         # Python's less than 2.6 use __cmp__
 
         if pyver < 2.6:
@@ -631,7 +631,7 @@ temp_enum_dict['__doc__'] = "Generic enumeration.\n\n    "\
 def __new__(cls, value):
     # all enum instances are actually created during class construction
     # without calling this method; this method is called by the metaclass'
-    # __call__ (i.e. Color(3) ), and by pickle
+    # __call__ (i.e. Color(3)), and by pickle
     if type(value) is cls:
         # For lookups like Color(Color.red)
         value = value.value
@@ -763,7 +763,7 @@ del __reduce_ex__
 # _RouteClassAttributeToGetattr is used to provide access to the `name`
 # and `value` properties of enum members while keeping some measure of
 # protection from modification, while still allowing for an enumeration
-# to have members named `name` and `value`.  This works because enumeration
+# to have members named `name` and `value`.  This work because enumeration
 # members are not set directly on the enum class -- __getattr__ is
 # used to look them up.
 
