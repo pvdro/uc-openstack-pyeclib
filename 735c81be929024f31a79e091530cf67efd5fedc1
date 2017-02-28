@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba2be162_ef3af2e6",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2017-02-28T16:05:49Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is strictly necessary; I can still run\n\n tox -e pypy\n\nfor example, and it won\u0027t complain about an undefined environment. (Apparently tests even *pass*!? Go figure.) I thought envlist is more about what we want run by default if you just say\n\n tox\n\nin which case, I wonder whether we really want *both* py34 and py35. I certainly do with swiftclient (I want to test all the pythons!) but pyeclib... *shrug*.",
+      "revId": "735c81be929024f31a79e091530cf67efd5fedc1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
