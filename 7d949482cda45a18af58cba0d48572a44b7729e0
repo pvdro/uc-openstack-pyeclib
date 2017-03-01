@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba2be162_9a225200",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2017-03-01T20:43:04Z",
+      "side": 1,
+      "message": "No longer necessary; I think this was a holdover from previous patchsets.",
+      "revId": "7d949482cda45a18af58cba0d48572a44b7729e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
