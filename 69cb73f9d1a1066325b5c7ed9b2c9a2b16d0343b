@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a30ddce_5f6a2a82",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2017-03-10T06:01:59Z",
+      "side": 1,
+      "message": "Nice fix.",
+      "revId": "69cb73f9d1a1066325b5c7ed9b2c9a2b16d0343b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
