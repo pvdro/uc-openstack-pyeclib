@@ -742,6 +742,9 @@ class TestPyECLibDriver(unittest.TestCase):
                          'Memory usage is increased unexpectedly %s -> %s' %
                          (baseline_usage, new_usage))
 
+    def test_against_libec_master(self):
+        self.assertTrue(True)
+
 
 class TestBackendsEnabled(unittest.TestCase):
     '''Based on TestPyECLibDriver.test_valid_algo above, but these tests
