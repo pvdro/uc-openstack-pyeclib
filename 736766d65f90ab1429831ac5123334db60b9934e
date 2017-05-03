@@ -51,6 +51,24 @@
       "revId": "736766d65f90ab1429831ac5123334db60b9934e",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_02124e59",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2017-05-03T21:03:50Z",
+      "side": 1,
+      "message": "Clay, it seems to me that \"changing the error\" is a combination of \"handle the error and clear the exception\" followed by \"raise a new error\", so I think I\u0027m getting behind Kota\u0027s idea to always call PyErr_Clear() at the start of this function.\n\nYou\u0027re right that it still isn\u0027t a terribly scrutable error, but that tends to happen when your error-handling code hits errors. And as soon as you start getting non-sensical errors out of your call to a C extension, I feel like you\u0027re going to need to drop into gdb...\n\nKota, FWIW, AttributeError *is* what\u0027s raised in such a circumstance; you can even reproduce it without any typos-in-C-code if you apply something like:\n\n diff --git a/test/test_pyeclib_api.py b/test/test_pyeclib_api.py\n index 9585035..7d3b86e 100644\n --- a/test/test_pyeclib_api.py\n +++ b/test/test_pyeclib_api.py\n @@ -31,6 +31,7 @@ import unittest\n  from distutils.version import StrictVersion\n  from itertools import combinations\n \n +import pyeclib.ec_iface\n  from pyeclib.ec_iface import ECBackendNotSupported\n  from pyeclib.ec_iface import ECDriver\n  from pyeclib.ec_iface import ECDriverError\n @@ -665,6 +666,7 @@ class TestPyECLibDriver(unittest.TestCase):\n              return None\n \n      def test_liberasurecode_insufficient_frags_error(self):\n +        del pyeclib.ec_iface.ECInsufficientFragments\n          file_size \u003d self.file_sizes[0]\n          tmp_file \u003d self.files[file_size]\n          tmp_file.seek(0)\n\n(Though really, at that point you\u0027re just begging for things to go wrong.)",
+      "parentUuid": "3a71b18c_0208b690",
+      "revId": "736766d65f90ab1429831ac5123334db60b9934e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
