@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f485f77_deccc56b",
+        "filename": ".zuul.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2017-11-14T19:11:57Z",
+      "side": 1,
+      "message": "Why\u0027d we drop this?\n\nI guess because https://review.openstack.org/#/c/514512/ retained it, yeah? Would it have been preferable to drop all reference to experimental jobs in that change, and instead *only* define them in-repo?",
+      "revId": "ca445fda116c9092f4ea976d333560105a636184",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
