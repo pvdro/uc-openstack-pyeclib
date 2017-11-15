@@ -16,6 +16,24 @@
       "revId": "ca445fda116c9092f4ea976d333560105a636184",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f485f77_ad878e0f",
+        "filename": ".zuul.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 6547
+      },
+      "writtenOn": "2017-11-15T08:06:37Z",
+      "side": 1,
+      "message": "It stay in project-config by policy",
+      "parentUuid": "1f485f77_deccc56b",
+      "revId": "ca445fda116c9092f4ea976d333560105a636184",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
