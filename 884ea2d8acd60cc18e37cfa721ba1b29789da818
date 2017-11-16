@@ -1,0 +1,10 @@
+Code-Review+1: Hieu LE <hieulq@vn.fujitsu.com>
+Code-Review+2: Tim Burke <tim@swiftstack.com>
+Code-Review+2: Kota Tsuyuzaki <tsuyuzaki.kota@lab.ntt.co.jp>
+Workflow+1: Kota Tsuyuzaki <tsuyuzaki.kota@lab.ntt.co.jp>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Thu, 16 Nov 2017 04:56:48 +0000
+Reviewed-on: https://review.openstack.org/514510
+Project: openstack/pyeclib
+Branch: refs/heads/master
