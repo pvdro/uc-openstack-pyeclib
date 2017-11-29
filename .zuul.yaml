@@ -9,8 +9,8 @@
 - job:
     name: pyeclib-tox-py27-centos-7
     parent: legacy-base
-    run: playbooks/legacy/pyeclib-tox-py27-centos-7/run
-    post-run: playbooks/legacy/pyeclib-tox-py27-centos-7/post
+    run: playbooks/legacy/pyeclib-tox-py27-centos-7/run.yaml
+    post-run: playbooks/legacy/pyeclib-tox-py27-centos-7/post.yaml
     timeout: 2400
     nodeset: legacy-centos-7
     required-projects:
@@ -19,7 +19,7 @@
 - job:
     name: libec-pyeclib-unit-centos-7
     parent: legacy-base
-    run: playbooks/legacy/libec-pyeclib-unit-centos-7/run
+    run: playbooks/legacy/libec-pyeclib-unit-centos-7/run.yaml
     timeout: 1800
     nodeset: legacy-centos-7
     required-projects:
@@ -29,7 +29,7 @@
 - job:
     name: libec-pyeclib-unit
     parent: legacy-base
-    run: playbooks/legacy/libec-pyeclib-unit/run
+    run: playbooks/legacy/libec-pyeclib-unit/run.yaml
     timeout: 1800
     required-projects:
       - openstack/liberasurecode
