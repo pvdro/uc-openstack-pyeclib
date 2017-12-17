@@ -9,6 +9,7 @@ automake
 libtool
 yasm
 liberasurecode-dev [platform:dpkg]
-liberasurecode-devel [platform:rpm]
+# There's no library in CentOS 7.
+# liberasurecode-devel [platform:rpm]
 python-dev [platform:dpkg]
 python-devel [platform:rpm]
