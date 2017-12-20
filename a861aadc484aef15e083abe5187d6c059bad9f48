@@ -22,6 +22,29 @@
       "revId": "a861aadc484aef15e083abe5187d6c059bad9f48",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df87a7cf_8736d350",
+        "filename": "README.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 6547
+      },
+      "writtenOn": "2017-12-20T07:31:48Z",
+      "side": 1,
+      "message": "Kota, see above ^ CentOS never had the package, it was only\nin the SIG repo that we previously installed in our nodes.",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 75
+      },
+      "revId": "a861aadc484aef15e083abe5187d6c059bad9f48",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
