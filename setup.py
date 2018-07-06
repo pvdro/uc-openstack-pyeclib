@@ -84,7 +84,8 @@ class build(_build):
 
         found_path = _find_library("erasurecode")
         if found_path:
-            if found_path.endswith(library_version) or \
+            if found_path.endswith(".so") or \
+                    found_path.endswith(library_version) or \
                     found_path.find(library_version + ".") > -1:
                 # call 1.x.x the only compatible version for now
                 return
