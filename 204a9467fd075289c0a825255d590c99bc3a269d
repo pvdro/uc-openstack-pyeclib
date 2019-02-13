@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fdfeff1_13a9be7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2019-02-13T19:42:50Z",
+      "side": 1,
+      "message": "Doesn\u0027t close it :-(\n\nGood think Kota offered the Dockerfile to repro! Otherwise I\u0027d have been lost as to how to do it ;-)",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "204a9467fd075289c0a825255d590c99bc3a269d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
