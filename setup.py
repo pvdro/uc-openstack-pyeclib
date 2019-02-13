@@ -28,6 +28,7 @@ import os
 import platform
 import sys
 
+import ctypes
 from ctypes.util import find_library
 from distutils.command.build import build as _build
 from distutils.command.clean import clean as _clean
@@ -84,10 +85,18 @@ class build(_build):
 
         found_path = _find_library("erasurecode")
         if found_path:
-            if found_path.endswith(library_version) or \
-                    found_path.find(library_version + ".") > -1:
-                # call 1.x.x the only compatible version for now
-                return
+            libec = ctypes.CDLL(found_path)
+            try:
+                packed_version = libec.liberasurecode_get_version()
+            except Exception:
+                pass
+            else:
+                version = (
+                    packed_version >> 16,
+                    (packed_version >> 8) & 0xff,
+                    packed_version & 0xff)
+                if (1, 4, 0) <= version < (2, 0, 0):
+                    return
 
         if platform_str.find("Darwin") > -1:
             liberasure_file = \
