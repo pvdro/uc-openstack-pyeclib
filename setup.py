@@ -24,8 +24,11 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
 # THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+import errno
 import os
 import platform
+import re
+import subprocess
 import sys
 
 from ctypes.util import find_library
@@ -45,6 +48,20 @@ from setuptools.command.install import install as _install
 
 platform_str = platform.platform()
 default_python_incdir = get_python_inc()
+
+
+def resolve_symlink(path):
+    try:
+        tgt = os.readlink(path)
+    except OSError as e:
+        if e.errno in (errno.EINVAL, errno.ENOENT):
+            # not a link or doesn't exist; we're as far as we can go
+            return path
+        raise
+    else:
+        if not os.path.isabs(tgt):
+            tgt = os.path.join(os.path.dirname(path), tgt)
+        return resolve_symlink(tgt)
 
 
 # this is to be used only for library existence/version checks,
@@ -71,8 +88,30 @@ def _find_library(name):
                 target_lib = p
             else:
                 target_lib = os.path.join(os.path.dirname(target_lib), p)
+    elif not target_lib:
+        # See https://bugs.python.org/issue9998
+        expr = r'[^\(\)\s]*lib%s\.[^\(\)\s]*' % re.escape(name)
+        cmd = ['ld', '-t']
+        libpath = os.environ.get('LD_LIBRARY_PATH')
+        if libpath:
+            for d in libpath.split(':'):
+                cmd.extend(['-L', d])
+        cmd.extend(['-o', os.devnull, '-l%s' % name])
+        result = None
+        try:
+            p = subprocess.Popen(cmd, stdout=subprocess.PIPE,
+                                 stderr=subprocess.PIPE,
+                                 universal_newlines=True)
+            out, _ = p.communicate()
+            if hasattr(os, 'fsdecode'):
+                out = os.fsdecode(out)
+            res = re.search(expr, out)
+            if res:
+                target_lib = res.group(0)
+        except Exception as e:
+            pass # result will be None
     # return absolute path to the library if found
-    return target_lib
+    return resolve_symlink(target_lib)
 
 
 class build(_build):
