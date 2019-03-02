@@ -1,0 +1,8 @@
+Code-Review+2: Tim Burke <tim@swiftstack.com>
+Workflow+1: Tim Burke <tim@swiftstack.com>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Sat, 02 Mar 2019 00:00:46 +0000
+Reviewed-on: https://review.openstack.org/639449
+Project: openstack/pyeclib
+Branch: refs/heads/master
