@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfbec78f_050a6ed1",
+        "filename": ".zuul.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 6547
+      },
+      "writtenOn": "2019-05-04T18:59:23Z",
+      "side": 1,
+      "message": "this should not be in here, please remove again. It will make any renames impossible",
+      "range": {
+        "startLine": 2,
+        "startChar": 9,
+        "endLine": 2,
+        "endChar": 27
+      },
+      "revId": "8d0afbb0324fd87abd05b4d60b269dc847595b35",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfbec78f_c513f60c",
+        "filename": ".zuul.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 6547
+      },
+      "writtenOn": "2019-05-04T18:59:23Z",
+      "side": 1,
+      "message": "should stay in project-config, see https://docs.openstack.org/infra/manual/creators.html#central-config-exceptions",
+      "revId": "8d0afbb0324fd87abd05b4d60b269dc847595b35",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
