@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfb3d3c7_d0df700a",
+        "filename": ".zuul.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 22348
+      },
+      "writtenOn": "2019-05-30T19:28:44Z",
+      "side": 1,
+      "message": "Job libec-pyeclib-unit-centos-7 not defined",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "84be3cf54694f6bac6974aa052d82f33871ae9b8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfb3d3c7_10c4283f",
+        "filename": ".zuul.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 22348
+      },
+      "writtenOn": "2019-05-30T19:28:44Z",
+      "side": 1,
+      "message": "Unknown project openstack/liberasurecode",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "84be3cf54694f6bac6974aa052d82f33871ae9b8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfb3d3c7_30bfecaa",
+        "filename": ".zuul.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 22348
+      },
+      "writtenOn": "2019-05-30T19:28:44Z",
+      "side": 1,
+      "message": "Unknown project openstack/liberasurecode",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "84be3cf54694f6bac6974aa052d82f33871ae9b8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
