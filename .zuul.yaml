@@ -2,6 +2,7 @@
     templates:
       - openstack-python-jobs
       - libec-pyeclib-jobs-arm64
+      - build-openstack-docs-pti
     check:
       jobs:
         - test-release-openstack: &release_overrides
