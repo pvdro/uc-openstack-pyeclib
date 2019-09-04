@@ -183,7 +183,7 @@ latex_elements = {
 # Grouping the document tree into LaTeX files. List of tuples
 # (source start file, target name, title, author, documentclass [howto/manual]).
 latex_documents = [
-  ('index', 'PyECLib.tex', u'PyECLib Documentation',
+  ('index', 'doc-pyeclib.tex', u'PyECLib Documentation',
    u'Kevin Greenan, Tushar Gohad, Kota Tsuyuzaki', 'manual'),
 ]
 
