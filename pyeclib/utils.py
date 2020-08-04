@@ -51,9 +51,9 @@ def import_class(import_str):
         __import__(mod_str)
         return getattr(sys.modules[mod_str], class_str)
     except (ValueError, AttributeError):
-        raise ImportError('Class %s cannot be found (%)' %
-                          (class_str,
-                           traceback.format_exception(*sys.exc_info())))
+        raise ImportError('Class %(class)s cannot be found %(exc)s' %
+                          {'class': class_str,
+                           'exc': traceback.format_exception(*sys.exc_info())})
 
 
 def create_instance(import_str, *args, **kwargs):
