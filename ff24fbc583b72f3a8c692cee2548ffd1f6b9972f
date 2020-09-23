@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f560f44_72f21a07",
+        "filename": "bindep.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2020-09-23T17:05:41Z",
+      "side": 1,
+      "message": "Just \u0027tox\u0027 on ubuntu. But maybe it\u0027s not needed now that we\u0027re inheritting from version-specific openstack-tox-pyXX jobs?",
+      "revId": "ff24fbc583b72f3a8c692cee2548ffd1f6b9972f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
