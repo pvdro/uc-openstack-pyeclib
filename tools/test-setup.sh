@@ -24,6 +24,7 @@ if is_rhel7; then
     # Now that RDO repositories are enabled, install missing
     # packages.
     sudo yum install -y liberasurecode-devel yasm
+    sudo yum install -y --enablerepo epel python-tox
 fi
 
 if is_rhel8; then
