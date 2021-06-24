@@ -218,8 +218,6 @@ module = Extension('pyeclib_c',
                                  '%s/include/liberasurecode' % sys.prefix,
                                  '%s/include' % sys.prefix],
                    libraries=['erasurecode'],
-                   library_dirs=['%s/lib' % sys.prefix],
-                   runtime_library_dirs=['%s/lib' % sys.prefix],
                    # The extra arguments are for debugging
                    # extra_compile_args=['-g', '-O0'],
                    sources=['src/c/pyeclib_c/pyeclib_c.c'])
