@@ -16,6 +16,23 @@
       "message": "Sure, why not.",
       "revId": "e82d2926e0125d7e3f005e7b5abf2ad0c58df7bb",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e2ea9b_a62d2f98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2021-10-12T23:37:21Z",
+      "side": 1,
+      "message": "recheck",
+      "revId": "e82d2926e0125d7e3f005e7b5abf2ad0c58df7bb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
