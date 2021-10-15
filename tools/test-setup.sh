@@ -21,14 +21,10 @@ if is_rhel7; then
     # Install CentOS OpenStack repos so that we have access to some extra
     # packages.
     sudo yum install -y centos-release-openstack-train
-    # Now that RDO repositories are enabled, install missing
-    # packages.
-    sudo yum install -y liberasurecode-devel yasm
 fi
 
 if is_rhel8; then
     # Install CentOS OpenStack repos so that we have access to some extra
     # packages.
     sudo dnf install -y centos-release-openstack-ussuri
-    sudo dnf install -y liberasurecode-devel yasm
 fi
