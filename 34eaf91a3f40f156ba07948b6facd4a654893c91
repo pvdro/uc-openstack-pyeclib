@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2e2206_80403557",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-10-15T16:58:05Z",
+      "side": 1,
+      "message": "Hmm... couple interesting things:\n\n* we\u0027re installing yasm *anyway*, as part of test-setup.sh\n* CentOS 7 apparently doesn\u0027t have a \"modern\" nasm, which I guess is the deal-breaker for the %use directive\n\nSo... I guess we either keep the ISA-L pin, or test with ISA-L tip-of-master but not on cent7. There are a couple ways we might do the latter: figure out a way to split the jobs so only cent7 has the pin, or drop the job entirely.",
+      "revId": "34eaf91a3f40f156ba07948b6facd4a654893c91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
