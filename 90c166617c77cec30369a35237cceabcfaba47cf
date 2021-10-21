@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc459e93_f13b3310",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-10-21T05:09:52Z",
+      "side": 1,
+      "message": "recheck\n\nI\u0027m fairly confident this supports py310 now, too, but we don\u0027t have a gate on it, so...",
+      "revId": "90c166617c77cec30369a35237cceabcfaba47cf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
