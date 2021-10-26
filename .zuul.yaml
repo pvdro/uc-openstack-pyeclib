@@ -8,6 +8,7 @@
         - openstack-tox-py37
         - openstack-tox-py38
         - openstack-tox-py39
+        - pyeclib-tox-py310
         - pyeclib-tox-py27-centos-7
         - pyeclib-tox-py36-centos-8
         - libec-pyeclib-unit
@@ -25,6 +26,14 @@
         - libec-pyeclib-unit
         - libec-pyeclib-unit-centos-7
         - libec-pyeclib-unit-centos-8
+
+- job:
+    name: pyeclib-tox-py310
+    parent: openstack-tox-py39
+    vars:
+      tox_envlist: py310
+      bindep_profile: test py310
+      python_version: '3.10'
 
 - job:
     name: pyeclib-tox-py27-centos-7
