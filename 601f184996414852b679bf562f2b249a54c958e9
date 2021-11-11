@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4bfcae2_3917e6a4",
+        "filename": "Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-11T00:50:38Z",
+      "side": 1,
+      "message": "Not great, but it\u0027s the best way I could figure to pull in the dependent change.",
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909de78d_c3f3277b",
+        "filename": "build_wheels.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-11T00:50:38Z",
+      "side": 1,
+      "message": "Maybe we should just drop these three? Apparently we can\u0027t build ISA-L in the manylinux1 container...",
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a191fe7_807f3138",
+        "filename": "build_wheels.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-11T00:50:38Z",
+      "side": 1,
+      "message": "This one should probably move down -- it\u0027s only available on manylinux2010, too.",
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
