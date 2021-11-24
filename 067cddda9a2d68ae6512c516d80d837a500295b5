@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f358a39_81a99420",
+        "filename": "build_wheels.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-24T06:06:46Z",
+      "side": 1,
+      "message": "Don\u0027t think all these are still necessary, now that we\u0027re building abi3 wheels -- but I\u0027m not sure which cpython version should be getting used...",
+      "revId": "067cddda9a2d68ae6512c516d80d837a500295b5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c114ec90_adfead83",
+        "filename": "build_wheels.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-24T06:06:46Z",
+      "side": 1,
+      "message": "Does this even work with the --py-limited-api\u003dcp35 flag?\n\nSeparately, how much do we *really* care about pypy? Apparently, not enough to test it...",
+      "revId": "067cddda9a2d68ae6512c516d80d837a500295b5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
