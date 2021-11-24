@@ -20,6 +20,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3289bef5_162c32d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-24T05:55:03Z",
+      "side": 1,
+      "message": "Note to self: Look into how to build something like cp35-abi3 wheels. See also: https://docs.python.org/3/c-api/stable.html#c.Py_LIMITED_API, https://nonzen.in/2020/12/02/area-man-makes-wheels.html",
+      "parentUuid": "11b0e849_d29ed7fa",
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "248fcdda_6853b83f",
+        "filename": "Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-24T05:55:03Z",
+      "side": 1,
+      "message": "Might be worth calling out in the commit message how this is only useful for x86_64 -- there\u0027s an aarch64 image we could start from, but I can\u0027t actually test that; I think the only ARM stuff I *could* try would be armv7l",
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4bfcae2_3917e6a4",
         "filename": "Dockerfile",
         "patchSetId": 1
@@ -65,6 +100,80 @@
       "writtenOn": "2021-11-11T00:50:38Z",
       "side": 1,
       "message": "This one should probably move down -- it\u0027s only available on manylinux2010, too.",
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e11acc6_4daa92e9",
+        "filename": "pack_wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-24T05:55:03Z",
+      "side": 1,
+      "message": "Possible KeyError when running this *not* in the docker container; do\n\n if \u0027LD_LIBRARY_PATH\u0027 in os.environ:\n     os.environ[\u0027LD_LIBRARY_PATH\u0027] +\u003d \u0027:/usr/lib\u0027\n else:\n     os.environ[\u0027LD_LIBRARY_PATH\u0027] \u003d \u0027/usr/lib\u0027",
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "796025d6_ecbd8ab5",
+        "filename": "pack_wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-24T05:55:03Z",
+      "side": 1,
+      "message": "Probably better to do something like\n\n sys.executable, \u0027-m\u0027, \u0027pip\u0027, \u0027wheel\u0027, ...\n\nThis can do unexpected things when using system packages and both py2 and py3 are installed.",
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d416fb4_4182b24a",
+        "filename": "pack_wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-24T05:55:03Z",
+      "side": 1,
+      "message": "Drop this; let it warn -- the alternative is to have old versions of pip barf and say things like\n\n no such option: --use-feature",
+      "range": {
+        "startLine": 41,
+        "startChar": 34,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e8b15b_76d0ea56",
+        "filename": "pack_wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-24T05:55:03Z",
+      "side": 1,
+      "message": "This may be too brittle; old versions of pip say something like\n\n    Running setup.py bdist_wheel for pyeclib: started\n    Running setup.py bdist_wheel for pyeclib: finished with status \u0027done\u0027\n    Stored in directory: /home/pi/code/pyeclib\n  Successfully built pyeclib\n\n...which isn\u0027t terribly useful :-/ Might need to get a tempdir, run something like\n\n pip wheel src_dir -w temp_dir\n\nthen sanity check that we only have the one wheel in there. Fortunately, we only *really* care about the filename anyway; no need to discover/calculate size or sha256.",
       "revId": "601f184996414852b679bf562f2b249a54c958e9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
