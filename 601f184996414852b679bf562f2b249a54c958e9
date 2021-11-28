@@ -36,6 +36,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac222d0_e30e9b7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-28T06:18:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3289bef5_162c32d2",
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "248fcdda_6853b83f",
@@ -49,6 +67,24 @@
       "writtenOn": "2021-11-24T05:55:03Z",
       "side": 1,
       "message": "Might be worth calling out in the commit message how this is only useful for x86_64 -- there\u0027s an aarch64 image we could start from, but I can\u0027t actually test that; I think the only ARM stuff I *could* try would be armv7l",
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fcf7df7_4f979550",
+        "filename": "Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-28T06:18:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "248fcdda_6853b83f",
       "revId": "601f184996414852b679bf562f2b249a54c958e9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
@@ -87,6 +123,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "027e9726_ce6463c2",
+        "filename": "build_wheels.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-28T06:18:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "909de78d_c3f3277b",
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a191fe7_807f3138",
@@ -100,6 +154,24 @@
       "writtenOn": "2021-11-11T00:50:38Z",
       "side": 1,
       "message": "This one should probably move down -- it\u0027s only available on manylinux2010, too.",
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d70fe14b_b39827ef",
+        "filename": "build_wheels.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-28T06:18:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2a191fe7_807f3138",
       "revId": "601f184996414852b679bf562f2b249a54c958e9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
@@ -121,6 +193,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17ed8af2_dae9794a",
+        "filename": "pack_wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-28T06:18:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e11acc6_4daa92e9",
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "796025d6_ecbd8ab5",
@@ -134,6 +224,24 @@
       "writtenOn": "2021-11-24T05:55:03Z",
       "side": 1,
       "message": "Probably better to do something like\n\n sys.executable, \u0027-m\u0027, \u0027pip\u0027, \u0027wheel\u0027, ...\n\nThis can do unexpected things when using system packages and both py2 and py3 are installed.",
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77a15a8_9fbf0ed4",
+        "filename": "pack_wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-28T06:18:43Z",
+      "side": 1,
+      "message": "No longer using pip to build the initial wheel.",
+      "parentUuid": "796025d6_ecbd8ab5",
       "revId": "601f184996414852b679bf562f2b249a54c958e9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
@@ -161,6 +269,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a47f71f_6439b5a9",
+        "filename": "pack_wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-28T06:18:43Z",
+      "side": 1,
+      "message": "No longer using pip to build the initial wheel.",
+      "parentUuid": "8d416fb4_4182b24a",
+      "range": {
+        "startLine": 41,
+        "startChar": 34,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18e8b15b_76d0ea56",
@@ -174,6 +306,24 @@
       "writtenOn": "2021-11-24T05:55:03Z",
       "side": 1,
       "message": "This may be too brittle; old versions of pip say something like\n\n    Running setup.py bdist_wheel for pyeclib: started\n    Running setup.py bdist_wheel for pyeclib: finished with status \u0027done\u0027\n    Stored in directory: /home/pi/code/pyeclib\n  Successfully built pyeclib\n\n...which isn\u0027t terribly useful :-/ Might need to get a tempdir, run something like\n\n pip wheel src_dir -w temp_dir\n\nthen sanity check that we only have the one wheel in there. Fortunately, we only *really* care about the filename anyway; no need to discover/calculate size or sha256.",
+      "revId": "601f184996414852b679bf562f2b249a54c958e9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f8d4f45_6c9e16da",
+        "filename": "pack_wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-28T06:18:43Z",
+      "side": 1,
+      "message": "No longer using pip to build the initial wheel.",
+      "parentUuid": "18e8b15b_76d0ea56",
       "revId": "601f184996414852b679bf562f2b249a54c958e9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }

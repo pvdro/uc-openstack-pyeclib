@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c334ac61_1e9d32c4",
+        "filename": "pack_wheel.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-28T06:18:43Z",
+      "side": 1,
+      "message": "This feels suspicious (shouldn\u0027t it be contingent upon us running this on py35+?) but apparently it works out in practice.",
+      "range": {
+        "startLine": 48,
+        "startChar": 56,
+        "endLine": 48,
+        "endChar": 60
+      },
+      "revId": "7efc052a56d3185b54532df2ac3e05b17a34a9fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a2d916_3cfe1ebd",
+        "filename": "pack_wheel.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-28T06:18:43Z",
+      "side": 1,
+      "message": "FWIW, this script should still be useful even without all the docker business. After installing patchelf and auditwheel on my raspberry pi, I can run\n\n python pack_wheel.py .\n python3 pack_wheel.py .\n\nand get myself some manylinux2014 wheels for armv7l, for example. I expect we could get to something similar for OS X and Windows, but that\u0027s out of scope for now -- at the very least we\u0027d want to change up the shared-object file extension.",
+      "revId": "7efc052a56d3185b54532df2ac3e05b17a34a9fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaab6981_d45e9780",
+        "filename": "setup.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-28T06:18:43Z",
+      "side": 1,
+      "message": "I\u0027m unclear about the difference between declaring Py_LIMITED_API in C code and adding this kwarg -- it seemed like I couldn\u0027t build a proper pyeclib_c.abi3.so without this, though.",
+      "revId": "7efc052a56d3185b54532df2ac3e05b17a34a9fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d23d61_3d1f8749",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-28T06:18:43Z",
+      "side": 1,
+      "message": "PyList_SET_ITEM is a macro outside of the stable ABI, and IIRC led to (runtime!?) errors about a missing symbol. PyList_SetItem is part of the stable ABI, though, even if it has a slight performance penalty.",
+      "revId": "7efc052a56d3185b54532df2ac3e05b17a34a9fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}

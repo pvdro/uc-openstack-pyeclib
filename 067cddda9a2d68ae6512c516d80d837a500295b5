@@ -18,6 +18,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a0f39e_4ffaea00",
+        "filename": "build_wheels.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-28T06:18:43Z",
+      "side": 1,
+      "message": "Still not clear on which version of python I should use for the py3 wheel, but older seems likely better? At any rate, this whole file got dropped.",
+      "parentUuid": "0f358a39_81a99420",
+      "revId": "067cddda9a2d68ae6512c516d80d837a500295b5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c114ec90_adfead83",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-24T06:06:46Z",
       "side": 1,
       "message": "Does this even work with the --py-limited-api\u003dcp35 flag?\n\nSeparately, how much do we *really* care about pypy? Apparently, not enough to test it...",
+      "revId": "067cddda9a2d68ae6512c516d80d837a500295b5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a598ab4e_b5dd93cf",
+        "filename": "build_wheels.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2021-11-28T06:18:43Z",
+      "side": 1,
+      "message": "Last version of the manylinux2010 container to support py27 had no support for pypy, so... screw it.",
+      "parentUuid": "c114ec90_adfead83",
       "revId": "067cddda9a2d68ae6512c516d80d837a500295b5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
