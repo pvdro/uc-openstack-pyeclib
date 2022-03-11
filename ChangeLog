@@ -1,3 +1,10 @@
+New in 1.6.1
+------------
+
+ * Use Py_ssize_t when calling PyArg_Parse
+ * Test against Python 3.8 - 3.10
+ * Various other minor bugs fixes and improvements.
+
 New in 1.6.0
 ------------
 
