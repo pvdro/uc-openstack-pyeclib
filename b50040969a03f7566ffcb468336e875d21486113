@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7386876c_092eac0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-03-11T23:59:00Z",
+      "side": 1,
+      "message": "Another patch has the warning: https://zuul.opendev.org/t/openstack/build/6944e73dbe9541f6b37047bb6a9d884d/log/job-output.txt#620\n\nThis one doesn\u0027t: https://zuul.opendev.org/t/openstack/build/999eada941364455be206ee13289cb3d/log/job-output.txt#616",
+      "revId": "b50040969a03f7566ffcb468336e875d21486113",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
