@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb93eb4d_f7f45448",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2022-04-04T23:34:43Z",
+      "side": 1,
+      "message": "Using the string instead of the type that we evaluated just now seems a little weird, but whatever. It\u0027s for something that presumably is on its way out anyway.",
+      "revId": "5110c5b1a01eb646c5d7c5e4f80da7293152bc6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ad8476e_6026f635",
