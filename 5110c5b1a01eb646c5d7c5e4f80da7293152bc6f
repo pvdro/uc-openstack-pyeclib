@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad8476e_6026f635",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 4608
+      },
+      "writtenOn": "2022-04-04T15:44:26Z",
+      "side": 1,
+      "message": "I confirmed the warning is showed up to my console when I init the jerasure_rs_vand ECDriver in main. Probably as you know, the warning is showed only after python 3.7, I don\u0027t see the message before python3.6 version. And the usage of stacklevel looks fine to me.\n\nhttps://docs.python.org/3/library/warnings.html#default-warning-filter",
+      "revId": "5110c5b1a01eb646c5d7c5e4f80da7293152bc6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
