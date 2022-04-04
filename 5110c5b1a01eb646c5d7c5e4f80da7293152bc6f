@@ -16,6 +16,24 @@
       "message": "I confirmed the warning is showed up to my console when I init the jerasure_rs_vand ECDriver in main. Probably as you know, the warning is showed only after python 3.7, I don\u0027t see the message before python3.6 version. And the usage of stacklevel looks fine to me.\n\nhttps://docs.python.org/3/library/warnings.html#default-warning-filter",
       "revId": "5110c5b1a01eb646c5d7c5e4f80da7293152bc6f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04325490_25369210",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-04-04T18:01:28Z",
+      "side": 1,
+      "message": "Oh, that\u0027s a good point -- maybe it\u0027d be better if I used FutureWarning? From the docs, that\u0027s\n\n\u003e for warnings about deprecated features when those warnings are intended for end users of applications that are written in Python\n\nas opposed to DeprecationWarning which is\n\n\u003e for warnings about deprecated features when those warnings are intended for other Python developers\n\nSince EC scheme is typically user-configurable, it seems like this ought to be more of a user-facing warning, rather than developer-facing.\n\nFurther reading:\n- https://docs.python.org/3/library/warnings.html#warning-categories\n- https://peps.python.org/pep-0565/",
+      "parentUuid": "8ad8476e_6026f635",
+      "revId": "5110c5b1a01eb646c5d7c5e4f80da7293152bc6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
