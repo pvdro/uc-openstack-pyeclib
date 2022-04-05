@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a08652a_4f2c9cbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2022-04-05T20:19:27Z",
+      "side": 1,
+      "message": "Even better.\n\nThe download error cleared itself too.",
+      "revId": "4c5dc672d9ad6cbff320bdd3f5a0ae72fe295e87",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
