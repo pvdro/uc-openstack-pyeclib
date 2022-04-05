@@ -18,6 +18,23 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a92a13_82a6f63b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2022-04-05T02:33:28Z",
+      "side": 1,
+      "message": "Wow\n\n+ git clone git://github.com/intel/isa-l.git -b v2.30.0 /home/zuul/src/opendev.org/openstack/pyeclib/.tox/py39-compilelibs/isa-l\nCloning into \u0027/home/zuul/src/opendev.org/openstack/pyeclib/.tox/py39-compilelibs/isa-l\u0027...\nfatal: remote error:\n  The unauthenticated git protocol on port 9418 is no longer supported.\nPlease see https://github.blog/2021-09-01-improving-git-protocol-security-github/ for more information.\nERROR: invocation failed (exit code 128)",
+      "revId": "5110c5b1a01eb646c5d7c5e4f80da7293152bc6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ad8476e_6026f635",
