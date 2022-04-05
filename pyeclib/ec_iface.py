@@ -32,7 +32,8 @@ import warnings
 
 import logging
 from logging.handlers import SysLogHandler
-logger = logging.getLogger('pyeclib')
+
+logger = logging.getLogger("pyeclib")
 syslog_handler = SysLogHandler()
 logger.addHandler(syslog_handler)
 
@@ -41,8 +42,8 @@ def check_backend_available(backend_name):
     try:
         from pyeclib_c import check_backend_available
 
-        if backend_name.startswith('flat_xor_hd'):
-            int_type = PyECLib_EC_Types.get_by_name('flat_xor_hd')
+        if backend_name.startswith("flat_xor_hd"):
+            int_type = PyECLib_EC_Types.get_by_name("flat_xor_hd")
         else:
             int_type = PyECLib_EC_Types.get_by_name(backend_name)
         if not int_type:
@@ -54,7 +55,7 @@ def check_backend_available(backend_name):
         # liberasurecode version
 
         # select available k, m values
-        if backend_name.startswith('flat_xor_hd'):
+        if backend_name.startswith("flat_xor_hd"):
             k, m = (10, 5)
         else:
             k, m = (10, 4)
@@ -66,14 +67,13 @@ def check_backend_available(backend_name):
 
 
 def PyECLibVersion(z, y, x):
-    return (((z) << 16) + ((y) << 8) + (x))
+    return ((z) << 16) + ((y) << 8) + (x)
 
 
 PYECLIB_MAJOR = 1
 PYECLIB_MINOR = 1
 PYECLIB_REV = 2
-PYECLIB_VERSION = PyECLibVersion(PYECLIB_MAJOR, PYECLIB_MINOR,
-                                 PYECLIB_REV)
+PYECLIB_VERSION = PyECLibVersion(PYECLIB_MAJOR, PYECLIB_MINOR, PYECLIB_REV)
 
 
 PYECLIB_MAX_DATA = 32
@@ -82,7 +82,6 @@ PYECLIB_MAX_PARITY = 32
 
 @unique
 class PyECLibEnum(Enum):
-
     def describe(self):
         # returns supported types
         return list(self)
@@ -145,10 +144,10 @@ class PyECLib_FRAGHDRCHKSUM_Types(PyECLibEnum):
 
 # Main ECDriver class
 class ECDriver(object):
-    '''A driver to encode, decode, and reconstruct erasure-coded data.'''
+    """A driver to encode, decode, and reconstruct erasure-coded data."""
 
     def __init__(self, **kwargs):
-        '''
+        """
         :param ec_type: the erasure coding type to use for this driver.
         :param k: number of data fragments to use. Required.
         :param m: number of parity fragments to use. Required.
@@ -160,7 +159,7 @@ class ECDriver(object):
         typically you just want to use ``ec_type``. See ALL_EC_TYPES for the
         list of all EC types supported by PyECLib, and VALID_EC_TYPES for the
         list of all EC types currently available on this system.
-        '''
+        """
         self.k = -1
         self.m = -1
         self.hd = -1
@@ -168,29 +167,27 @@ class ECDriver(object):
         self.chksum_type = None
         self.validate = False
 
-        for required in ('k', 'm'):
+        for required in ("k", "m"):
             if required not in kwargs:
-                raise ECDriverError(
-                    "Invalid Argument: %s is required" % required)
+                raise ECDriverError("Invalid Argument: %s is required" % required)
 
-        if 'ec_type' not in kwargs and 'library_import_str' not in kwargs:
+        if "ec_type" not in kwargs and "library_import_str" not in kwargs:
             raise ECDriverError(
                 "Invalid Argument: either ec_type or library_import_str "
-                "must be provided")
+                "must be provided"
+            )
 
         for (key, value) in kwargs.items():
             if key == "k":
                 try:
                     self.k = positive_int_value(value)
                 except ValueError:
-                    raise ECDriverError(
-                        "Invalid number of data fragments (k)")
+                    raise ECDriverError("Invalid number of data fragments (k)")
             elif key == "m":
                 try:
                     self.m = positive_int_value(value)
                 except ValueError:
-                    raise ECDriverError(
-                        "Invalid number of parity fragments (m)")
+                    raise ECDriverError("Invalid number of parity fragments (m)")
             elif key == "ec_type":
                 if value in ["flat_xor_hd", "flat_xor_hd_3", "flat_xor_hd_4"]:
                     if value == "flat_xor_hd" or value == "flat_xor_hd_3":
@@ -203,22 +200,28 @@ class ECDriver(object):
 
                 if PyECLib_EC_Types.has_enum(value):
                     self.ec_type = PyECLib_EC_Types.get_by_name(value)
-                    if self.ec_type in (PyECLib_EC_Types.jerasure_rs_vand,
-                                        PyECLib_EC_Types.jerasure_rs_cauchy):
-                        warnings.warn('Jerasure support is deprecated and '
-                                      'may be removed in a future release',
-                                      FutureWarning, stacklevel=2)
+                    if self.ec_type in (
+                        PyECLib_EC_Types.jerasure_rs_vand,
+                        PyECLib_EC_Types.jerasure_rs_cauchy,
+                    ):
+                        warnings.warn(
+                            "Jerasure support is deprecated and "
+                            "may be removed in a future release",
+                            FutureWarning,
+                            stacklevel=2,
+                        )
 
                 else:
                     raise ECBackendNotSupported(
-                        "%s is not a valid EC type for PyECLib!" % value)
+                        "%s is not a valid EC type for PyECLib!" % value
+                    )
             elif key == "chksum_type":
                 if PyECLib_FRAGHDRCHKSUM_Types.has_enum(value):
-                    self.chksum_type = \
-                        PyECLib_FRAGHDRCHKSUM_Types.get_by_name(value)
+                    self.chksum_type = PyECLib_FRAGHDRCHKSUM_Types.get_by_name(value)
                 else:
                     raise ECDriverError(
-                        "%s is not a valid checksum type for PyECLib!" % value)
+                        "%s is not a valid checksum type for PyECLib!" % value
+                    )
             elif key == "validate":
                 # validate if the ec type is available (runtime check)
                 self.validate = value
@@ -226,8 +229,9 @@ class ECDriver(object):
         if self.hd == -1:
             self.hd = self.m
 
-        self.library_import_str = kwargs.pop('library_import_str',
-                                             'pyeclib.core.ECPyECLibDriver')
+        self.library_import_str = kwargs.pop(
+            "library_import_str", "pyeclib.core.ECPyECLibDriver"
+        )
         #
         # Instantiate EC backend driver
         #
@@ -238,39 +242,44 @@ class ECDriver(object):
             hd=self.hd,
             ec_type=self.ec_type,
             chksum_type=self.chksum_type,
-            validate=int(self.validate)
+            validate=int(self.validate),
         )
 
         #
         # Verify that the imported library implements the required functions
         #
         required_methods = [
-            'decode',
-            'encode',
-            'reconstruct',
-            'fragments_needed',
-            'min_parity_fragments_needed',
-            'get_metadata',
-            'verify_stripe_metadata',
-            'get_segment_info',
+            "decode",
+            "encode",
+            "reconstruct",
+            "fragments_needed",
+            "min_parity_fragments_needed",
+            "get_metadata",
+            "verify_stripe_metadata",
+            "get_segment_info",
         ]
 
-        missing_methods = ' '.join(
-            method for method in required_methods
-            if not callable(getattr(self.ec_lib_reference, method, None)))
+        missing_methods = " ".join(
+            method
+            for method in required_methods
+            if not callable(getattr(self.ec_lib_reference, method, None))
+        )
 
         if missing_methods:
             raise ECDriverError(
                 "The following required methods are not implemented "
-                "in %s: %s" % (self.library_import_str, missing_methods))
+                "in %s: %s" % (self.library_import_str, missing_methods)
+            )
 
     def __repr__(self):
-        return '%s(ec_type=%r, k=%r, m=%r)' % (
+        return "%s(ec_type=%r, k=%r, m=%r)" % (
             type(self).__name__,
-            'flat_xor_hd_%s' % self.hd if self.ec_type.name == 'flat_xor_hd'
+            "flat_xor_hd_%s" % self.hd
+            if self.ec_type.name == "flat_xor_hd"
             else self.ec_type.name,
             self.k,
-            self.m)
+            self.m,
+        )
 
     def encode(self, data_bytes):
         """
@@ -282,8 +291,7 @@ class ECDriver(object):
         """
         return self.ec_lib_reference.encode(data_bytes)
 
-    def decode(self, fragment_payloads, ranges=None,
-               force_metadata_checks=False):
+    def decode(self, fragment_payloads, ranges=None, force_metadata_checks=False):
         """
         Decode a set of fragments into a buffer that represents the original
         buffer passed into encode().
@@ -297,11 +305,11 @@ class ECDriver(object):
         :returns: a buffer
         :raises: ECDriverError if there is an error during decoding
         """
-        return self.ec_lib_reference.decode(fragment_payloads, ranges,
-                                            force_metadata_checks)
+        return self.ec_lib_reference.decode(
+            fragment_payloads, ranges, force_metadata_checks
+        )
 
-    def reconstruct(self, available_fragment_payloads,
-                    missing_fragment_indexes):
+    def reconstruct(self, available_fragment_payloads, missing_fragment_indexes):
         """
         Reconstruct a missing fragment from a subset of available fragments.
 
@@ -318,10 +326,10 @@ class ECDriver(object):
                  are not sufficient fragments to decode
         """
         return self.ec_lib_reference.reconstruct(
-            available_fragment_payloads, missing_fragment_indexes)
+            available_fragment_payloads, missing_fragment_indexes
+        )
 
-    def fragments_needed(self, reconstruction_indexes,
-                         exclude_indexes=None):
+    def fragments_needed(self, reconstruction_indexes, exclude_indexes=None):
         """
         Determine which fragments are needed to reconstruct some subset of
         missing fragments.
@@ -340,8 +348,9 @@ class ECDriver(object):
         """
         if exclude_indexes is None:
             exclude_indexes = []
-        return self.ec_lib_reference.fragments_needed(reconstruction_indexes,
-                                                      exclude_indexes)
+        return self.ec_lib_reference.fragments_needed(
+            reconstruction_indexes, exclude_indexes
+        )
 
     def min_parity_fragments_needed(self):
         return self.ec_lib_reference.min_parity_fragments_needed()
@@ -372,8 +381,7 @@ class ECDriver(object):
         :raises: ECDriverError if there was a problem verifying the metadata
 
         """
-        return self.ec_lib_reference.verify_stripe_metadata(
-            fragment_metadata_list)
+        return self.ec_lib_reference.verify_stripe_metadata(fragment_metadata_list)
 
     def get_segment_info(self, data_len, segment_size):
         """
@@ -433,10 +441,9 @@ class ECDriver(object):
 
         """
 
-        segment_info = self.ec_lib_reference.get_segment_info(
-            data_len, segment_size)
+        segment_info = self.ec_lib_reference.get_segment_info(data_len, segment_size)
 
-        segment_size = segment_info['segment_size']
+        segment_size = segment_info["segment_size"]
 
         sorted_ranges = ranges[:]
         sorted_ranges.sort(key=lambda obj: obj[0])
@@ -453,14 +460,12 @@ class ECDriver(object):
             if begin_segment == end_segment:
                 begin_relative_off = begin_off % segment_size
                 end_relative_off = end_off % segment_size
-                segment_map[begin_segment] = (begin_relative_off,
-                                              end_relative_off)
+                segment_map[begin_segment] = (begin_relative_off, end_relative_off)
             else:
                 begin_relative_off = begin_off % segment_size
                 end_relative_off = end_off % segment_size
 
-                segment_map[begin_segment] = (begin_relative_off,
-                                              segment_size - 1)
+                segment_map[begin_segment] = (begin_relative_off, segment_size - 1)
 
                 for middle_segment in range(begin_segment + 1, end_segment):
                     segment_map[middle_segment] = (0, segment_size - 1)
@@ -480,8 +485,9 @@ class ECDriverError(Exception):
         try:
             self.error_str = str(error)
         except Exception:
-            self.error_str = 'Error retrieving the error message from %s' \
-                % error.__class__.__name__
+            self.error_str = (
+                "Error retrieving the error message from %s" % error.__class__.__name__
+            )
 
     def __str__(self):
         return self.error_str
@@ -541,15 +547,15 @@ class ECOutOfMemory(ECDriverError):
 
 # PyECLib helper for "available" EC types
 ALL_EC_TYPES = [
-    'jerasure_rs_vand',
-    'jerasure_rs_cauchy',
-    'flat_xor_hd_3',
-    'flat_xor_hd_4',
-    'isa_l_rs_vand',
-    'shss',
-    'liberasurecode_rs_vand',
-    'isa_l_rs_cauchy',
-    'libphazr',
+    "jerasure_rs_vand",
+    "jerasure_rs_cauchy",
+    "flat_xor_hd_3",
+    "flat_xor_hd_4",
+    "isa_l_rs_vand",
+    "shss",
+    "liberasurecode_rs_vand",
+    "isa_l_rs_cauchy",
+    "libphazr",
 ]
 
 
@@ -567,23 +573,24 @@ VALID_EC_TYPES = _PyECLibValidECTypes()
 def _liberasurecode_version():
     version_int = get_liberasurecode_version()
     version_hex_str = hex(version_int)
-    version_hex_str = version_hex_str.lstrip('0x')
+    version_hex_str = version_hex_str.lstrip("0x")
     major = str(int(version_hex_str[-6:-4]))
     minor = str(int(version_hex_str[-4:-2]))
     rev = str(int(version_hex_str[-2:]))
-    version_str = '.'.join([major, minor, rev])
+    version_str = ".".join([major, minor, rev])
 
     # liberasurecode < 1.3.1 should be incompatible but
     # just warn until packagers build the required version
     # See https://bugs.launchpad.net/swift/+bug/1639691 in detail
-    required_version = ((1 << 16) + (3 << 8) + 1)
+    required_version = (1 << 16) + (3 << 8) + 1
     if version_int < required_version:
         logger.warning(
-            'DEPRECATED WARNING: your liberasurecode '
-            '%s will be deprecated in the near future because of the issue '
-            'https://bugs.launchpad.net/swift/+bug/1639691; '
-            'Please upgrade to >=1.3.1 and rebuild pyeclib to suppress '
-            'this message' % version_str)
+            "DEPRECATED WARNING: your liberasurecode "
+            "%s will be deprecated in the near future because of the issue "
+            "https://bugs.launchpad.net/swift/+bug/1639691; "
+            "Please upgrade to >=1.3.1 and rebuild pyeclib to suppress "
+            "this message" % version_str
+        )
     return version_str
 
 
