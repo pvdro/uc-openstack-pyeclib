@@ -40,6 +40,7 @@ try:
     from setuptools import setup
 except ImportError:
     from distribute_setup import use_setuptools
+
     use_setuptools()
     from setuptools import setup
 
@@ -57,10 +58,10 @@ def _find_library(name):
     if platform_str.find("Darwin") > -1:
         # If we didn't find it, try extending our search a bit
         if not target_lib:
-            if 'DYLD_LIBRARY_PATH' in os.environ:
-                os.environ['DYLD_LIBRARY_PATH'] += ':%s/lib' % sys.prefix
+            if "DYLD_LIBRARY_PATH" in os.environ:
+                os.environ["DYLD_LIBRARY_PATH"] += ":%s/lib" % sys.prefix
             else:
-                os.environ['DYLD_LIBRARY_PATH'] = '%s/lib' % sys.prefix
+                os.environ["DYLD_LIBRARY_PATH"] = "%s/lib" % sys.prefix
             target_lib = find_library(name)
 
         # If we *still* don't find it, bail
@@ -76,19 +77,22 @@ def _find_library(name):
                 target_lib = os.path.join(os.path.dirname(target_lib), p)
     elif not target_lib:
         # See https://bugs.python.org/issue9998
-        expr = r'[^\(\)\s]*lib%s\.[^\(\)\s]*' % re.escape(name)
-        cmd = ['ld', '-t']
-        libpath = os.environ.get('LD_LIBRARY_PATH')
+        expr = r"[^\(\)\s]*lib%s\.[^\(\)\s]*" % re.escape(name)
+        cmd = ["ld", "-t"]
+        libpath = os.environ.get("LD_LIBRARY_PATH")
         if libpath:
-            for d in libpath.split(':'):
-                cmd.extend(['-L', d])
-        cmd.extend(['-o', os.devnull, '-l%s' % name])
+            for d in libpath.split(":"):
+                cmd.extend(["-L", d])
+        cmd.extend(["-o", os.devnull, "-l%s" % name])
         try:
-            p = subprocess.Popen(cmd, stdout=subprocess.PIPE,
-                                 stderr=subprocess.PIPE,
-                                 universal_newlines=True)
+            p = subprocess.Popen(
+                cmd,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                universal_newlines=True,
+            )
             out, _ = p.communicate()
-            if hasattr(os, 'fsdecode'):
+            if hasattr(os, "fsdecode"):
                 out = os.fsdecode(out)
             res = re.search(expr, out)
             if res:
@@ -100,7 +104,6 @@ def _find_library(name):
 
 
 class build(_build):
-
     def check_liberasure(self):
         library_basename = "liberasurecode"
         library_version = "1"
@@ -114,8 +117,7 @@ class build(_build):
             except AttributeError:
                 # If we don't have the version getter, we're probably
                 # pre-1.4.0; fall back to some heuristics based on name
-                version_parts = [x for x in found_path.split('.')
-                                 if x.isdigit()]
+                version_parts = [x for x in found_path.split(".") if x.isdigit()]
                 if not version_parts:
                     # A bare .so? Well, we haven't released a 2.x yet... but
                     # if we ever do, hopefully it'd still provide a
@@ -127,17 +129,16 @@ class build(_build):
             else:
                 version = (
                     packed_version >> 16,
-                    (packed_version >> 8) & 0xff,
-                    packed_version & 0xff)
+                    (packed_version >> 8) & 0xFF,
+                    packed_version & 0xFF,
+                )
                 if (1, 0, 0) <= version < (2, 0, 0):
                     return
 
         if platform_str.find("Darwin") > -1:
-            liberasure_file = \
-                library_basename + "." + library_version + ".dylib"
+            liberasure_file = library_basename + "." + library_version + ".dylib"
         else:
-            liberasure_file = \
-                library_basename + ".so." + library_version
+            liberasure_file = library_basename + ".so." + library_version
 
         print("**************************************************************")
         print("***                                                           ")
@@ -158,23 +159,20 @@ class build(_build):
 
 
 class clean(_clean):
-
     def run(self):
         _clean.run(self)
 
 
 class install(_install):
-
     def run(self):
 
-        install_cmd = self.distribution.get_command_obj('install')
-        install_lib = self.distribution.get_command_obj('install_lib')
+        install_cmd = self.distribution.get_command_obj("install")
+        install_lib = self.distribution.get_command_obj("install_lib")
         for cmd in (install_lib, install_cmd):
             cmd.ensure_finalized()
 
         # ensure that the paths are absolute so we don't get lost
-        opts = {'exec_prefix': install_cmd.exec_prefix,
-                'root': install_cmd.root}
+        opts = {"exec_prefix": install_cmd.exec_prefix, "root": install_cmd.root}
         for optname, value in list(opts.items()):
             if value is not None:
                 opts[optname] = os.path.abspath(value)
@@ -198,8 +196,7 @@ class install(_install):
         print("**   %s" % ldpath_str)
         print("**                                                 ")
         print("** Run 'ldconfig' or place this line:              ")
-        print("**   export %s=%s" % (ldpath_str, "%s"
-                                     % installroot))
+        print("**   export %s=%s" % (ldpath_str, "%s" % installroot))
         print("**                                                 ")
         print("** into .bashrc, .profile, or the appropriate shell")
         print("** start-up script!  Also look at ldconfig(8) man  ")
@@ -208,37 +205,43 @@ class install(_install):
         print("***************************************************")
 
 
-module = Extension('pyeclib_c',
-                   define_macros=[('MAJOR VERSION', '1'),
-                                  ('MINOR VERSION', '6')],
-                   include_dirs=[default_python_incdir,
-                                 'src/c/pyeclib_c',
-                                 '/usr/include',
-                                 '/usr/include/liberasurecode',
-                                 '%s/include/liberasurecode' % sys.prefix,
-                                 '%s/include' % sys.prefix],
-                   libraries=['erasurecode'],
-                   library_dirs=['%s/lib' % sys.prefix],
-                   runtime_library_dirs=['%s/lib' % sys.prefix],
-                   # The extra arguments are for debugging
-                   # extra_compile_args=['-g', '-O0'],
-                   sources=['src/c/pyeclib_c/pyeclib_c.c'])
+module = Extension(
+    "pyeclib_c",
+    define_macros=[("MAJOR VERSION", "1"), ("MINOR VERSION", "6")],
+    include_dirs=[
+        default_python_incdir,
+        "src/c/pyeclib_c",
+        "/usr/include",
+        "/usr/include/liberasurecode",
+        "%s/include/liberasurecode" % sys.prefix,
+        "%s/include" % sys.prefix,
+    ],
+    libraries=["erasurecode"],
+    library_dirs=["%s/lib" % sys.prefix],
+    runtime_library_dirs=["%s/lib" % sys.prefix],
+    # The extra arguments are for debugging
+    # extra_compile_args=['-g', '-O0'],
+    sources=["src/c/pyeclib_c/pyeclib_c.c"],
+)
 
-setup(name='pyeclib',
-      version='1.6.0',
-      author='Kevin Greenan',
-      author_email='kmgreen2@gmail.com',
-      maintainer='Kevin Greenan and Tushar Gohad',
-      maintainer_email='kmgreen2@gmail.com, tusharsg@gmail.com',
-      url='https://opendev.org/openstack/pyeclib',
-      project_urls={
-        'Bug Tracker': 'https://bugs.launchpad.net/pyeclib',
-      },
-      description=('This library provides a simple Python interface for '
-                   'implementing erasure codes.  To obtain the best possible '
-                   'performance, the underlying erasure code algorithms are '
-                   'written in C.'),
-      classifiers=[
+setup(
+    name="pyeclib",
+    version="1.6.0",
+    author="Kevin Greenan",
+    author_email="kmgreen2@gmail.com",
+    maintainer="Kevin Greenan and Tushar Gohad",
+    maintainer_email="kmgreen2@gmail.com, tusharsg@gmail.com",
+    url="https://opendev.org/openstack/pyeclib",
+    project_urls={
+        "Bug Tracker": "https://bugs.launchpad.net/pyeclib",
+    },
+    description=(
+        "This library provides a simple Python interface for "
+        "implementing erasure codes.  To obtain the best possible "
+        "performance, the underlying erasure code algorithms are "
+        "written in C."
+    ),
+    classifiers=[
         "Development Status :: 5 - Production/Stable",
         "Programming Language :: Python :: 2",
         "Programming Language :: Python :: 2.7",
@@ -251,17 +254,16 @@ setup(name='pyeclib',
         "Programming Language :: Python :: 3.10",
         "Intended Audience :: Developers",
         "License :: OSI Approved :: BSD License",
-      ],
-      long_description=open('README.rst', 'r').read(),
-      long_description_content_type='text/x-rst',
-      platforms='Linux',
-      license='BSD',
-      ext_modules=[module],
-      packages=['pyeclib'],
-      package_dir={'pyeclib': 'pyeclib'},
-      cmdclass={'build': build, 'install': install, 'clean': clean},
-      py_modules=['pyeclib.ec_iface', 'pyeclib.core'],
-      command_options={
-          'build_sphinx': {
-              'build_dir': ('setup.py', 'doc/build')}},
-      test_suite='test')
+    ],
+    long_description=open("README.rst", "r").read(),
+    long_description_content_type="text/x-rst",
+    platforms="Linux",
+    license="BSD",
+    ext_modules=[module],
+    packages=["pyeclib"],
+    package_dir={"pyeclib": "pyeclib"},
+    cmdclass={"build": build, "install": install, "clean": clean},
+    py_modules=["pyeclib.ec_iface", "pyeclib.core"],
+    command_options={"build_sphinx": {"build_dir": ("setup.py", "doc/build")}},
+    test_suite="test",
+)
