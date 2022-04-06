@@ -16,6 +16,41 @@
       "message": "This looks like more make work and I read through all of it. Poor Tim.",
       "revId": "0a1707a3c8396586a0a26381b34e81b0682f6229",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87fde4f3_0df4c69d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-04-06T13:46:39Z",
+      "side": 1,
+      "message": "Sorry, I think I owe Pete a beer for having reviewed this ;-)",
+      "revId": "0a1707a3c8396586a0a26381b34e81b0682f6229",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba41b3a4_a1c4e3ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-04-06T13:46:39Z",
+      "side": 1,
+      "message": "No, that was the great thing! All I had to do was run\n\n black --target-version py27 pyeclib/ tools/ test/ setup.py doc/\n\n(i.e., the tox job but without the --check)",
+      "parentUuid": "87ba3a92_fa25e637",
+      "revId": "0a1707a3c8396586a0a26381b34e81b0682f6229",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
