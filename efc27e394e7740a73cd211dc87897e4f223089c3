@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6771419_c3d40491",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-04-06T19:02:58Z",
+      "side": 1,
+      "message": "Until we have the new liberasurecode release, you\u0027ll want\n\n $ docker build --build-arg LIBERASURECODE_TAG\u003dmaster .",
+      "revId": "efc27e394e7740a73cd211dc87897e4f223089c3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dbb8bce_25eb16f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-04-06T19:02:58Z",
+      "side": 1,
+      "message": "Broke out the stable abi changes to https://review.opendev.org/c/openstack/pyeclib/+/836881/, which we might still want ahead of a 1.6.1 release.",
+      "revId": "efc27e394e7740a73cd211dc87897e4f223089c3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
