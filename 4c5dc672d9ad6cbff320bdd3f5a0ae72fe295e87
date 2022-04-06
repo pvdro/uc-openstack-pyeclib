@@ -33,6 +33,23 @@
       "message": "recheck\n\nHopefully the py310 troubles were just transient.",
       "revId": "4c5dc672d9ad6cbff320bdd3f5a0ae72fe295e87",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a60b301f_75eaa6dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-04-06T13:42:23Z",
+      "side": 1,
+      "message": "FWIW, download error was fixed by the parent patch I inserted: https://review.opendev.org/c/openstack/pyeclib/+/836691",
+      "revId": "4c5dc672d9ad6cbff320bdd3f5a0ae72fe295e87",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
