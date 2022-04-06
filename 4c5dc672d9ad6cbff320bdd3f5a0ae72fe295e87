@@ -16,6 +16,23 @@
       "message": "Even better.\n\nThe download error cleared itself too.",
       "revId": "4c5dc672d9ad6cbff320bdd3f5a0ae72fe295e87",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "646616f3_d0611d75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-04-06T13:12:33Z",
+      "side": 1,
+      "message": "recheck\n\nHopefully the py310 troubles were just transient.",
+      "revId": "4c5dc672d9ad6cbff320bdd3f5a0ae72fe295e87",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
