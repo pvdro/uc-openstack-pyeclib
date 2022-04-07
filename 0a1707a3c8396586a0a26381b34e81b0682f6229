@@ -68,6 +68,23 @@
       "message": "recheck",
       "revId": "0a1707a3c8396586a0a26381b34e81b0682f6229",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ecca96b_773ba460",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-04-07T23:37:49Z",
+      "side": 1,
+      "message": "Actually, we probably want the tox job to run *both* black and flake8 -- otherwise we lose some of the hacking checks, for example.",
+      "revId": "0a1707a3c8396586a0a26381b34e81b0682f6229",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
