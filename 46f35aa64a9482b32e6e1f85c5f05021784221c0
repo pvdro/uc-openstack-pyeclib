@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59fd0bdd_7b8db7a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-04-14T17:40:49Z",
+      "side": 1,
+      "message": "Still probably requires some discussion about whether we actually want this.",
+      "revId": "46f35aa64a9482b32e6e1f85c5f05021784221c0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c9e9407_fd129eab",
+        "filename": "test/test_pyeclib_c.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-04-14T17:40:49Z",
+      "side": 1,
+      "message": "This was me -- otherwise, black wants to format like\n\n r[0] : r[1] + 1\n\nwhile flake8 wants something more like\n\n r[0]:r[1] + 1\n\nor something.",
+      "revId": "46f35aa64a9482b32e6e1f85c5f05021784221c0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652fe869_52270111",
+        "filename": "tox.ini",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-04-14T17:40:49Z",
+      "side": 1,
+      "message": "black likes it the other way ;-)",
+      "revId": "46f35aa64a9482b32e6e1f85c5f05021784221c0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
