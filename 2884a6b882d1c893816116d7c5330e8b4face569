@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ede90bb_aad0d840",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-04-14T04:46:19Z",
+      "side": 1,
+      "message": "Only one, but it\u0027s down in enum.",
+      "revId": "2884a6b882d1c893816116d7c5330e8b4face569",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf39ce12_04ec80a9",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-04-14T04:46:19Z",
+      "side": 1,
+      "message": "189 hits",
+      "revId": "2884a6b882d1c893816116d7c5330e8b4face569",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b2cbcec_0a430553",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-04-14T04:46:19Z",
+      "side": 1,
+      "message": "234 hits",
+      "revId": "2884a6b882d1c893816116d7c5330e8b4face569",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7c7c07_aa962d79",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-04-14T04:46:19Z",
+      "side": 1,
+      "message": "Should only enable one of W504 or W503, and we\u0027re already compliant with W503.",
+      "revId": "2884a6b882d1c893816116d7c5330e8b4face569",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "280eb57e_329a03ce",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-04-14T04:46:19Z",
+      "side": 1,
+      "message": "Be a little loose, in anticipation of using black.",
+      "revId": "2884a6b882d1c893816116d7c5330e8b4face569",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
