@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c296604_2dd4bbd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2022-04-28T17:04:46Z",
+      "side": 1,
+      "message": "that py3.5 failure might be tricky\n\n  ___________________ ERROR collecting test/test_pyeclib_c.py ____________________\n  ImportError while importing test module \u0027/home/zuul/src/opendev.org/openstack/pyeclib/test/test_pyeclib_c.py\u0027.\n  Hint: make sure your test modules/packages have valid Python names.\n  Traceback:\n  /usr/lib/python3.5/importlib/__init__.py:126: in import_module\n      return _bootstrap._gcd_import(name[level:], package, level)\n  test/test_pyeclib_c.py:33: in \u003cmodule\u003e\n      from pyeclib.ec_iface import PyECLib_EC_Types\n  pyeclib/ec_iface.py:577: in \u003cmodule\u003e\n      LIBERASURECODE_VERSION \u003d _liberasurecode_version()\n  pyeclib/ec_iface.py:570: in _liberasurecode_version\n      \u0027liberasurecode \u003d\u003d %s (\u003c1.3.1) is no longer supported \u0027\n  E   ImportError: liberasurecode \u003d\u003d %s (\u003c1.3.1) is no longer supported due to the possibility of data corruption. See https://bugs.launchpad.net/swift/+bug/1639691\n\n",
+      "revId": "51e431fd06f5a2368886e56636d38a838e6cb351",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "071ef942_bf44683f",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2022-04-28T17:04:46Z",
+      "side": 1,
+      "message": "https://review.opendev.org/c/openstack/pyeclib/+/398744",
+      "revId": "51e431fd06f5a2368886e56636d38a838e6cb351",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df7fbbe9_336d5b22",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2022-04-28T17:04:46Z",
+      "side": 0,
+      "message": "this probably should never have been here:\n\nhttps://github.com/python/cpython/blob/3.7/Lib/warnings.py\n\n^ let\u0027s use this next time.",
+      "revId": "008840ca19e434f698f1f0726bdc973724fe1d76",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
