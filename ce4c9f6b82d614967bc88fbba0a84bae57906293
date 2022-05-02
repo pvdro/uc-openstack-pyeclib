@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26952cf_69262acd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1179
+      },
+      "writtenOn": "2022-05-02T21:59:06Z",
+      "side": 1,
+      "message": "i thought we were trying to get rid of xenial support; i figure the less we have to test the better.  Make some other johnny \"community\" memeber come say we broken them not testing for *their* beloved platform.",
+      "revId": "ce4c9f6b82d614967bc88fbba0a84bae57906293",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
