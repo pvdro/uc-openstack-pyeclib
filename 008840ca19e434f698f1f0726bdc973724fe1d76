@@ -16,6 +16,24 @@
       "message": "this probably should never have been here:\n\nhttps://github.com/python/cpython/blob/3.7/Lib/warnings.py\n\n^ let\u0027s use this next time.",
       "revId": "008840ca19e434f698f1f0726bdc973724fe1d76",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ec841a4_02be8721",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-05-02T18:42:58Z",
+      "side": 0,
+      "message": "That was my thinking, too 😊\n\nhttps://review.opendev.org/c/openstack/pyeclib/+/815410/2/pyeclib/ec_iface.py\n\nNote that there\u0027s some subtleties between DeprecationWarning and FutureWarning -- see also, https://peps.python.org/pep-0565/#additional-use-case-for-futurewarning",
+      "parentUuid": "df7fbbe9_336d5b22",
+      "revId": "008840ca19e434f698f1f0726bdc973724fe1d76",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
