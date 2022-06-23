@@ -41,6 +41,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e54ea9f_d32d2348",
+        "filename": "pack_wheel.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-06-23T22:12:58Z",
+      "side": 1,
+      "message": "Went ahead and made OS X support in-scope for this change. I don\u0027t know that anyone\u0027s ever managed to build liberasurecode (much less pyeclib) for Windows -- I tried (somewhat half-heartedly) and didn\u0027t get far, anyway.",
+      "parentUuid": "69a2d916_3cfe1ebd",
+      "revId": "7efc052a56d3185b54532df2ac3e05b17a34a9fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaab6981_d45e9780",
@@ -58,6 +76,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29722116_0d77667c",
+        "filename": "setup.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-06-23T22:12:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eaab6981_d45e9780",
+      "revId": "7efc052a56d3185b54532df2ac3e05b17a34a9fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96d23d61_3d1f8749",
@@ -71,6 +107,24 @@
       "writtenOn": "2021-11-28T06:18:43Z",
       "side": 1,
       "message": "PyList_SET_ITEM is a macro outside of the stable ABI, and IIRC led to (runtime!?) errors about a missing symbol. PyList_SetItem is part of the stable ABI, though, even if it has a slight performance penalty.",
+      "revId": "7efc052a56d3185b54532df2ac3e05b17a34a9fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "469dc6e4_2dda3528",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-06-23T22:12:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "96d23d61_3d1f8749",
       "revId": "7efc052a56d3185b54532df2ac3e05b17a34a9fe",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }

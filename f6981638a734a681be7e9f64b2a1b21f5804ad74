@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d246fb7_b9c8f0a1",
+        "filename": "pack_wheel.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-06-23T22:12:58Z",
+      "side": 1,
+      "message": "Might be indicative of a bug, but building pyeclib on OS X still makes a pyeclib_c.abi3.so, not a pyeclib_c.abi3.dylib as I\u0027d originally expected.",
+      "revId": "f6981638a734a681be7e9f64b2a1b21f5804ad74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29a9f0d_1621aa9d",
+        "filename": "pack_wheel.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-06-23T22:12:58Z",
+      "side": 1,
+      "message": "libec and isal will be dylibs though!",
+      "revId": "f6981638a734a681be7e9f64b2a1b21f5804ad74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
