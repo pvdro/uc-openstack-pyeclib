@@ -32,9 +32,6 @@ import sys
 
 import ctypes
 from ctypes.util import find_library
-from distutils.command.build import build as _build
-from distutils.command.clean import clean as _clean
-from distutils.sysconfig import get_python_inc
 
 try:
     from setuptools import setup
@@ -43,6 +40,9 @@ except ImportError:
     use_setuptools()
     from setuptools import setup
 
+from distutils.command.build import build as _build
+from distutils.command.clean import clean as _clean
+from distutils.sysconfig import get_python_inc
 from setuptools.command.install import install as _install
 from setuptools import Extension
 
