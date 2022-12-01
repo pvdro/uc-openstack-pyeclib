@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c75d25c_011aead5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 35532
+      },
+      "writtenOn": "2022-12-01T18:14:10Z",
+      "side": 1,
+      "message": "Withdrawing this MR, I hadn\u0027t found the underlying bug, yet: https://bugs.debian.org/1025216",
+      "revId": "7f728998748416f390756932770899a185e28718",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
