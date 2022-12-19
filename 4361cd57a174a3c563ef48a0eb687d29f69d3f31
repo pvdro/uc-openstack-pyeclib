@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c764ed_6d3a432e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-12-19T19:35:27Z",
+      "side": 1,
+      "message": "This really needs to specify what the new minimum version is.",
+      "revId": "4361cd57a174a3c563ef48a0eb687d29f69d3f31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d0b9a4_5922db89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-12-19T19:35:27Z",
+      "side": 1,
+      "message": "Would still be good for us to get rid of\n\n- all references to logging\n- the deprecation warning",
+      "revId": "4361cd57a174a3c563ef48a0eb687d29f69d3f31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a3847c_4ce272cd",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-12-19T19:35:27Z",
+      "side": 1,
+      "message": "Comment needs updating.",
+      "range": {
+        "startLine": 1206,
+        "startChar": 20,
+        "endLine": 1206,
+        "endChar": 45
+      },
+      "revId": "4361cd57a174a3c563ef48a0eb687d29f69d3f31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d5ea45_c34ebca5",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2022-12-19T19:35:27Z",
+      "side": 1,
+      "message": "The ImportError over in ec_iface.py makes it look like the minimum supported version is 1.3.1 -- but liberasurecode_get_version was added in 1.4.0! That was released six years ago now, so I think I\u0027m OK with that being the minimum, but we need to make sure we\u0027re very clear about what\u0027s supported and what isn\u0027t.\n\nMaybe we could add a job to test with a pinned lowest-supported-version libec? Maybe use the py35 job, since it already needs to build libec from source -- should just need to get LIBERASURECODE_REF plumbed in.",
+      "revId": "4361cd57a174a3c563ef48a0eb687d29f69d3f31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
