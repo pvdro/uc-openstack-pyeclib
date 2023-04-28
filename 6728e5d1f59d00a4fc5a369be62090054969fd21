@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb0fa37_92647959",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2023-04-28T21:10:54Z",
+      "side": 1,
+      "message": "Actually, I\u0027m not sure that\u0027s true since I rewrote \u0026 simplified `pyeclib_c_liberasurecode_version`...",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 53
+      },
+      "revId": "6728e5d1f59d00a4fc5a369be62090054969fd21",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
