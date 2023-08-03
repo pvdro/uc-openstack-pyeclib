@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "323ddcbf_c26da3fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2023-08-03T23:29:12Z",
+      "side": 1,
+      "message": "FWIW, this failure mode looks like\n```\nImportError: .../pyeclib_c.abi3.so: undefined symbol: liberasurecode_get_version\n```",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 54
+      },
+      "revId": "559e926c6dea24ae025d0a08cab89e34933ea1d3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c359f779_bb91f135",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2023-08-03T23:29:12Z",
+      "side": 1,
+      "message": "Hm. So, `get_liberasurecode_version` was [first released in 1.4.0](https://github.com/openstack/liberasurecode/commit/09d8bbf361955b986fbcbf172dfbef2ed78d5f24) -- do we actually need this?\n\nhttps://github.com/openstack/liberasurecode/commit/0a79a48 is a parent commit of https://github.com/openstack/liberasurecode/commit/dc77b68, so we don\u0027t even need to worry about some intermediate commit between 1.3.1 and 1.4.0 where we\u0027ve got `get_liberasurecode_version` reporting 1.3.1 but we\u0027re still corrupting data.",
+      "revId": "559e926c6dea24ae025d0a08cab89e34933ea1d3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
