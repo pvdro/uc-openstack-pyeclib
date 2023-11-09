@@ -51,6 +51,24 @@
       "message": "https://review.opendev.org/c/openstack/pyeclib/+/398744",
       "revId": "51e431fd06f5a2368886e56636d38a838e6cb351",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a7d8086_e7183664",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2023-11-09T17:36:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "071ef942_bf44683f",
+      "revId": "51e431fd06f5a2368886e56636d38a838e6cb351",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }

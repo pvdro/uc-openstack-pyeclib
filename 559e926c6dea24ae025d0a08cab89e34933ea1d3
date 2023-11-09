@@ -39,6 +39,24 @@
       "message": "Hm. So, `get_liberasurecode_version` was [first released in 1.4.0](https://github.com/openstack/liberasurecode/commit/09d8bbf361955b986fbcbf172dfbef2ed78d5f24) -- do we actually need this?\n\nhttps://github.com/openstack/liberasurecode/commit/0a79a48 is a parent commit of https://github.com/openstack/liberasurecode/commit/dc77b68, so we don\u0027t even need to worry about some intermediate commit between 1.3.1 and 1.4.0 where we\u0027ve got `get_liberasurecode_version` reporting 1.3.1 but we\u0027re still corrupting data.",
       "revId": "559e926c6dea24ae025d0a08cab89e34933ea1d3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74985545_bef0ffa6",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2023-11-09T17:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c359f779_bb91f135",
+      "revId": "559e926c6dea24ae025d0a08cab89e34933ea1d3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }

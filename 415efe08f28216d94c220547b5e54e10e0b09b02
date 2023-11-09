@@ -22,6 +22,30 @@
       },
       "revId": "415efe08f28216d94c220547b5e54e10e0b09b02",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb70281_8f52e8c7",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2023-11-09T17:36:10Z",
+      "side": 0,
+      "message": "Mooted.",
+      "parentUuid": "e5306692_12a31ecc",
+      "range": {
+        "startLine": 586,
+        "startChar": 27,
+        "endLine": 586,
+        "endChar": 40
+      },
+      "revId": "415efe08f28216d94c220547b5e54e10e0b09b02",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
