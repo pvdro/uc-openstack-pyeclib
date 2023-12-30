@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6732a7ff_b184d93c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2023-12-30T00:27:23Z",
+      "side": 1,
+      "message": "recheck\n\nIDK why a liberasurecode_rs_vand 12+4 policy would raise `ECInvalidParameter` on 4 missing frags...\n\nAny particular reason we wanted a rebase?",
+      "revId": "f28ccb389a74531e54162a711f3a9f86864251d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
