@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cb88f2f_2d0c923c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 9816
+      },
+      "writtenOn": "2024-01-25T16:38:34Z",
+      "side": 1,
+      "message": "Oh, ok. I suspect one of the headers included by pyeclib_c.c includes stdint.h . Probably we should include the header from .c file ?",
+      "parentUuid": "7265ba7f_c81429fc",
+      "revId": "a448d996821964ab82ed19b65971443a5a8f79b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87936701_d5f4c768",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-25T16:18:30Z",
       "side": 1,
       "message": "https://opendev.org/openstack/pyeclib/commit/f81a59b59248f96ba2e1b5ab09fdce4cebcf67d9 ?",
+      "revId": "a448d996821964ab82ed19b65971443a5a8f79b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a05f6025_697d636a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 9816
+      },
+      "writtenOn": "2024-01-25T16:38:34Z",
+      "side": 1,
+      "message": "Yes. I\u0027ll fix it...",
+      "parentUuid": "87936701_d5f4c768",
       "revId": "a448d996821964ab82ed19b65971443a5a8f79b7",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
