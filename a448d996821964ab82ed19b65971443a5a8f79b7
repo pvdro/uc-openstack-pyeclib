@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7265ba7f_c81429fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-01-25T16:18:30Z",
+      "side": 1,
+      "message": "We still have some exact-width int usage, for example https://opendev.org/openstack/pyeclib/src/branch/master/src/c/pyeclib_c/pyeclib_c.c#L75-L76\n\nDo you know how those types are getting resolved now?",
+      "revId": "a448d996821964ab82ed19b65971443a5a8f79b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87936701_d5f4c768",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-01-25T16:18:30Z",
+      "side": 1,
+      "message": "https://opendev.org/openstack/pyeclib/commit/f81a59b59248f96ba2e1b5ab09fdce4cebcf67d9 ?",
+      "revId": "a448d996821964ab82ed19b65971443a5a8f79b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
