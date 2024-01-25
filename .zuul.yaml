@@ -16,6 +16,7 @@
         - openstack-tox-py39
         - openstack-tox-py310
         - openstack-tox-py311
+        - pyeclib-tox-py312
         - pyeclib-tox-py27-centos-7
         - pyeclib-tox-py36-centos-8-stream
         - pyeclib-tox-py39-centos-9-stream
@@ -37,6 +38,7 @@
         - openstack-tox-py39
         - openstack-tox-py310
         - openstack-tox-py311
+        - pyeclib-tox-py312
         - pyeclib-tox-py27-centos-7
         - pyeclib-tox-py36-centos-8-stream
         - pyeclib-tox-py39-centos-9-stream
@@ -114,6 +116,14 @@
     description: |
       Run unit tests for an OpenStack Python project under cPython
       version 3.9 on top of arm64 architecture.
+
+- job:
+    name: pyeclib-tox-py312
+    parent: openstack-tox-py311
+    vars:
+      tox_envlist: py312
+      bindep_profile: test py312
+      python_version: '3.12'
 
 - project-template:
     name: libec-pyeclib-jobs-arm64
