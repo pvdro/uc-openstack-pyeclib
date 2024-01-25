@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e0067c_a831c52c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-01-25T19:36:33Z",
+      "side": 1,
+      "message": "Oh! I never followed up on this, I\u0027m so sorry! How do other projects with incredibly broad python support handle this? It looks like pbr, for example... doesn\u0027t have a bindep.txt at all, is that right? Could we just drop bindep.txt entirely? OTOH, having *some place* to note the dep on liberasurecode seems good... and I suppose its worth noting that we *do* require development headers for whatever version of python you want to build wheels for; not all python libraries do...",
+      "revId": "723552d40bdd488db9c2f805936f999a8a9ce1e4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
