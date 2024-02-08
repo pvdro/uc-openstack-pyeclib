@@ -177,6 +177,12 @@ def relocate_libs(tmp, so_suffix):
     if isal:
         inject(isal)
 
+    jerasure = locate_library('Jerasure', missing_ok=True)
+    if jerasure:
+        relocated_jerasure = inject(jerasure)
+        update_rpath(relocated_jerasure)
+        inject(locate_library('gf_complete'))
+
 
 def update_rpath(lib, rpath_suffix=''):
     if sys.platform == 'darwin':
@@ -224,8 +230,7 @@ def inject_lib(
 
     if all_libs:
         # Fix linkage in the libs already moved -- this is mainly an issue for
-        # liberasurecode.so. Jerasure *would* need it for GF-Complete, but it
-        # seems unlikely we'd be able to include those any time soon
+        # liberasurecode.so, but Jerasure needs it, too, for GF-Complete
         if sys.platform == 'darwin':
             for lib in all_libs:
                 subprocess.check_call([
