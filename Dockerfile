@@ -50,6 +50,27 @@ RUN cd /opt/src/isa-l-* && \
     make && \
     make install
 
+# jerasure is at a dead end, but just in case, pin the commit
+ADD https://github.com/ceph/gf-complete/archive/a6862d10.tar.gz /opt/src/gf-complete.tar.gz
+RUN tar -C /opt/src -x -f /opt/src/gf-complete.tar.gz -z
+# We want to prune some useless-to-us code that would drag in GLIBC_2.7
+RUN cd /opt/src/gf-complete-* && \
+    sed -i 's/src tools test examples/src/' Makefile.am && \
+    sed -i 's!Makefile src/Makefile tools/Makefile test/Makefile examples/Makefile!Makefile src/Makefile!' configure.ac && \
+    sed -i '/gf_general_s_to_val/,/^}$/d' src/gf_general.c && \
+    truncate -s 0 src/gf_method.c && \
+    ./autogen.sh && \
+    ./configure --prefix=/usr && \
+    make && \
+    make install
+ADD https://github.com/ceph/jerasure/archive/master.tar.gz /opt/src/jerasure.tar.gz
+RUN tar -C /opt/src -x -f /opt/src/jerasure.tar.gz -z
+RUN cd /opt/src/jerasure-* && \
+    autoreconf --force --install && \
+    ./configure --prefix=/usr && \
+    make && \
+    make install
+
 ADD https://github.com/openstack/liberasurecode/archive/${LIBERASURECODE_TAG}.tar.gz /opt/src/liberasurecode.tar.gz
 RUN tar -C /opt/src -x -f /opt/src/liberasurecode.tar.gz -z
 RUN cd /opt/src/liberasurecode*/ && \
