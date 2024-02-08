@@ -50,6 +50,22 @@ RUN cd /opt/src/isa-l-* && \
     make && \
     make install
 
+# jerasure is at a dead end; always take master
+ADD https://github.com/ceph/gf-complete/archive/master.tar.gz /opt/src/gf-complete.tar.gz
+RUN tar -C /opt/src -x -f /opt/src/gf-complete.tar.gz -z
+RUN cd /opt/src/gf-complete-* && \
+    ./autogen.sh && \
+    ./configure --prefix=/usr && \
+    make && \
+    make install
+ADD https://github.com/ceph/jerasure/archive/master.tar.gz /opt/src/jerasure.tar.gz
+RUN tar -C /opt/src -x -f /opt/src/jerasure.tar.gz -z
+RUN cd /opt/src/jerasure-* && \
+    autoreconf --force --install && \
+    ./configure --prefix=/usr && \
+    make && \
+    make install
+
 ADD https://opendev.org/openstack/liberasurecode/archive/${LIBERASURECODE_TAG}.tar.gz /opt/src/liberasurecode.tar.gz
 RUN tar -C /opt/src -x -f /opt/src/liberasurecode.tar.gz -z
 RUN cd /opt/src/liberasurecode*/ && \
