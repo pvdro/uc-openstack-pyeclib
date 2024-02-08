@@ -130,6 +130,20 @@ def relocate_libs(tmp, so_suffix):
     if isal:
         inject(tmp, isal)
 
+    jerasure = locate_library('Jerasure')
+    if jerasure:
+        relocated_jerasure = inject(tmp, jerasure)
+        if sys.platform == 'darwin':
+            subprocess.check_call([
+                'install_name_tool',
+                '-add_rpath', '@loader_path',
+                relocated_jerasure,
+            ])
+        else:
+            subprocess.check_call([
+                'patchelf', '--set-rpath', '$ORIGIN', relocated_jerasure])
+        inject(tmp, locate_library('gf_complete'))
+
 
 def inject_lib(whl_dir, src_lib, so_suffix='-pyeclib', all_libs=None):
     try:
