@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb79ba0_7fca3664",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-02-08T22:54:09Z",
+      "side": 1,
+      "message": "At the very least, I should make this configurable in the Dockerfile.\n\nIt\u0027s a bit of a questionable idea, anyway, though -- we\u0027ve already deprecated support, and we might be on shaky ground to distribute such a wheel. Still, I like the idea of having as many supported backends baked in as possible.",
+      "revId": "d2bdbb348676575015fdd0b0d556b24231d55de3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
