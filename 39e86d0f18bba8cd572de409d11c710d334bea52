@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8798f3fd_42d6f177",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-02-29T19:34:51Z",
+      "side": 1,
+      "message": "recheck\n\nFlakey test; see https://review.opendev.org/c/openstack/pyeclib/+/910658 for the fix.",
+      "revId": "39e86d0f18bba8cd572de409d11c710d334bea52",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d45daf91_a3131e98",
+        "filename": "Dockerfile",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-02-29T19:34:51Z",
+      "side": 1,
+      "message": "Note that `manylinux1` targets down to CentOS *5* which is pretty darn old. The main reason to want such an old target is to support older versions of pip; it [looks like](https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/#manylinux)\n\n* `manylinux1` is supported by `pip\u003e\u003d8.1.0` while\n* `manylinux2010` would require `pip\u003e\u003d19.0`\n\nNote that Ubuntu bionic (now only receiving security updates) had pip 9.0.1 as a system package (for both py2 \u0026 py3), while focal brought it up to 20.0.2. But CentOS 7 and even CentOS 8 Stream provide 9.0.3; it\u0027s not until CentOS 9 Stream that they start providing 21.2.3.\n\nFWIW, it looks like they\u0027re [actively trying to move away from the tag](https://github.com/pypa/manylinux/issues/994), but I don\u0027t think we want to in the near future (even now, a few years after the initial version of this patch).",
+      "range": {
+        "startLine": 19,
+        "startChar": 49,
+        "endLine": 19,
+        "endChar": 59
+      },
+      "revId": "39e86d0f18bba8cd572de409d11c710d334bea52",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
