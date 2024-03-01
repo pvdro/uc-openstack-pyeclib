@@ -16,6 +16,23 @@
       "message": "recheck\n\nSee https://review.opendev.org/c/openstack/pyeclib/+/910658",
       "revId": "6a376b9156f115b4b5d1c408856aed3c3f9101de",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a60448c4_08633c99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-03-01T20:11:05Z",
+      "side": 1,
+      "message": "recheck\n\nI should have waited for it to actually merge :P",
+      "revId": "6a376b9156f115b4b5d1c408856aed3c3f9101de",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
