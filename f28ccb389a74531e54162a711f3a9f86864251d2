@@ -39,6 +39,23 @@
       "message": "recheck\n\nIDK why a liberasurecode_rs_vand 12+4 policy would raise `ECInvalidParameter` on 4 missing frags...\n\nAny particular reason we wanted a rebase?",
       "revId": "f28ccb389a74531e54162a711f3a9f86864251d2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c640cb9_7c6830a3",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 34930
+      },
+      "writtenOn": "2024-03-06T22:25:21Z",
+      "side": 1,
+      "message": "what\u0027s driving this change? previously pyeclib had to use dlopen and dlsym",
+      "revId": "f28ccb389a74531e54162a711f3a9f86864251d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
