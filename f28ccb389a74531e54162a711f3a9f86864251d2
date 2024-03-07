@@ -56,6 +56,24 @@
       "message": "what\u0027s driving this change? previously pyeclib had to use dlopen and dlsym",
       "revId": "f28ccb389a74531e54162a711f3a9f86864251d2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "582bcda2_0f190089",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-03-07T16:43:35Z",
+      "side": 1,
+      "message": "It\u0027s just a simplification -- part of why I wanted to up the minimum to 1.4.0 instead of 1.3.1 (which fixed the data corruption bug) was that it was the first release to have `liberasurecode_get_version`.\n\nThe only reason for the `dlopen`/`dlsym` was to support older versions without it -- you could have a pyeclib built against liberasurecode 1.1.0 (say), then have it installed alongside libec 1.1.0 *or* 1.4.0+ and get accurate version info. Using it with those in-between versions wasn\u0027t great (it\u0027d erroneously report it as 1.1.0), but it could\u0027ve been worse.",
+      "parentUuid": "2c640cb9_7c6830a3",
+      "revId": "f28ccb389a74531e54162a711f3a9f86864251d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
