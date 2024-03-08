@@ -74,6 +74,24 @@
       "parentUuid": "2c640cb9_7c6830a3",
       "revId": "f28ccb389a74531e54162a711f3a9f86864251d2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "407c417c_0f3c2ae5",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 34930
+      },
+      "writtenOn": "2024-03-08T01:28:43Z",
+      "side": 1,
+      "message": "static library function would be much better than dynamic library!",
+      "parentUuid": "582bcda2_0f190089",
+      "revId": "f28ccb389a74531e54162a711f3a9f86864251d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }

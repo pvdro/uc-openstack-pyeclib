@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a78bb3f0_0b939896",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 34930
+      },
+      "writtenOn": "2024-03-08T01:28:43Z",
+      "side": 0,
+      "message": "maybe we can add a new statement saying LIBERASURECODE_VERSION needs \u003e\u003d 1.4.0?",
+      "revId": "eca7e3605eba547b05ab4f2c2474cce669a92202",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
