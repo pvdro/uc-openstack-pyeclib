@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67cb7729_bbf3c82a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-05-01T18:43:48Z",
+      "side": 1,
+      "message": "https://review.opendev.org/c/openstack/pyeclib/+/917857 will do this in CI!",
+      "revId": "fb85099cfeda4a8352cef50f234b96fd9f0ff620",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea8c472_d8c5f8ab",
+        "filename": "Dockerfile",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-05-01T18:43:48Z",
+      "side": 1,
+      "message": "Might be able to do something like\n```\nARG TARGET\u003d\"x86_64\"\n\nFROM quay.io/pypa/manylinux2010_x86_64:2021-02-06-3d322a5 as x86_64\nFROM quay.io/pypa/manylinux2010_aarch64:\u003csome tag\u003e as aarch64\nFROM ${TARGET}\n\u003crest of the Dockerfile\u003e\n```\nto enable building *either* x86_64 or arm64 wheels, using a build-time arg. Future work, though.",
+      "revId": "fb85099cfeda4a8352cef50f234b96fd9f0ff620",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
