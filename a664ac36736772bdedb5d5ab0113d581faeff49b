@@ -33,6 +33,24 @@
       "message": "This part isn\u0027t working quite right yet, though...",
       "revId": "a664ac36736772bdedb5d5ab0113d581faeff49b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "660bf467_d7edd9d4",
+        "filename": "tools/playbooks/build-wheel/roles/build-pyeclib-wheel/tasks/main.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-05-01T18:26:55Z",
+      "side": 1,
+      "message": "*Here* we go! https://zuul.opendev.org/t/openstack/build/a8e195bfe57b4d2c928d1a52a0523e4e/artifacts",
+      "parentUuid": "b4e0e483_90b6c128",
+      "revId": "a664ac36736772bdedb5d5ab0113d581faeff49b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }

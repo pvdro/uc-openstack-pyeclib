@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ac10db_17802f96",
+        "filename": "tools/playbooks/build-wheel/run.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-05-01T18:26:55Z",
+      "side": 1,
+      "message": "Note that the actual wheel built will have `cp35-abi3` in it instead, which should allow it to be used on any later Python 3 version!",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "d0c5557fc55ec1ae56718186c260a880ff159935",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
