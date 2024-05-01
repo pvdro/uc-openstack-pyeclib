@@ -1,0 +1,22 @@
+- name: Ensure output directory
+  file:
+    path: '{{ ansible_user_dir }}/wheels'
+    state: directory
+- name: Build wheel
+  command: >
+    docker run {{ tag }}
+    --rm
+    --env PYTHON_VERSION={{ wheel_python_version }}
+    --volume {{ ansible_user_dir }}/wheels:/output:Z
+- name: Copy wheel for upload
+  synchronize:
+    src: '{{ ansible_user_dir }}/wheels'
+    dest: '{{ zuul.executor.log_root }}'
+    mode: pull
+    verify_host: true
+- zuul_return:
+    data:
+      zuul:
+        artifacts:
+          - name: '{{ wheel_python_version }} wheel'
+            url: '{{ lookup("fileglob", "wheels/*-{{ wheel_python_version }}-*.whl") }}'
