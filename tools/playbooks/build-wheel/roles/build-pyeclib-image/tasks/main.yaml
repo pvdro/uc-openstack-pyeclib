@@ -1,0 +1,4 @@
+- name: Build image
+  command: "docker build . --tag {{ tag }}"
+  args:
+    chdir: "{{ zuul_work_dir }}/{{ zj_image.context }}"
