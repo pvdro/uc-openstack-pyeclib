@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "936624d8_87ce89fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-05-02T21:52:04Z",
+      "side": 1,
+      "message": "Well... sort of. I could swear that I\u0027d used it to good effect previously, but with my most recent attempt to use it I needed to\n\n- drop the `--py-limited-api\u003dcp35` when building the initial wheel and\n- include a `--plat` arg to target something other than `manylinux_2_5`\n\nwhich I don\u0027t recall needing to hack up like that previously... Maybe something changed in `auditwheel`? I was using 6.0.0 most recently. But it\u0027s been so long, maybe I just forgot...\n\nAt any rate, we might want to make those two bits configurable.",
+      "revId": "fb85099cfeda4a8352cef50f234b96fd9f0ff620",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ea8c472_d8c5f8ab",
         "filename": "Dockerfile",
         "patchSetId": 11
@@ -48,6 +65,29 @@
       "writtenOn": "2024-05-02T21:18:57Z",
       "side": 1,
       "message": "Could really use a good docstring.",
+      "revId": "fb85099cfeda4a8352cef50f234b96fd9f0ff620",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255d8520_8d7e4424",
+        "filename": "pack_wheel.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-05-02T21:52:04Z",
+      "side": 1,
+      "message": "May as well roll `tmp` into the partial.",
+      "range": {
+        "startLine": 113,
+        "startChar": 22,
+        "endLine": 113,
+        "endChar": 32
+      },
       "revId": "fb85099cfeda4a8352cef50f234b96fd9f0ff620",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
