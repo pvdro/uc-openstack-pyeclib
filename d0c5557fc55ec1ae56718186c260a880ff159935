@@ -63,6 +63,30 @@
       },
       "revId": "d0c5557fc55ec1ae56718186c260a880ff159935",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6359612_68ae32c5",
+        "filename": "tools/playbooks/build-wheel/run.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-05-02T21:16:14Z",
+      "side": 1,
+      "message": "It\u0027s to do with how [the PyPA manylinux docker image](https://github.com/pypa/manylinux?tab\u003dreadme-ov-file#image-content) works -- this says [which version](https://review.opendev.org/c/openstack/pyeclib/+/817498/11/Dockerfile#49) under `/opt/python/` to use.",
+      "parentUuid": "3b71eb93_84fbbc5e",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "d0c5557fc55ec1ae56718186c260a880ff159935",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
