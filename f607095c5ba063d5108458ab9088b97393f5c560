@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb2103c_0f7a19f6",
+        "filename": "Dockerfile",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-08-29T19:05:05Z",
+      "side": 1,
+      "message": "Hmm... but we\u0027re building `pyeclib-1.6.1-cp35-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.whl` now...\n\nI should figure out *why*.",
+      "range": {
+        "startLine": 19,
+        "startChar": 49,
+        "endLine": 19,
+        "endChar": 59
+      },
+      "revId": "f607095c5ba063d5108458ab9088b97393f5c560",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
