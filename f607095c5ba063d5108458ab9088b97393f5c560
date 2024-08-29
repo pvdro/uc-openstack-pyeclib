@@ -22,6 +22,30 @@
       },
       "revId": "f607095c5ba063d5108458ab9088b97393f5c560",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60805ffd_5e704656",
+        "filename": "Dockerfile",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-08-29T22:42:54Z",
+      "side": 1,
+      "message": "```\n$ auditwheel show pyeclib-1.6.1-cp35-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.whl\n\npyeclib-1.6.1-cp35-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.whl\nis consistent with the following platform tag:\n\"manylinux_2_12_x86_64\".\n\nThe wheel references external versioned symbols in these\nsystem-provided shared libraries: libpthread.so.0 with versions\n{\u0027GLIBC_2.2.5\u0027}, libc.so.6 with versions {\u0027GLIBC_2.3.4\u0027,\n\u0027GLIBC_2.2.5\u0027, \u0027GLIBC_2.4\u0027, \u0027GLIBC_2.7\u0027}\n\nThis constrains the platform tag to \"manylinux_2_12_x86_64\". In order\nto achieve a more compatible tag, you would need to recompile a new\nwheel from source on a system with earlier versions of these\nlibraries, such as a recent manylinux image.\n\n$ objdump -T .../pyeclib.libs/libgf_complete-pyeclib.so.1 | grep GLIBC_2.7\n0000000000000000      DF *UND*\t0000000000000000 (GLIBC_2.7)  __isoc99_sscanf\n```\nAnd sure enough, [gf-complete is littered with some `sscanf` calls](https://github.com/search?q\u003drepo%3Aceph%2Fgf-complete sscanf\u0026type\u003dcode). I suppose we could try to excise them or something, but IDK that it matters enough, especially given that I\u0027m not sure we actually *want* to go this far out the chain...",
+      "parentUuid": "5fb2103c_0f7a19f6",
+      "range": {
+        "startLine": 19,
+        "startChar": 49,
+        "endLine": 19,
+        "endChar": 59
+      },
+      "revId": "f607095c5ba063d5108458ab9088b97393f5c560",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
