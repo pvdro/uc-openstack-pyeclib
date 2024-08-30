@@ -1,0 +1,11 @@
+---
+- name: Create dist dir
+  file:
+    path: "{{ zuul_work_dir }}/dist"
+    state: directory
+    mode: 0755
+
+- name: Fetch wheel
+  get_url:
+    url: "{{ zj_artifact.url }}"
+    dest: "{{ zuul_work_dir }}/dist/{{ item.url.rstrip('/') | basename }}"
