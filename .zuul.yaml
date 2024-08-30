@@ -93,6 +93,15 @@
       Run unit tests for an OpenStack Python project under cPython
       version 3.9 on top of arm64 architecture.
 
+- job:
+    name: pyeclib-build-wheels-arm64
+    parent: pyeclib-build-wheels
+    nodeset: ubuntu-focal-arm64
+    description: |
+      Build binary manylinux wheels that include ISA-L for ARM64.
+    vars:
+      wheel_target: aarch64
+
 - project-template:
     name: libec-pyeclib-jobs-arm64
     description: |
@@ -102,3 +111,4 @@
       jobs:
         - libec-pyeclib-unit-arm64:
             voting: false
+        - pyeclib-build-wheels-arm64
