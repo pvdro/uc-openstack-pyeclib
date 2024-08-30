@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf9ab6b_0617bc9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-08-30T15:37:25Z",
+      "side": 1,
+      "message": "The `openstack-tox-py313` job is using free-threaded python! I suppose that shouldn\u0027t be so surprising, but pyeclib isn\u0027t ready for it.",
+      "revId": "9bacb6ede2e2c05e9670c916ff33e2576bdd2186",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
