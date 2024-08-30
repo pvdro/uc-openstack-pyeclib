@@ -18,6 +18,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbbb6d0f_cb895d67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-08-30T03:48:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "67cb7729_bbf3c82a",
+      "revId": "fb85099cfeda4a8352cef50f234b96fd9f0ff620",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "936624d8_87ce89fa",
@@ -69,6 +87,47 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7caf22_aa050e6e",
+        "filename": "pack_wheel.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-08-30T03:48:49Z",
+      "side": 1,
+      "message": "Hopefully it\u0027s \"good\" ;-)",
+      "parentUuid": "292f48e6_6660e722",
+      "revId": "fb85099cfeda4a8352cef50f234b96fd9f0ff620",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d71e50_0fb36822",
+        "filename": "pack_wheel.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-08-30T03:48:49Z",
+      "side": 1,
+      "message": "Oh jeeze -- what was *that* about?\n\nSurely that can be scoped down to `subprocess.CalledProcessError`... right?",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 12
+      },
+      "revId": "fb85099cfeda4a8352cef50f234b96fd9f0ff620",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "255d8520_8d7e4424",
@@ -92,6 +151,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a5e70a_cfd27214",
+        "filename": "pack_wheel.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-08-30T03:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "255d8520_8d7e4424",
+      "range": {
+        "startLine": 113,
+        "startChar": 22,
+        "endLine": 113,
+        "endChar": 32
+      },
+      "revId": "fb85099cfeda4a8352cef50f234b96fd9f0ff620",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e74bc85_b280fa22",
@@ -105,6 +188,24 @@
       "writtenOn": "2024-05-02T21:18:57Z",
       "side": 1,
       "message": "This isn\u0027t how `locate_library` works (now?)\n\nEither that needs some `missing_ok` kwarg and we need to use it here, or this needs to catch \u0026 ignore the `RuntimeError`.",
+      "revId": "fb85099cfeda4a8352cef50f234b96fd9f0ff620",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c675174e_17f2ce93",
+        "filename": "pack_wheel.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-08-30T03:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e74bc85_b280fa22",
       "revId": "fb85099cfeda4a8352cef50f234b96fd9f0ff620",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
