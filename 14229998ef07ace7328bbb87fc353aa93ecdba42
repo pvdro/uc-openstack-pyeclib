@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c654d730_8e264ccf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-08-31T02:11:45Z",
+      "side": 1,
+      "message": "recheck\n\nOhhhh yeah, that\u0027s the stuff\n```\n2024-08-31 00:51:06.696359 | TASK [Run twine check on python dist tarball]\n2024-08-31 00:51:07.306344 | ubuntu-focal | /usr/lib/python3/dist-packages/requests/__init__.py:89: RequestsDependencyWarning: urllib3 (2.2.2) or chardet (3.0.4) doesn\u0027t match a supported version!\n2024-08-31 00:51:07.379287 | ubuntu-focal |   warnings.warn(\"urllib3 ({}) or chardet ({}) doesn\u0027t match a supported \"\n2024-08-31 00:51:07.379396 | ubuntu-focal | Checking\n2024-08-31 00:51:07.456561 | ubuntu-focal | dist/pyeclib-1.6.1-cp35-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_\n2024-08-31 00:51:07.456652 | ubuntu-focal | 12_x86_64.manylinux2010_x86_64.whl: \u001b[32mPASSED\u001b[0m\n2024-08-31 00:51:07.457010 | ubuntu-focal | Checking\n2024-08-31 00:51:07.491961 | ubuntu-focal | dist/pyeclib-1.6.1-cp27-cp27m-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2\n2024-08-31 00:51:07.492045 | ubuntu-focal | _12_x86_64.manylinux2010_x86_64.whl: \u001b[32mPASSED\u001b[0m\n2024-08-31 00:51:07.492372 | ubuntu-focal | Checking\n2024-08-31 00:51:07.530036 | ubuntu-focal | dist/pyeclib-1.6.1-cp27-cp27mu-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_\n2024-08-31 00:51:07.530126 | ubuntu-focal | 2_12_x86_64.manylinux2010_x86_64.whl: \u001b[32mPASSED\u001b[0m\n2024-08-31 00:51:07.530421 | ubuntu-focal | Checking\n2024-08-31 00:51:07.564114 | ubuntu-focal | dist/pyeclib-1.6.1-cp35-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl: \u001b[32mPASSED\u001b[0m\n2024-08-31 00:51:07.725563 | ubuntu-focal | Checking dist/pyeclib-1.6.1.tar.gz: \u001b[32mPASSED\u001b[0m\n```",
+      "revId": "14229998ef07ace7328bbb87fc353aa93ecdba42",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f5153bf_b8389e95",
+        "filename": "README.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-08-31T02:11:45Z",
+      "side": 1,
+      "message": "More accurate, plus it trips the `test-release-openstack` job :-)",
+      "revId": "14229998ef07ace7328bbb87fc353aa93ecdba42",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
