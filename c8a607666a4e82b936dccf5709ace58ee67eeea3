@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35afdc58_5f0e2890",
+        "filename": "tools/playbooks/build-wheel/roles/build-pyeclib-wheel/defaults/main.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-03T16:37:16Z",
+      "side": 1,
+      "message": "Should maybe add `wheel_python_version: cp35-cp35m`",
+      "revId": "c8a607666a4e82b936dccf5709ace58ee67eeea3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
