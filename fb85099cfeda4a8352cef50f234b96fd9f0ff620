@@ -70,6 +70,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "308f336a_99ed2cd3",
+        "filename": "Dockerfile",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-03T16:21:15Z",
+      "side": 1,
+      "message": "Done in https://review.opendev.org/c/openstack/pyeclib/+/927564",
+      "parentUuid": "5ea8c472_d8c5f8ab",
+      "revId": "fb85099cfeda4a8352cef50f234b96fd9f0ff620",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "292f48e6_6660e722",
@@ -118,6 +136,30 @@
       "writtenOn": "2024-08-30T03:48:49Z",
       "side": 1,
       "message": "Oh jeeze -- what was *that* about?\n\nSurely that can be scoped down to `subprocess.CalledProcessError`... right?",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 12
+      },
+      "revId": "fb85099cfeda4a8352cef50f234b96fd9f0ff620",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9228aec0_7d687434",
+        "filename": "pack_wheel.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-03T16:21:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d71e50_0fb36822",
       "range": {
         "startLine": 57,
         "startChar": 4,
