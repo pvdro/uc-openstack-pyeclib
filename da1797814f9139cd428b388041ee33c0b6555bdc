@@ -16,6 +16,24 @@
       "message": "We might want to fix the pipeline placement in the parent change.\n\nEven more broadly, though, we might consider folding the arm64 unit test job into the check/gate pipelines.",
       "revId": "da1797814f9139cd428b388041ee33c0b6555bdc",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8dd29f_447b6641",
+        "filename": ".zuul.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-03T19:41:48Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "5b234060_026e7417",
+      "revId": "da1797814f9139cd428b388041ee33c0b6555bdc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }

@@ -22,6 +22,30 @@
       },
       "revId": "502209e44f24f7100dfe3ecbf1fba75d677fd8f7",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2a6f44_b08810a4",
+        "filename": ".zuul.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-03T19:41:48Z",
+      "side": 1,
+      "message": "Done in https://review.opendev.org/c/openstack/pyeclib/+/927867",
+      "parentUuid": "2c4698df_72464ea6",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 43
+      },
+      "revId": "502209e44f24f7100dfe3ecbf1fba75d677fd8f7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
