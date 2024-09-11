@@ -266,6 +266,11 @@ setup(name='pyeclib',
       package_dir={'pyeclib': 'pyeclib'},
       cmdclass={'build': build, 'install': install, 'clean': clean},
       py_modules=['pyeclib.ec_iface', 'pyeclib.core'],
+      entry_points={
+          'console_scripts': [
+              'pyeclib-backend = pyeclib.backend:main',
+          ]
+      },
       command_options={
           'build_sphinx': {
               'build_dir': ('setup.py', 'doc/build')}},
