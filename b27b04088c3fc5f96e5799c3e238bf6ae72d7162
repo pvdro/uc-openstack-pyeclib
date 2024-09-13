@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06831ed_265e05de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-13T22:32:02Z",
+      "side": 1,
+      "message": "Success! Instead of the\n```\n/usr/local/include/python3.13t/Python.h:51:4: error:\n#error \"The limited API is not currently supported in the free-threaded build\"\n```\nwe were getting before, we now get a warning:\n```\nRuntimeWarning: The global interpreter lock (GIL) has been enabled to load\nmodule \u0027pyeclib_c\u0027, which has not declared that it can run safely without\nthe GIL. To override this behavior and keep the GIL disabled (at your own\nrisk), run with PYTHON_GIL\u003d0 or -Xgil\u003d0.\n```\nTwo open questions, though:\n\n1. Should we clear up that warning before this lands? I\u0027m inclined to say no; having proper free-threaded support seems likely to be a bit of work -- work we could defer a bit.\n2. In getting to free-threaded support, do we want to add sufficient locking here in pyeclib, or straighten out liberasurecode to be properly thread-safe then bump up our required minimum version? I\u0027d prefer the latter, but it may be difficult given the lag inherent to distro packages. Maybe there\u0027s something we could do by testing with CI-built wheels? Though that in turn may require that we not test with jerasure...",
+      "revId": "b27b04088c3fc5f96e5799c3e238bf6ae72d7162",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
