@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f188f9e2_f52f170a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-13T21:40:00Z",
+      "side": 1,
+      "message": "The built wheels at https://zuul.opendev.org/t/openstack/build/88a3872f55634ee4b00cefa125042ab2/artifacts and https://zuul.opendev.org/t/openstack/build/58c3eb84f655436ca3f27bdfe4f6b79b/artifacts still have the `abi3` tag 👍\n\nAnd tests pass on https://review.opendev.org/c/openstack/pyeclib/+/927605! \\o/ Previously it\u0027d bomb out like\n```\n/usr/local/include/python3.13t/Python.h:51:4: error:\n#error \"The limited API is not currently supported in the free-threaded build\"\n```\nThough we get a warning:\n```\nRuntimeWarning: The global interpreter lock (GIL) has been enabled to load\nmodule \u0027pyeclib_c\u0027, which has not declared that it can run safely without\nthe GIL. To override this behavior and keep the GIL disabled (at your own\nrisk), run with PYTHON_GIL\u003d0 or -Xgil\u003d0.\n```\nThat\u0027s fine enough, though -- we can sort out on that review whether \"Test under py313\" ought to include \"get pyeclib working on free-threaded python\" or not.",
+      "revId": "1343d39053f2616545fb2a478b3c4e6200b1086a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
