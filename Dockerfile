@@ -6,6 +6,8 @@ ARG TARGET="x86_64"
 
 FROM quay.io/pypa/manylinux2010_x86_64:2021-02-06-3d322a5 AS x86_64
 FROM quay.io/pypa/manylinux2014_aarch64:2021-05-01-a10bece AS aarch64
+FROM quay.io/pypa/musllinux1_1_x86_64:2021-09-18-f12faf3 AS musl_x86_64
+FROM quay.io/pypa/musllinux1_1_aarch64:2021-09-18-f12faf3 AS musl_aarch64
 FROM ${TARGET}
 
 MAINTAINER OpenStack Swift
