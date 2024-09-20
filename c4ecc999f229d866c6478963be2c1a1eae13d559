@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1740f7fa_44843d92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-20T23:34:58Z",
+      "side": 1,
+      "message": "Split off from https://review.opendev.org/c/openstack/pyeclib/+/679902",
+      "revId": "c4ecc999f229d866c6478963be2c1a1eae13d559",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
