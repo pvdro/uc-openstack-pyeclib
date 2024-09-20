@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de93063_25e3250e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-20T23:31:11Z",
+      "side": 1,
+      "message": "Split the patch between this (which is now more targeted) and https://review.opendev.org/c/openstack/pyeclib/+/930079",
+      "revId": "7d3541152985c762b5aeecf2318c905f0f237912",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}

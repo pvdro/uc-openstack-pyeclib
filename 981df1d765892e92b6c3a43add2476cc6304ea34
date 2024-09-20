@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a4de3e_e9a9609f",
+        "filename": ".zuul.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-20T23:31:11Z",
+      "side": 1,
+      "message": "I think this made sense at the time, but it looks like https://github.com/openstack/openstack-zuul-jobs/blob/master/zuul.d/project-templates.yaml hasn\u0027t kept up since adding `openstack-python38-jobs`\n\nSince we now test up through 3.12, I think I\u0027d rather have everything explicitly listed in one place.",
+      "revId": "981df1d765892e92b6c3a43add2476cc6304ea34",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
