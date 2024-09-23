@@ -35,6 +35,23 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f5b0a60_45b4c39c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-09-23T04:02:50Z",
+      "side": 1,
+      "message": "ahh actually they\u0027re libc errnos. So maybe they\u0027ll just work. Let me rework this",
+      "revId": "a5baddd47131b6bf908c4adaac6e7b6518c8d4e4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "224b3f0a_76dddcc6",
