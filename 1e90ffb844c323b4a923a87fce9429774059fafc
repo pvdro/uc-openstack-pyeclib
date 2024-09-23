@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba94e4f9_9c8aae0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-23T16:02:41Z",
+      "side": 1,
+      "message": "Note that upstream, the consensus seems to be that we *should not* go publishing `py313t` wheels until we\u0027re ready to turn off the GIL: https://discuss.python.org/t/free-threading-trove-classifier/62406/59\n\nStill better to test than not test, though!",
+      "revId": "1e90ffb844c323b4a923a87fce9429774059fafc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
