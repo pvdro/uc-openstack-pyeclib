@@ -34,6 +34,24 @@
       "parentUuid": "358ce63a_f2097260",
       "revId": "1cb6c1132abde9d2171d0541ec3329ac5050fcc2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "444e2d67_edc52763",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-23T15:41:14Z",
+      "side": 1,
+      "message": "So I hadn\u0027t actually *tried it* when I said that -- looks like even with the explicit opt-in, we get the warning. And if you explicitly turn off the GIL with `PYTHON_GIL\u003d0`, it\u0027ll go ahead and do it -- I can cherry pick https://review.opendev.org/c/openstack/pyeclib/+/929336 and use that to get segfaults on libec 1.6.2. Oh well.\n\nI\u0027ll still add it, if only as a reminder for what needs to happen later when we want to opt out of the GIL.",
+      "parentUuid": "ab698e70_f74dd215",
+      "revId": "1cb6c1132abde9d2171d0541ec3329ac5050fcc2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
