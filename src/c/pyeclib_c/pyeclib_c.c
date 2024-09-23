@@ -177,6 +177,14 @@ void pyeclib_c_seterr(int ret, const char * prefix) {
             err_class = "ECOutOfMemory";
             err_msg = "Out of memory";
             break;
+        case EDEADLK:
+            err_class = "ECDriverError";
+            err_msg = "Thread already owns lock";
+            break;
+        case EINVAL:
+            err_class = "ECDriverError";
+            err_msg = "Invalid read-write lock";
+            break;
         default:
             err_class = "ECDriverError";
             err_msg = "Unknown error";
@@ -303,6 +311,7 @@ static void
 pyeclib_c_destructor(PyObject *obj)
 {
   pyeclib_t *pyeclib_handle = NULL;  /* pyeclib object to destroy */
+  int ret;
 
   if (!PyCapsule_CheckExact(obj)) {
     pyeclib_c_seterr(-1, "pyeclib_c_destructor");
@@ -313,6 +322,15 @@ pyeclib_c_destructor(PyObject *obj)
   if (pyeclib_handle == NULL) {
     pyeclib_c_seterr(-1, "pyeclib_c_destructor");
   } else {
+    /*
+     * Free up the liberasure instance using liberasurecode.
+     * If it fails due to wrlock issues, fall back to check_and_free_buffer
+     * to GC the instance.
+     */
+    ret = liberasurecode_instance_destroy(pyeclib_handle->ec_desc);
+    if (ret != 0) {
+      pyeclib_c_seterr(ret, "pyeclib_c_destructor");
+    }
     check_and_free_buffer(pyeclib_handle);
   }
   return;
