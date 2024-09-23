@@ -53,6 +53,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9f0315c_b4547a89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-23T16:35:18Z",
+      "side": 1,
+      "message": "Better idea: just make the repairing opt-in.",
+      "parentUuid": "936624d8_87ce89fa",
+      "revId": "fb85099cfeda4a8352cef50f234b96fd9f0ff620",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ea8c472_d8c5f8ab",

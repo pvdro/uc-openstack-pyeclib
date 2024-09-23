@@ -24,6 +24,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa64c45a_97a9cd66",
+        "filename": "pack_wheel.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-23T16:35:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c334ac61_1e9d32c4",
+      "range": {
+        "startLine": 48,
+        "startChar": 56,
+        "endLine": 48,
+        "endChar": 60
+      },
+      "revId": "7efc052a56d3185b54532df2ac3e05b17a34a9fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69a2d916_3cfe1ebd",
