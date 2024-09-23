@@ -16,6 +16,40 @@
       "message": "Was playing with a test. And went down a bunch of rabbitholes to test it nicely.\n\nPushing this version up because it\u0027s the simplest.\n\nI did try and rip the destroy_instance into another python method so I could mock the return code.. but then the destructor needs to be done in python.\n\nStill haven\u0027t figured a good way to mock out a c call in python from a python distrcutor that is actaully in c 😞\n\nSo atm no test 😞",
       "revId": "a5baddd47131b6bf908c4adaac6e7b6518c8d4e4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adcdcdff_620e14fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-23T02:00:12Z",
+      "side": 1,
+      "message": "-1 mainly for the error-swallowing. I wonder though if it\u0027d be better to add a `close` method and have the destructor call *that* -- I feel like I rarely write `del thing`, but reasonably often write `thing.close()`. Plus, I\u0027m not sure that `del` has any promises about the *timing* of destructor calls...",
+      "revId": "a5baddd47131b6bf908c4adaac6e7b6518c8d4e4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "224b3f0a_76dddcc6",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-23T02:00:12Z",
+      "side": 1,
+      "message": "OK, my read on it is that the other possible non-zero returns would be `EINVAL` or `EDEADLK` if there\u0027s any trouble with the lock (based on https://linux.die.net/man/3/pthread_rwlock_wrlock). Neither *should* happen, but I think I\u0027d still prefer that we do something like\n```\nif (ret !\u003d 0) {\n    pyeclib_c_seterr(ret, \"pyeclib_c_destructor\");\n}\n```\nSwallowing the error entirely seems likely to cause confusion later (if we ever trip it). This also leaves us more resilient in case liberasurecode needs to start returning other non-lock-related errors.",
+      "revId": "a5baddd47131b6bf908c4adaac6e7b6518c8d4e4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
