@@ -50,6 +50,24 @@
       "message": "OK, my read on it is that the other possible non-zero returns would be `EINVAL` or `EDEADLK` if there\u0027s any trouble with the lock (based on https://linux.die.net/man/3/pthread_rwlock_wrlock). Neither *should* happen, but I think I\u0027d still prefer that we do something like\n```\nif (ret !\u003d 0) {\n    pyeclib_c_seterr(ret, \"pyeclib_c_destructor\");\n}\n```\nSwallowing the error entirely seems likely to cause confusion later (if we ever trip it). This also leaves us more resilient in case liberasurecode needs to start returning other non-lock-related errors.",
       "revId": "a5baddd47131b6bf908c4adaac6e7b6518c8d4e4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d5b689b_0b3cfdbd",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-09-23T02:21:25Z",
+      "side": 1,
+      "message": "yeah, good point. I initially had a \n```ifdef_errocode_h````\n\nTo catch and deal with them properly. but yeah, your way is better because they\u0027re no swollowed up. Good call.",
+      "parentUuid": "224b3f0a_76dddcc6",
+      "revId": "a5baddd47131b6bf908c4adaac6e7b6518c8d4e4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
