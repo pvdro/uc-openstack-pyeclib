@@ -308,6 +308,7 @@ static void
 pyeclib_c_destructor(PyObject *obj)
 {
   pyeclib_t *pyeclib_handle = NULL;  /* pyeclib object to destroy */
+  int ret;
 
   if (!PyCapsule_CheckExact(obj)) {
     pyeclib_c_seterr(-1, "pyeclib_c_destructor");
@@ -318,6 +319,19 @@ pyeclib_c_destructor(PyObject *obj)
   if (pyeclib_handle == NULL) {
     pyeclib_c_seterr(-1, "pyeclib_c_destructor");
   } else {
+    /*
+     * Free up the liberasure instance using liberasurecode.
+     * If it fails due to wrlock issues, fall back to check_and_free_buffer
+     * to GC the instance.
+     */
+    ret = liberasurecode_instance_destroy(pyeclib_handle->ec_desc);
+    switch (ret) {
+      case -EBACKENDNOTAVAIL:
+        pyeclib_c_seterr(-EBACKENDNOTAVAIL, "pyeclib_c_destructor");
+        break;
+      default:
+        /* Just fall through to check_and_free_buffer */
+    }
     check_and_free_buffer(pyeclib_handle);
   }
   return;
