@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b488678_fef2a753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-09-23T01:48:38Z",
+      "side": 1,
+      "message": "Was playing with a test. And went down a bunch of rabbitholes to test it nicely.\n\nPushing this version up because it\u0027s the simplest.\n\nI did try and rip the destroy_instance into another python method so I could mock the return code.. but then the destructor needs to be done in python.\n\nStill haven\u0027t figured a good way to mock out a c call in python from a python distrcutor that is actaully in c 😞\n\nSo atm no test 😞",
+      "revId": "a5baddd47131b6bf908c4adaac6e7b6518c8d4e4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
