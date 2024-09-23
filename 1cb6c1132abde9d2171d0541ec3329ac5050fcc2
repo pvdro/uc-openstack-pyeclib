@@ -16,6 +16,24 @@
       "message": "Maybe we should add a\n```\n#ifdef Py_GIL_DISABLED\n    PyUnstable_Module_SetGIL(m, Py_MOD_GIL_USED);\n#endif\n```\nto `MOD_INIT`? I *think* that might quiet the `RuntimeWarning`:\n```\nThe global interpreter lock (GIL) has been enabled to load module \u0027pyeclib_c\u0027,\nwhich has not declared that it can run safely without the GIL. To override\nthis behavior and keep the GIL disabled (at your own risk), run with\nPYTHON_GIL\u003d0 or -Xgil\u003d0.\n```",
       "revId": "1cb6c1132abde9d2171d0541ec3329ac5050fcc2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab698e70_f74dd215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-09-23T07:55:34Z",
+      "side": 1,
+      "message": "ok so `Py_MOD_GIL_USED` is used to indicate we want the GIL in pyeclib\u0027s case.\n\nI guess for now that makes sense. we can always change it to `Py_MOD_GIL_NOT_USED` when we\u0027re ready to support it!\n\nSo yeah, let\u0027s add it and remove the warning.",
+      "parentUuid": "358ce63a_f2097260",
+      "revId": "1cb6c1132abde9d2171d0541ec3329ac5050fcc2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
