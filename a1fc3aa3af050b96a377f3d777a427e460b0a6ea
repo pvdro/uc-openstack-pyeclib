@@ -16,6 +16,23 @@
       "message": "recheck\n\ntimeout so let\u0027s try again",
       "revId": "a1fc3aa3af050b96a377f3d777a427e460b0a6ea",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8c6709_9ea93b0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-09-23T08:22:20Z",
+      "side": 1,
+      "message": "Currently having issues following the commit message instructions.. I am using podman though. The image build via podman worked fine, but calling it isn\u0027t working.. so need to dig into that.\n\nI wonder if it needs to be done in prividged more or if I could get away with a rootless container.\n```\n$ for v in cp27-cp27m cp27-cp27mu cp35-cp35m ; do\n\u003e docker run --rm --env PYTHON_VERSION\u003d$v --volume $PWD:/output:Z d4b5a036c8de9d877e240536cd7c25ec424e035d439b688d9077abb78e9fd09e\n\u003e done\nEmulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.\nError: lsetxattr /home/matt/dev_env/saios/1/pyeclib/build: operation not permitted\nEmulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.\nError: lsetxattr /home/matt/dev_env/saios/1/pyeclib/build: operation not permitted\nEmulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.\nError: lsetxattr /home/matt/dev_env/saios/1/pyeclib/build: operation not permitted\n```\n\nAnyway, it\u0027s getting late, so that\u0027s a rabbit hole for tomorrow.. no doubt its an operator error, not a Tim issue 😊",
+      "revId": "a1fc3aa3af050b96a377f3d777a427e460b0a6ea",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
