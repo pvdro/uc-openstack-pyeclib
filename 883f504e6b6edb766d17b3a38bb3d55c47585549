@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d13b14_3bf99260",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-09-23T07:47:34Z",
+      "side": 0,
+      "message": "OK, for those reviewing at home. This definition can be used to define the minimum supported python.\n\nBasically Tim is getting the build tooling to add it for us. which does feel better as we can also controller the build tooling, so less hardcoded code seems like a win to me! \nWe can alway add it back if we ever need to limit it again.",
+      "revId": "883f504e6b6edb766d17b3a38bb3d55c47585549",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
