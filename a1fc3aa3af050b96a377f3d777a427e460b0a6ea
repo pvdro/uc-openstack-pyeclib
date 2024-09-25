@@ -128,6 +128,23 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a8d18c_40daeae2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-09-25T07:21:35Z",
+      "side": 1,
+      "message": "nice!\n\n```\n$ pip install swift\nCollecting swift\n  Downloading swift-2.34.0-py2.py3-none-any.whl.metadata (8.7 kB)\nCollecting PasteDeploy\u003e\u003d2.0.0 (from swift)\n  Using cached PasteDeploy-3.1.0-py3-none-any.whl.metadata (2.7 kB)\nRequirement already satisfied: PyECLib\u003e\u003d1.3.1 in ./test_venv/lib64/python3.9/site-packages (from swift) (1.6.1)\n```",
+      "revId": "a1fc3aa3af050b96a377f3d777a427e460b0a6ea",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29fe59c4_f7aea58f",
