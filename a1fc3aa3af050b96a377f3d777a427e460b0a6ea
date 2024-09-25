@@ -78,6 +78,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bab5d3c7_b6cc2f4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-09-25T07:06:27Z",
+      "side": 1,
+      "message": "Well its on an EXT4 filesystem on top of LVM.. so that\u0027s weird. Sure enough though if I add a `--privileged` and remove the :Z then it seems to work\n\n[UPDATE]: Ok I don\u0027t need the `--privileged` if I turn selinux to permissive mode. Otherwise I get permission errors copying to the output volume mount.\n\nBUT at least I got them to build now.",
+      "parentUuid": "3b36a795_46d0f70e",
+      "revId": "a1fc3aa3af050b96a377f3d777a427e460b0a6ea",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29fe59c4_f7aea58f",
         "filename": "pack_wheel.py",
         "patchSetId": 18
