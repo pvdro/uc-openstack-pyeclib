@@ -16,6 +16,23 @@
       "message": "For other reviewers musllinux info is: https://peps.python.org/pep-0656/",
       "revId": "46aa2e214b310523e69decada0f82955cda86bdd",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "076c4a5e_1a684d76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-25T17:59:04Z",
+      "side": 1,
+      "message": "recheck\n\nSome transient centos-9-stream repo error.",
+      "revId": "46aa2e214b310523e69decada0f82955cda86bdd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
