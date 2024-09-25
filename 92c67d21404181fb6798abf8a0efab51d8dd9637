@@ -46,6 +46,30 @@
       },
       "revId": "92c67d21404181fb6798abf8a0efab51d8dd9637",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea03784_85b5dc7f",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-09-25T06:50:57Z",
+      "side": 1,
+      "message": "If I just add another:\n\n```\n+        # Attempting to take another lock does fail as expected\n+        self.assertEqual(errno.EDEADLK, libc.pthread_rwlock_wrlock(\n+            libec.active_instances_rwlock))\n```\n\nInto your test we get back the EDEADLK. So I guess we have a lock but in a different process, so not actually grabbing the threadlock the python object has.",
+      "parentUuid": "0bb93e8c_31e53543",
+      "range": {
+        "startLine": 185,
+        "startChar": 13,
+        "endLine": 185,
+        "endChar": 21
+      },
+      "revId": "92c67d21404181fb6798abf8a0efab51d8dd9637",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
