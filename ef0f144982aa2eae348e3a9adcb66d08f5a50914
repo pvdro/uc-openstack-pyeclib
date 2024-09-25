@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0462e906_cd5ff425",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-25T17:58:44Z",
+      "side": 1,
+      "message": "recheck\n\nSome transient centos-9-stream repo error.",
+      "revId": "ef0f144982aa2eae348e3a9adcb66d08f5a50914",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
