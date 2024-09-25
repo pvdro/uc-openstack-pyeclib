@@ -73,7 +73,13 @@ if [ -n "$LIBERASURECODE_REF" ]; then
     git checkout FETCH_HEAD
 fi
 ./autogen.sh
-./configure --prefix "$VIRTUAL_ENV"
+if [ -n "$LIBERASURECODE_REF" ]; then
+    # liberasurecode<1.6.0 had some macros that could lead to warnings; see
+    # https://opendev.org/openstack/liberasurecode/commit/e426aee9
+    ./configure --prefix "$VIRTUAL_ENV" --disable-werror
+else
+    ./configure --prefix "$VIRTUAL_ENV"
+fi
 make
 make install
 popd

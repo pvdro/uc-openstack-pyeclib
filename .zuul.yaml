@@ -1,6 +1,6 @@
 - project:
     templates:
-      - openstack-python-jobs
+      - openstack-python3-jobs
       - libec-pyeclib-jobs-arm64
       - build-openstack-docs-pti
     check:
@@ -14,16 +14,11 @@
             pre-run: tools/playbooks/release-wheel/download-artifacts.yaml
             vars:
               build_wheel: false
-        - openstack-tox-py35: &py35_overrides
-            ansible-version: 8
+        - openstack-tox-py39: &py39_overrides
             vars:
-              tox_envlist: py35-compilelibs
+              tox_envlist: py39-compilelibs
               tox_environment:
                 LIBERASURECODE_REF: '1.4.0'
-        - openstack-tox-py36
-        - openstack-tox-py37
-        - openstack-tox-py38
-        - openstack-tox-py39
         - openstack-tox-py310
         - openstack-tox-py311
         - openstack-tox-py312
@@ -36,11 +31,7 @@
         - pyeclib-build-wheels
         - pyeclib-build-wheels-arm64
         - test-release-openstack: *release_overrides
-        - openstack-tox-py35: *py35_overrides
-        - openstack-tox-py36
-        - openstack-tox-py37
-        - openstack-tox-py38
-        - openstack-tox-py39
+        - openstack-tox-py39: *py39_overrides
         - openstack-tox-py310
         - openstack-tox-py311
         - openstack-tox-py312
