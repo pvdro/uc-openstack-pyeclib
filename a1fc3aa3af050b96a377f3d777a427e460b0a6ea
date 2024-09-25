@@ -111,6 +111,23 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e1b6150_8a54c417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-09-25T07:19:47Z",
+      "side": 1,
+      "message": "Just a simple install to a fresh venv is pretty cool:\n\n```\n$ tree test_venv/lib64/python3.9/site-packages/\ntest_venv/lib64/python3.9/site-packages/\n├── pyeclib\n│   ├── core.py\n│   ├── ec_iface.py\n│   ├── enum.py\n│   ├── __init__.py\n│   ├── __pycache__\n│   │   ├── core.cpython-39.pyc\n│   │   ├── ec_iface.cpython-39.pyc\n│   │   ├── enum.cpython-39.pyc\n│   │   ├── __init__.cpython-39.pyc\n│   │   └── utils.cpython-39.pyc\n│   └── utils.py\n├── pyeclib-1.6.1.dist-info\n│   ├── AUTHORS\n│   ├── direct_url.json\n│   ├── INSTALLER\n│   ├── LICENSE\n│   ├── METADATA\n│   ├── RECORD\n│   ├── REQUESTED\n│   ├── top_level.txt\n│   └── WHEEL\n├── pyeclib_c.abi3.so\n└── pyeclib.libs\n    ├── liberasurecode-pyeclib.so.1\n    ├── liberasurecode_rs_vand-pyeclib.so.1\n    ├── libisal-pyeclib.so.2\n    ├── libnullcode-pyeclib.so.1\n    └── libXorcode-pyeclib.so.1\n```",
+      "revId": "a1fc3aa3af050b96a377f3d777a427e460b0a6ea",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29fe59c4_f7aea58f",
