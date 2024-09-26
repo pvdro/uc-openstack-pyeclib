@@ -145,6 +145,23 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbd0d8b_38f767d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-09-26T06:03:00Z",
+      "side": 1,
+      "message": "Something isn\u0027t working for me. When I create a container (so I can have a clean env). I picked rocky 9. Created an venv and installed the wheel. When I try and encode and decode using pyeclib I get:\n\n```\n(test_venv) bash-5.1# strace -o /tmp/dodytest.strace python dodgytest.py \nTraceback (most recent call last):\n  File \"/root/dodgytest.py\", line 1, in \u003cmodule\u003e\n    from pyeclib.ec_iface import ECDriver\n  File \"/root/pyeclib/ec_iface.py\", line 29, in \u003cmodule\u003e\n    from pyeclib_c import get_liberasurecode_version\nImportError: liberasurecode.so.1: cannot open shared object file: No such file or directory\n(test_venv) bash-5.1# find test_venv/ -name \nfind: missing argument to `-name\u0027\n(test_venv) bash-5.1# \n(test_venv) bash-5.1# find test_venv/ -name \"liberasurecode.so.1\"\n(test_venv) bash-5.1# ls test\ntest/                  test-requirements.txt  test_venv/             \n(test_venv) bash-5.1# ls test\ntest/                  test-requirements.txt  test_venv/             \n(test_venv) bash-5.1# ls test_venv/\n.gitignore  bin/        include/    lib/        lib64/      pyvenv.cfg  \n(test_venv) bash-5.1# ls test_venv/\n.gitignore  bin/        include/    lib/        lib64/      pyvenv.cfg  \n(test_venv) bash-5.1# ls test_venv/\n.gitignore  bin/        include/    lib/        lib64/      pyvenv.cfg  \n(test_venv) bash-5.1# ls test_venv/lib64/python3.9/site-packages/\n_distutils_hack/             pip-21.2.3.dist-info/        pyeclib-1.6.1.dist-info/     setuptools/                  \ndistutils-precedence.pth     pkg_resources/               pyeclib.libs/                setuptools-53.0.0.dist-info/ \npip/                         pyeclib/                     pyeclib_c.abi3.so            \n(test_venv) bash-5.1# ls test_venv/lib64/python3.9/site-packages/pyeclib\npyeclib/                 pyeclib-1.6.1.dist-info/ pyeclib.libs/            pyeclib_c.abi3.so        \n(test_venv) bash-5.1# ls test_venv/lib64/python3.9/site-packages/pyeclib.libs/lib\nlibXorcode-pyeclib.so.1              liberasurecode_rs_vand-pyeclib.so.1  libnullcode-pyeclib.so.1             \nliberasurecode-pyeclib.so.1          libisal-pyeclib.so.2                 \n(test_venv) bash-5.1# ls test_venv/lib64/python3.9/site-packages/pyeclib.libs/lib\nlibXorcode-pyeclib.so.1              liberasurecode_rs_vand-pyeclib.so.1  libnullcode-pyeclib.so.1             \nliberasurecode-pyeclib.so.1          libisal-pyeclib.so.2\n``` \n\nSo the searching or the renaming in the elf file doesn\u0027t seem to be working for me. I guess it\u0027s time I learnt more about wheels, elf format etc.",
+      "revId": "a1fc3aa3af050b96a377f3d777a427e460b0a6ea",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29fe59c4_f7aea58f",
