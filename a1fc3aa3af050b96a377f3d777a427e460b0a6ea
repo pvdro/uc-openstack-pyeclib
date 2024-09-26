@@ -162,6 +162,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b8b4084_6f8c0552",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-26T18:24:52Z",
+      "side": 1,
+      "message": "Check the linkage on `pyeclib_c.abi3.so` -- that `liberasurecode.so.1: cannot open shared object file` seems funny to me; I\u0027m pretty sure it should have been looking for `liberasurecode-pyeclib.so.1`\n```\n$ ldd ~/py3/lib/python3.12/site-packages/pyeclib_c.abi3.so \n\tlinux-vdso.so.1 (0x00007ffd5c3a8000)\n\tliberasurecode-pyeclib.so.1 \u003d\u003e /home/tburke/py3/lib/python3.12/site-packages/pyeclib.libs/liberasurecode-pyeclib.so.1 (0x00007ab345600000)\n\tlibpthread.so.0 \u003d\u003e /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007ab345ff8000)\n\tlibc.so.6 \u003d\u003e /lib/x86_64-linux-gnu/libc.so.6 (0x00007ab345200000)\n\tlibnullcode-pyeclib.so.1 \u003d\u003e /home/tburke/py3/lib/python3.12/site-packages/pyeclib.libs/libnullcode-pyeclib.so.1 (0x00007ab344c00000)\n\tlibXorcode-pyeclib.so.1 \u003d\u003e /home/tburke/py3/lib/python3.12/site-packages/pyeclib.libs/libXorcode-pyeclib.so.1 (0x00007ab344600000)\n\tliberasurecode_rs_vand-pyeclib.so.1 \u003d\u003e /home/tburke/py3/lib/python3.12/site-packages/pyeclib.libs/liberasurecode_rs_vand-pyeclib.so.1 (0x00007ab344000000)\n\tlibm.so.6 \u003d\u003e /lib/x86_64-linux-gnu/libm.so.6 (0x00007ab345f0d000)\n\tlibz.so.1 \u003d\u003e /lib/x86_64-linux-gnu/libz.so.1 (0x00007ab345ef1000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007ab346017000)\n```\n(Side note: it\u0027s weird to me that we link against the various backends...)\n\nMaybe `pyeclib_c.abi3.so` was already built locally, then got copied in during the image build, and `bdist_wheel` didn\u0027t bother to rebuild it? Probably ought to add `*.so` to `.dockerignore`...",
+      "parentUuid": "1bbd0d8b_38f767d9",
+      "revId": "a1fc3aa3af050b96a377f3d777a427e460b0a6ea",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29fe59c4_f7aea58f",
