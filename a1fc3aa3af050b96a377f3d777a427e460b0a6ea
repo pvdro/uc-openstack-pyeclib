@@ -198,6 +198,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e749608a_119cc208",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-09-27T03:33:02Z",
+      "side": 1,
+      "message": "Worst case, maybe try testing with the CI-built wheels later in the chain -- I know I\u0027ve been having good luck with them: https://zuul.opendev.org/t/openstack/build/f562ada783b94d93a4510e897ee272a6/artifacts\n\nIt can be a little finicky, though -- depending on which cloud is hosting the logs, the wheel may be gzipped, which would prevent being able to just run `pip install $WHL_URL`; gotta do something more like `curl --compressed -O $WHL_URL \u0026\u0026 pip install $WHL`",
+      "parentUuid": "db475eae_981763c6",
+      "revId": "a1fc3aa3af050b96a377f3d777a427e460b0a6ea",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29fe59c4_f7aea58f",
