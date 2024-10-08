@@ -276,12 +276,10 @@ pyeclib_c_init(PyObject *self, PyObject *args)
                                      pyeclib_c_destructor);
 #endif /* Py_CAPSULE_H */
 
-  /* Clean up the allocated memory on error, or update the ref count */
+  /* Clean up the allocated memory on error */
   if (pyeclib_obj_handle == NULL) {
     pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_init");
     goto cleanup;
-  } else {
-    Py_INCREF(pyeclib_obj_handle);
   }
 
 exit:
