@@ -280,8 +280,6 @@ pyeclib_c_init(PyObject *self, PyObject *args)
   if (pyeclib_obj_handle == NULL) {
     pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_init");
     goto cleanup;
-  } else {
-    Py_INCREF(pyeclib_obj_handle);
   }
 
 exit:
