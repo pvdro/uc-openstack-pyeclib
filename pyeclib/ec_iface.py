@@ -250,6 +250,13 @@ class ECDriver(object):
             self.k,
             self.m)
 
+    def close(self):
+        self.ec_lib_reference.close()
+
+    def __del__(self):
+        if hasattr(self, 'ec_lib_reference'):
+            self.close()
+
     def encode(self, data_bytes):
         """
         Encode an arbitrary-sized string
