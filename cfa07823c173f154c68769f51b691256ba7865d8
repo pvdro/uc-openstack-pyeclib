@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24fc73e6_94262512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-10-08T06:02:42Z",
+      "side": 1,
+      "message": "It\u0027s pretty cool that we can just install the wheel and it works.\n\nI\u0027ve done some testing on a fresh container to simulate a fresh install. \n\nAn install of the wheel on my box that does have liberaurecode still links (as expected) to the wheels in the venv:\n\n```\n$ ldd venv/lib64/python3.9/site-packages/pyeclib_c.abi3.so \nldd: warning: you do not have execution permission for `venv/lib64/python3.9/site-packages/pyeclib_c.abi3.so\u0027\n\tlinux-vdso.so.1 (0x00007fb771e34000)\n\tliberasurecode-pyeclib.so.1 \u003d\u003e /home/matt/dev_env/saios/1/pyeclib/venv/lib64/python3.9/site-packages/pyeclib.libs/liberasurecode-pyeclib.so.1 (0x00007fb771400000)\n\tlibpthread.so.0 \u003d\u003e /usr/lib64/libpthread.so.0 (0x00007fb771e19000)\n\tlibc.so.6 \u003d\u003e /usr/lib64/libc.so.6 (0x00007fb771c37000)\n\tlibnullcode-pyeclib.so.1 \u003d\u003e /home/matt/dev_env/saios/1/pyeclib/venv/lib64/python3.9/site-packages/pyeclib.libs/libnullcode-pyeclib.so.1 (0x00007fb770e00000)\n\tlibXorcode-pyeclib.so.1 \u003d\u003e /home/matt/dev_env/saios/1/pyeclib/venv/lib64/python3.9/site-packages/pyeclib.libs/libXorcode-pyeclib.so.1 (0x00007fb770800000)\n\tliberasurecode_rs_vand-pyeclib.so.1 \u003d\u003e /home/matt/dev_env/saios/1/pyeclib/venv/lib64/python3.9/site-packages/pyeclib.libs/liberasurecode_rs_vand-pyeclib.so.1 (0x00007fb770200000)\n\tlibm.so.6 \u003d\u003e /usr/lib64/libm.so.6 (0x00007fb77191f000)\n\tlibz.so.1 \u003d\u003e /usr/lib64/libz.so.1 (0x00007fb771c1b000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fb771e36000)\n```\n\nNice, when stracing it on my system using the venv we can see it look for the lib names elsewhere but eventually finds them in the venv:\n\n```\n$ grep \"pyeclib.so.2\" dodgytest.strace\nopenat(AT_FDCWD, \"/home/matt/dev_env/saios/1/pyeclib/venv/lib64/python3.9/site-packages/pyeclib.libs/libJerasure-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopenat(AT_FDCWD, \"/lib64/glibc-hwcaps/x86-64-v3/libJerasure-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopenat(AT_FDCWD, \"/lib64/glibc-hwcaps/x86-64-v2/libJerasure-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopenat(AT_FDCWD, \"/lib64/libJerasure-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopenat(AT_FDCWD, \"/usr/lib64/glibc-hwcaps/x86-64-v3/libJerasure-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopenat(AT_FDCWD, \"/usr/lib64/glibc-hwcaps/x86-64-v2/libJerasure-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopenat(AT_FDCWD, \"/usr/lib64/libJerasure-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopenat(AT_FDCWD, \"/home/matt/dev_env/saios/1/pyeclib/venv/lib64/python3.9/site-packages/pyeclib.libs/libJerasure-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopenat(AT_FDCWD, \"/lib64/libJerasure-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopenat(AT_FDCWD, \"/usr/lib64/libJerasure-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopenat(AT_FDCWD, \"/home/matt/dev_env/saios/1/pyeclib/venv/lib64/python3.9/site-packages/pyeclib.libs/libisal-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d 3\nopenat(AT_FDCWD, \"/home/matt/dev_env/saios/1/pyeclib/venv/lib64/python3.9/site-packages/pyeclib.libs/libisal-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d 3\n```\n\nSo the rename to have the `-pyeclib` is a good move",
+      "revId": "cfa07823c173f154c68769f51b691256ba7865d8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}

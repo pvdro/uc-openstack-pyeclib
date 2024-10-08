@@ -24,6 +24,23 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "21bdf0da_24b8a940",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-10-08T06:02:42Z",
+      "side": 1,
+      "message": "I wonder if we also need to mention you might need to run this with selinux in permissive mode.. but that\u0027s probably out of scope.",
+      "revId": "a1fc3aa3af050b96a377f3d777a427e460b0a6ea",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "98a70857_860721b9",
@@ -212,6 +229,24 @@
       "side": 1,
       "message": "Worst case, maybe try testing with the CI-built wheels later in the chain -- I know I\u0027ve been having good luck with them: https://zuul.opendev.org/t/openstack/build/f562ada783b94d93a4510e897ee272a6/artifacts\n\nIt can be a little finicky, though -- depending on which cloud is hosting the logs, the wheel may be gzipped, which would prevent being able to just run `pip install $WHL_URL`; gotta do something more like `curl --compressed -O $WHL_URL \u0026\u0026 pip install $WHL`",
       "parentUuid": "db475eae_981763c6",
+      "revId": "a1fc3aa3af050b96a377f3d777a427e460b0a6ea",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f404c581_3ff0b259",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-10-08T06:02:42Z",
+      "side": 1,
+      "message": "OK I\u0027ve done a `git clean -fx` and then started again. And this time it worked well.\n\n```\n# python dodgytest.py\n# ldd venv/lib64/python3.6/site-packages/pyeclib_c.abi3.so \nldd: warning: you do not have execution permission for `venv/lib64/python3.6/site-packages/pyeclib_c.abi3.so\u0027\n\tlinux-vdso.so.1 (0x00007f74d5627000)\n\tliberasurecode-pyeclib.so.1 \u003d\u003e /root/venv/lib64/python3.6/site-packages/pyeclib.libs/liberasurecode-pyeclib.so.1 (0x00007f74d4a00000)\n\tlibpthread.so.0 \u003d\u003e /lib64/libpthread.so.0 (0x00007f74d4600000)\n\tlibc.so.6 \u003d\u003e /lib64/libc.so.6 (0x00007f74d4200000)\n\tlibnullcode-pyeclib.so.1 \u003d\u003e /root/venv/lib64/python3.6/site-packages/pyeclib.libs/libnullcode-pyeclib.so.1 (0x00007f74d3e00000)\n\tlibXorcode-pyeclib.so.1 \u003d\u003e /root/venv/lib64/python3.6/site-packages/pyeclib.libs/libXorcode-pyeclib.so.1 (0x00007f74d3a00000)\n\tliberasurecode_rs_vand-pyeclib.so.1 \u003d\u003e /root/venv/lib64/python3.6/site-packages/pyeclib.libs/liberasurecode_rs_vand-pyeclib.so.1 (0x00007f74d3600000)\n\tlibm.so.6 \u003d\u003e /lib64/libm.so.6 (0x00007f74d3200000)\n\tlibz.so.1 \u003d\u003e /lib64/libz.so.1 (0x00007f74d2e00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f74d5200000)\n```\n\nWhere dodgytest.py is:\n\n```\nimport random\nfrom pyeclib.ec_iface import ECDriver\n\npyeclib_driver \u003d ECDriver(k\u003d8, m\u003d4, ec_type\u003d\u0027liberasurecode_rs_vand\u0027)\ndata \u003d b\"abcdefghijklmnopqrstuvwxyz\" * 100\nencoded \u003d pyeclib_driver.encode(data)\n\nnums \u003d [r for r in range(len(encoded))]\nrandom.shuffle(nums)\ndecoded \u003d pyeclib_driver.decode([encoded[i] for i in nums[:8]])\n\nassert data \u003d\u003d decoded\n```\n\nSo I guess it was finding the old so file... so a gotacha when building it the wheels maybe.",
+      "parentUuid": "e749608a_119cc208",
       "revId": "a1fc3aa3af050b96a377f3d777a427e460b0a6ea",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
