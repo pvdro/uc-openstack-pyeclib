@@ -16,6 +16,24 @@
       "message": "Oh, fun -- I think this is a leak: the `PyCapsule_New` should already be giving us a strong reference.",
       "revId": "97364018d0c635e08cfa1f428476195da0ecc13c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e995eac7_092d1878",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-08T18:01:51Z",
+      "side": 1,
+      "message": "https://review.opendev.org/c/openstack/pyeclib/+/931822\n\nAlso, vaguely related: https://review.opendev.org/c/openstack/pyeclib/+/931825",
+      "parentUuid": "e909ab85_8f17c847",
+      "revId": "97364018d0c635e08cfa1f428476195da0ecc13c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
