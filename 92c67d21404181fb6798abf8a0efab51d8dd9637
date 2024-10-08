@@ -70,6 +70,30 @@
       },
       "revId": "92c67d21404181fb6798abf8a0efab51d8dd9637",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b1dd33_fb7e6435",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-08T04:51:07Z",
+      "side": 1,
+      "message": "Some printf-debugging got me to a point that I could trigger the new message: https://paste.opendev.org/show/brwVrGYAuv5hKkhhN6BL/\n\nBut it\u0027s mostly left me scratching my head more than ever. It does **not** blow up where I expect (and as a result, blows up every following test, as the lock is not released), and if I uncomment the manual garbage-collection, *the error is never raised* even though I see all the messages from the destructor running??\n\nI can\u0027t help but wonder if it might be better for us to add a `deinit` to pyeclib_c and then hang a `close` off `ECPyECLibDriver` or something, and avoid messing with destructors if at all possible.",
+      "parentUuid": "aea03784_85b5dc7f",
+      "range": {
+        "startLine": 185,
+        "startChar": 13,
+        "endLine": 185,
+        "endChar": 21
+      },
+      "revId": "92c67d21404181fb6798abf8a0efab51d8dd9637",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
