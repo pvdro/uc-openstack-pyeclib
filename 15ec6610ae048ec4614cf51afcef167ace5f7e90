@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc32015_e4143616",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-08T22:38:26Z",
+      "side": 1,
+      "message": "They publish no logs and they bomb out in about 10s -- but this seemed to fix it! After the next wheel-ful release, we should drop py35 (and py27!) entirely -- and probably py36.",
+      "revId": "15ec6610ae048ec4614cf51afcef167ace5f7e90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
