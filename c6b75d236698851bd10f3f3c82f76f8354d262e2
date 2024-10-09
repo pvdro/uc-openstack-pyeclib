@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b03e682_6eca0322",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-09T23:22:58Z",
+      "side": 1,
+      "message": "Unless someone else holds a reference, too. 😕",
+      "parentUuid": "97a0d983_11c385f9",
+      "revId": "c6b75d236698851bd10f3f3c82f76f8354d262e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e96f943_b431e810",
         "filename": "src/c/pyeclib_c/pyeclib_c.c",
         "patchSetId": 3
@@ -88,6 +106,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "168a1adb_82e3417a",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-09T23:22:58Z",
+      "side": 1,
+      "message": "Hmm... if we do that, I think we need to *not* call `pyeclib_c_seterr`... which feels off. Or -- maybe I could have the return switched off `set_err`, too...",
+      "parentUuid": "5e96f943_b431e810",
+      "revId": "c6b75d236698851bd10f3f3c82f76f8354d262e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51d0bad8_142b0033",
         "filename": "src/c/pyeclib_c/pyeclib_c.c",
         "patchSetId": 3
@@ -99,6 +135,24 @@
       "writtenOn": "2024-10-09T23:06:23Z",
       "side": 1,
       "message": "If we still have a handle present, should we try and `check_and_free_buffer` and free it. Or just let the GC try that later?",
+      "revId": "c6b75d236698851bd10f3f3c82f76f8354d262e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e18d6bb2_0cd8031e",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-09T23:22:58Z",
+      "side": 1,
+      "message": "No, we want to hold off until the capsule is truly GC\u0027ed -- otherwise (IIRC) we get segfaults if someone tries to use after `close`. This way, they just get `ECBackendInstanceNotAvailable`.",
+      "parentUuid": "51d0bad8_142b0033",
       "revId": "c6b75d236698851bd10f3f3c82f76f8354d262e2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
