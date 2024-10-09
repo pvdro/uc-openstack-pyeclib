@@ -50,6 +50,29 @@
       "message": "Great! So now we clean up the rest of the struct properly.",
       "revId": "ee237e8040c1eadc5c4626e1dcec5815bc635fa0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3a865f_9fffca31",
+        "filename": "test/test_pyeclib_c.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-09T23:50:23Z",
+      "side": 1,
+      "message": "Hmm... arguably, instance-not-available could be the one error case where we could swallow it...",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 484,
+        "endChar": 37
+      },
+      "revId": "ee237e8040c1eadc5c4626e1dcec5815bc635fa0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }

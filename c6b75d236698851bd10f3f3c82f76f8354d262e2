@@ -124,6 +124,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d119f939_6397322f",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-09T23:50:23Z",
+      "side": 1,
+      "message": "Could change to just `if (!_destroy(obj, 1)) {` or `if (_destroy(obj, 1) \u003d\u003d NULL) {` -- I\u0027d been debating about trying to return `-pyeclib_handle` if calling `liberasurecode_instance_destroy` failed, but compiler didn\u0027t care for that...",
+      "revId": "c6b75d236698851bd10f3f3c82f76f8354d262e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51d0bad8_142b0033",
         "filename": "src/c/pyeclib_c/pyeclib_c.c",
         "patchSetId": 3
