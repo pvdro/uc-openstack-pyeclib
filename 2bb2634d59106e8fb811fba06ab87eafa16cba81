@@ -52,6 +52,42 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b4aa5c_75cb3b71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-09T03:24:39Z",
+      "side": 1,
+      "message": "Might be worth trying something like\n```\nmd5sum pyeclib-1.6.1-cp35-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl\nmd5sum \u003c( gunzip \u003c pyeclib-1.6.1-cp35-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl.1 )\n```\nI think one of them has just been compressed and extra time.",
+      "parentUuid": "4bb8353e_776d587d",
+      "revId": "2bb2634d59106e8fb811fba06ab87eafa16cba81",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45042d48_4542f3ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-09T03:24:39Z",
+      "side": 1,
+      "message": "I know I\u0027ve gotten that `zipfile.BadZipFile: File is not a zip file` when trying `pip install $ARTIFACT_URL` -- I traced it down to Zuul artifacts getting compressed when uploaded. Depending on the provider, I think that can get uncompressed automatically during download (something something rackspace CDN, maybe?), but what seemed to work reliably for me was to do something like\n```\ncurl -O --compressed $ARTIFACT_URL\npip install $WHL\n```\nPresumably, something like `wget --compression\u003dauto` might get you similar results?",
+      "parentUuid": "bbf6a1a2_48f63323",
+      "revId": "2bb2634d59106e8fb811fba06ab87eafa16cba81",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68703fea_c9350708",
