@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7cca604_6f311c9b",
+        "filename": "tools/playbooks/build-wheel/roles/build-pyeclib-image/tasks/main.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-09T03:27:12Z",
+      "side": 1,
+      "message": "Probably better to differentiate the `name`s for the two... also, this role might better be named `build-pyeclib-images` now, plural.",
+      "revId": "6746b21beb183810e3315b481a1cf1b97057c423",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
