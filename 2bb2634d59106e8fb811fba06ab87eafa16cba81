@@ -35,6 +35,23 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "861e0a52_972e8d38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-10-09T01:08:23Z",
+      "side": 1,
+      "message": "Much better:\n\n```\n# pip install /root/wheels/pyeclib-1.6.1-cp35-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64_zuul.whl \nProcessing /root/wheels/pyeclib-1.6.1-cp35-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64_zuul.whl\nInstalling collected packages: pyeclib\nSuccessfully installed pyeclib-1.6.1    \n(venv) [root@e2ef1dec5830 /]# ldd venv/lib64/python3.6/site-packages/pyeclib_c.abi3.so \nldd: warning: you do not have execution permission for `venv/lib64/python3.6/site-packages/pyeclib_c.abi3.so\u0027\n\tlinux-vdso.so.1 (0x00007f55e092e000)\n\tliberasurecode-pyeclib.so.1 \u003d\u003e /venv/lib64/python3.6/site-packages/pyeclib.libs/liberasurecode-pyeclib.so.1 (0x00007f55dfe00000)\n\tlibpthread.so.0 \u003d\u003e /lib64/libpthread.so.0 (0x00007f55dfa00000)\n\tlibc.so.6 \u003d\u003e /lib64/libc.so.6 (0x00007f55df600000)\n\tlibnullcode-pyeclib.so.1 \u003d\u003e /venv/lib64/python3.6/site-packages/pyeclib.libs/libnullcode-pyeclib.so.1 (0x00007f55df200000)\n\tlibXorcode-pyeclib.so.1 \u003d\u003e /venv/lib64/python3.6/site-packages/pyeclib.libs/libXorcode-pyeclib.so.1 (0x00007f55dee00000)\n\tliberasurecode_rs_vand-pyeclib.so.1 \u003d\u003e /venv/lib64/python3.6/site-packages/pyeclib.libs/liberasurecode_rs_vand-pyeclib.so.1 (0x00007f55dea00000)\n\tlibm.so.6 \u003d\u003e /lib64/libm.so.6 (0x00007f55de600000)\n\tlibz.so.1 \u003d\u003e /lib64/libz.so.1 (0x00007f55de200000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f55e0600000)\n(venv) [root@e2ef1dec5830 /]# python ~/wheels/dodgytest.py \n(venv) [root@e2ef1dec5830 /]#\n```",
+      "revId": "2bb2634d59106e8fb811fba06ab87eafa16cba81",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68703fea_c9350708",
