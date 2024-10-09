@@ -18,6 +18,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2275f641_01c90de1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-09T16:10:47Z",
+      "side": 1,
+      "message": "Fascinating! On my VSAIO, I also see a bunch of undefined python symbols:\n```\n$ objdump -T /vagrant/pyeclib/pyeclib_c.abi3.so | grep Py\n0000000000000000      D  *UND*\t0000000000000000  Base        PyList_New\n0000000000000000      D  *UND*\t0000000000000000  Base        PyDict_SetItemString\n0000000000000000      D  *UND*\t0000000000000000  Base        PyObject_GetAttrString\n0000000000000000      D  *UND*\t0000000000000000  Base        PyErr_SetString\n0000000000000000      D  *UND*\t0000000000000000  Base        PyTuple_GetItem\n0000000000000000      D  *UND*\t0000000000000000  Base        PyLong_FromLong\n0000000000000000      D  *UND*\t0000000000000000  Base        PyErr_Clear\n0000000000000000      D  *UND*\t0000000000000000  Base        PyList_Append\n0000000000000000      D  *UND*\t0000000000000000  Base        _Py_FalseStruct\n0000000000000000      D  *UND*\t0000000000000000  Base        PyModule_Create2\n0000000000000000      D  *UND*\t0000000000000000  Base        PyLong_AsLong\n0000000000000000      D  *UND*\t0000000000000000  Base        PyImport_ImportModule\n0000000000000000      D  *UND*\t0000000000000000  Base        PyList_SetItem\n0000000000000000      D  *UND*\t0000000000000000  Base        _PyArg_ParseTuple_SizeT\n0000000000000000      D  *UND*\t0000000000000000  Base        _Py_NoneStruct\n0000000000000000      D  *UND*\t0000000000000000  Base        PyObject_IsTrue\n0000000000000000      D  *UND*\t0000000000000000  Base        PyList_Size\n0000000000000000      D  *UND*\t0000000000000000  Base        _Py_TrueStruct\n0000000000000000      D  *UND*\t0000000000000000  Base        PyDict_New\n0000000000000000      D  *UND*\t0000000000000000  Base        PyCapsule_Type\n0000000000000000      D  *UND*\t0000000000000000  Base        PyUnicode_FromString\n0000000000000000      D  *UND*\t0000000000000000  Base        PyType_GetFlags\n0000000000000000      D  *UND*\t0000000000000000  Base        PyCapsule_New\n0000000000000000      D  *UND*\t0000000000000000  Base        PyTuple_Size\n0000000000000000      D  *UND*\t0000000000000000  Base        PyCapsule_GetPointer\n0000000000000000      D  *UND*\t0000000000000000  Base        _Py_BuildValue_SizeT\n0000000000000000      D  *UND*\t0000000000000000  Base        PyBytes_AsStringAndSize\n0000000000000000      D  *UND*\t0000000000000000  Base        PyList_GetItem\n0000000000004250 g    DF .text\t0000000000000015  Base        PyInit_pyeclib_c\n```\nbut it still _works_ -- and `ldd` is pretty quiet about it:\n```\n$ ldd /vagrant/pyeclib/pyeclib_c.abi3.so\n\tlinux-vdso.so.1 (0x00007ffcde7f8000)\n\tliberasurecode.so.1 \u003d\u003e /usr/local/lib/liberasurecode.so.1 (0x00007f6f8a837000)\n\tlibc.so.6 \u003d\u003e /lib/x86_64-linux-gnu/libc.so.6 (0x00007f6f8a60e000)\n\tlibXorcode.so.1 \u003d\u003e /usr/local/lib/libXorcode.so.1 (0x00007f6f8a605000)\n\tlibz.so.1 \u003d\u003e /lib/x86_64-linux-gnu/libz.so.1 (0x00007f6f8a5e9000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f6f8a85b000)\n```\nBut I\u0027m definitely seeing the same behavior when I pull up an Alpine container.\n\nI suppose this is an indication that we should really have some extra validation step for the built wheels...\n\n---\n\nI\u0027ll dig into it some more; in the meantime, I\u0027ll pop this one out of the chain -- no reason to hold off on useful wheels for the majority of use-cases just for this. It was opportunistic anyway, and can always come later.",
+      "parentUuid": "688b56d6_d5970a45",
+      "revId": "6746b21beb183810e3315b481a1cf1b97057c423",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7cca604_6f311c9b",
