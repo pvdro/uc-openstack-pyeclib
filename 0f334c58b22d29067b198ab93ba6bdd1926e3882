@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a6d98a_f7d42544",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-10-09T02:58:00Z",
+      "side": 1,
+      "message": "OK, this one was a little harder to test. But it at the end. Started a aarch64 vm on my x86_64 via qemu. And looks like its working:\n\n```\n(venv) root@ubuntu:~# uname -a\nLinux ubuntu 5.15.0-122-generic #132-Ubuntu SMP Thu Aug 29 13:45:17 UTC 2024 aarch64 aarch64 aarch64 GNU/Linux\n(venv) root@ubuntu:~# pip install pyeclib-1.6.1-cp35-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl \nProcessing ./pyeclib-1.6.1-cp35-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl\nInstalling collected packages: pyeclib\nSuccessfully installed pyeclib-1.6.1\n(venv) root@ubuntu:~# ldd venv/lib/python3.10/site-packages/pyeclib_c.abi3.so \n\tlinux-vdso.so.1 (0x0000ffff8fc0a000)\n\tliberasurecode-pyeclib.so.1 \u003d\u003e /root/venv/lib/python3.10/site-packages/pyeclib.libs/liberasurecode-pyeclib.so.1 (0x0000ffff8fb10000)\n\tlibpthread.so.0 \u003d\u003e /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000ffff8faf0000)\n\tlibc.so.6 \u003d\u003e /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffff8f940000)\n\tlibnullcode-pyeclib.so.1 \u003d\u003e /root/venv/lib/python3.10/site-packages/pyeclib.libs/libnullcode-pyeclib.so.1 (0x0000ffff8f900000)\n\tlibXorcode-pyeclib.so.1 \u003d\u003e /root/venv/lib/python3.10/site-packages/pyeclib.libs/libXorcode-pyeclib.so.1 (0x0000ffff8f8c0000)\n\tliberasurecode_rs_vand-pyeclib.so.1 \u003d\u003e /root/venv/lib/python3.10/site-packages/pyeclib.libs/liberasurecode_rs_vand-pyeclib.so.1 (0x0000ffff8f880000)\n\tlibm.so.6 \u003d\u003e /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffff8f7e0000)\n\tlibz.so.1 \u003d\u003e /lib/aarch64-linux-gnu/libz.so.1 (0x0000ffff8f7b0000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000ffff8fbd1000)\n(venv) root@ubuntu:~# python dodgytest.py \n(venv) root@ubuntu:~#\n```",
+      "revId": "0f334c58b22d29067b198ab93ba6bdd1926e3882",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
