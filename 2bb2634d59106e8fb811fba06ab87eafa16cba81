@@ -90,6 +90,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afa67308_bf76d5a7",
+        "filename": "tools/playbooks/build-wheel/post.yaml",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-09T23:45:15Z",
+      "side": 1,
+      "message": "Addressed in https://review.opendev.org/c/openstack/pyeclib/+/932002 -- maybe should squash in?",
+      "revId": "2bb2634d59106e8fb811fba06ab87eafa16cba81",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68703fea_c9350708",
         "filename": "tools/playbooks/build-wheel/roles/build-pyeclib-wheel/defaults/main.yaml",
         "patchSetId": 14
