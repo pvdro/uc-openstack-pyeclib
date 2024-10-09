@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed55c985_36a35fee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-10-09T23:46:47Z",
+      "side": 1,
+      "message": "I\u0027ll wait on zuul, but yeah that looks much better!",
+      "revId": "ee237e8040c1eadc5c4626e1dcec5815bc635fa0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92fb2c03_6003ddbd",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-10-09T23:46:47Z",
+      "side": 1,
+      "message": "Yeah cool, that\u0027s basically what the switch was doing. skipping the erroring or cleaning up.",
+      "revId": "ee237e8040c1eadc5c4626e1dcec5815bc635fa0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21e724f_faddb5ee",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-10-09T23:46:47Z",
+      "side": 1,
+      "message": "Great! So now we clean up the rest of the struct properly.",
+      "revId": "ee237e8040c1eadc5c4626e1dcec5815bc635fa0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}

@@ -155,6 +155,24 @@
       "parentUuid": "51d0bad8_142b0033",
       "revId": "c6b75d236698851bd10f3f3c82f76f8354d262e2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee00e44_c6a69fa7",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-10-09T23:46:47Z",
+      "side": 1,
+      "message": "yup, got it. Read up on Py capsules. So the destructor is call back for when the capsule is destroyed. So yeah only need to `check_and_free_buffer` there!",
+      "parentUuid": "e18d6bb2_0cd8031e",
+      "revId": "c6b75d236698851bd10f3f3c82f76f8354d262e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
