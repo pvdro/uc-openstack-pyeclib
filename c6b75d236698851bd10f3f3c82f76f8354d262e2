@@ -33,6 +33,74 @@
       "message": "recheck\n\nhttps://review.opendev.org/c/openstack/pyeclib/+/931846 fixed the py35 job.",
       "revId": "c6b75d236698851bd10f3f3c82f76f8354d262e2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03171137_36fcfa28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-10-09T23:06:23Z",
+      "side": 1,
+      "message": "I do like this approach, it means we get to use the destroy instance in \u0027close\u0027 and the destructor. So doubly the chance to clean up properly.\n\nI think there is a case however where we may nore free up the handler properly.",
+      "revId": "c6b75d236698851bd10f3f3c82f76f8354d262e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a0d983_11c385f9",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-10-09T23:06:23Z",
+      "side": 1,
+      "message": "So setting this to `None` should mean the rest of the object is cleaned up by the GC? Which calls the destructor method too?",
+      "revId": "c6b75d236698851bd10f3f3c82f76f8354d262e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e96f943_b431e810",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-10-09T23:06:23Z",
+      "side": 1,
+      "message": "I think we still want to return the pyeclib_handle here, because we\u0027ve only failed to destroy the eclib descriptor. We still want to pass the rest of the handle through  `check_and_free_buffer` so the rest of it can be freed (when following the destructor line)",
+      "revId": "c6b75d236698851bd10f3f3c82f76f8354d262e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d0bad8_142b0033",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-10-09T23:06:23Z",
+      "side": 1,
+      "message": "If we still have a handle present, should we try and `check_and_free_buffer` and free it. Or just let the GC try that later?",
+      "revId": "c6b75d236698851bd10f3f3c82f76f8354d262e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
