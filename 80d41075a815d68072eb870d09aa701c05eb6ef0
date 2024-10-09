@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1662346_37f294b6",
+        "filename": "pack_wheel.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-09T21:44:30Z",
+      "side": 1,
+      "message": "Ah -- nope, that\u0027s not what we want...\n```\n# ldd /usr/local/lib/python3.13/site-packages/pyeclib_c.abi3.so\n\t/lib/ld-musl-x86_64.so.1 (0x7d0147350000)\n\tliberasurecode-pyeclib.so.1 \u003d\u003e /usr/local/lib/python3.13/site-packages/pyeclib.libs/liberasurecode-pyeclib.so.1 (0x7d014732d000)\n\tlibc.musl-x86_64.so.1 \u003d\u003e /lib/ld-musl-x86_64.so.1 (0x7d0147350000)\n\tlibisal-91665c9c.so.2.0.31 \u003d\u003e /usr/local/lib/python3.13/site-packages/pyeclib.libs/libisal-91665c9c.so.2.0.31 (0x7d01472d4000)\n\tliberasurecode_rs_vand-pyeclib.so.1 \u003d\u003e /usr/local/lib/python3.13/site-packages/pyeclib.libs/liberasurecode_rs_vand-pyeclib.so.1 (0x7d01472cd000)\n\tlibXorcode-pyeclib.so.1 \u003d\u003e /usr/local/lib/python3.13/site-packages/pyeclib.libs/libXorcode-pyeclib.so.1 (0x7d01472c3000)\n\tlibz.so.1 \u003d\u003e /lib/libz.so.1 (0x7d01472a9000)\n```\nGotta grab the injected name.",
+      "range": {
+        "startLine": 180,
+        "startChar": 42,
+        "endLine": 180,
+        "endChar": 64
+      },
+      "revId": "80d41075a815d68072eb870d09aa701c05eb6ef0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
