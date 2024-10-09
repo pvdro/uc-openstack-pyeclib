@@ -36,6 +36,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ed53f1_7c2246ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-09T19:09:34Z",
+      "side": 1,
+      "message": "The plot thickens:\n\n- If I set `LD_LIBRARY_PATH` explicitly, it all works.\n- If I remove `RUNPATH` from `pyeclib_c.abi3.so` I get a new sort of error (`ImportError: Error loading shared library liberasurecode-pyeclib.so.1: No such file or directory (needed by /root/py36/lib/python3.6/site-packages/pyeclib_c.abi3.so)`) so it clearly has the desired effect for dynamic _linking_.\n- Yet it seems to **not** work right for dynamic _loading_ -- I still get that `liberasurecode_instance_create: dynamic linking error Error loading shared library liberasurecode_rs_vand-pyeclib.so.1: No such file or directory` coming out of liberasurecode, eventually coming out as `ECBackendInstanceNotAvailable: pyeclib_c_init ERROR: Backend instance not found. Please inspect syslog for liberasurecode error report.` back in python.\n\nThat all seems to line up with what I can see with `strace`:\n```\nbash-5.0# strace -e %file ~/py36/bin/python -c \u0027import pyeclib.ec_iface; pyeclib.ec_iface.ECDriver(ec_type\u003d\"liberasurecode_rs_vand\", k\u003d4, m\u003d2).encode(b\"asdf\")\u0027 2\u003e\u00261 | grep \u0027pyeclib.*so\\|liberasurecode\u0027\nstat(\"/root/py36/lib/python3.6/site-packages/pyeclib/__init__.cpython-36m-x86_64-linux-gnu.so\", 0x7ffd13620430) \u003d -1 ENOENT (No such file or directory)\nstat(\"/root/py36/lib/python3.6/site-packages/pyeclib/__init__.abi3.so\", 0x7ffd13620430) \u003d -1 ENOENT (No such file or directory)\nstat(\"/root/py36/lib/python3.6/site-packages/pyeclib/__init__.so\", 0x7ffd13620430) \u003d -1 ENOENT (No such file or directory)\nstat(\"/root/py36/lib/python3.6/site-packages/pyeclib_c.abi3.so\", {st_mode\u003dS_IFREG|0644, st_size\u003d79192, ...}) \u003d 0\nopen(\"/root/py36/lib/python3.6/site-packages/pyeclib_c.abi3.so\", O_RDONLY|O_CLOEXEC) \u003d 3\nopen(\"/root/py36/lib/python3.6/site-packages/pyeclib.libs/liberasurecode-pyeclib.so.1\", O_RDONLY|O_CLOEXEC) \u003d 3\nopen(\"/root/py36/lib/python3.6/site-packages/pyeclib.libs/libXorcode-pyeclib.so.1\", O_RDONLY|O_CLOEXEC) \u003d 3\nopen(\"/root/py36/lib/python3.6/site-packages/pyeclib.libs/libz.so.1\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/root/py36/lib/python3.6/site-packages/pyeclib.libs/libz.so.1\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/lib/libJerasure-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/usr/local/lib/libJerasure-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/usr/lib/libJerasure-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/lib/libJerasure-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/usr/local/lib/libJerasure-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/usr/lib/libJerasure-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/lib/libisal-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/usr/local/lib/libisal-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/usr/lib/libisal-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/lib/libshss-pyeclib.so.1\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/usr/local/lib/libshss-pyeclib.so.1\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/usr/lib/libshss-pyeclib.so.1\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/lib/liberasurecode_rs_vand-pyeclib.so.1\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/usr/local/lib/liberasurecode_rs_vand-pyeclib.so.1\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/usr/lib/liberasurecode_rs_vand-pyeclib.so.1\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/lib/libisal-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/usr/local/lib/libisal-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/usr/lib/libisal-pyeclib.so.2\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/lib/libphazr-pyeclib.so.1\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/usr/local/lib/libphazr-pyeclib.so.1\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/usr/lib/libphazr-pyeclib.so.1\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/lib/liberasurecode_rs_vand-pyeclib.so.1\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/usr/local/lib/liberasurecode_rs_vand-pyeclib.so.1\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nopen(\"/usr/lib/liberasurecode_rs_vand-pyeclib.so.1\", O_RDONLY|O_CLOEXEC) \u003d -1 ENOENT (No such file or directory)\nliberasurecode[182]: liberasurecode_instance_create: dynamic linking error Error loading shared library liberasurecode_rs_vand-pyeclib.so.1: No such file or directory\npyeclib.ec_iface.ECBackendInstanceNotAvailable: pyeclib_c_init ERROR: Backend instance not found. Please inspect syslog for liberasurecode error report.\n```\nI.e., we can get `pyeclib.libs` included in the search path while we\u0027re loading what was dynamically linked, but then it isn\u0027t attempted when we start trying to load backends with `dlopen`.\n\nThe undefined python symbols seem to be a red herring, at least.",
+      "parentUuid": "2275f641_01c90de1",
+      "revId": "6746b21beb183810e3315b481a1cf1b97057c423",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7cca604_6f311c9b",
@@ -49,6 +67,24 @@
       "writtenOn": "2024-10-09T03:27:12Z",
       "side": 1,
       "message": "Probably better to differentiate the `name`s for the two... also, this role might better be named `build-pyeclib-images` now, plural.",
+      "revId": "6746b21beb183810e3315b481a1cf1b97057c423",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1a99d0_f4996cb0",
+        "filename": "tools/playbooks/build-wheel/roles/build-pyeclib-image/tasks/main.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-09T19:09:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7cca604_6f311c9b",
       "revId": "6746b21beb183810e3315b481a1cf1b97057c423",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
