@@ -18,6 +18,23 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb8353e_776d587d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-10-09T01:01:22Z",
+      "side": 1,
+      "message": "oh weird, if I wget the artifact it is coming in corrupted. But if I download it via the browser it\u0027s fine. Weird.\n\nAh, wget seems to be truncating it:\n\n```\n$ ls -l pyeclib-1.6.1-cp35-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl*\n-rw-r--r--. 1 matt matt 531683 Oct  9 11:54 pyeclib-1.6.1-cp35-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl\n-rw-r--r--. 1 matt matt 524125 Sep 27 05:27 pyeclib-1.6.1-cp35-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl.1\n```\n\nThe .1 was downloaded by wget. Let\u0027s try this again with a proper version of the wheel generated in zuul.",
+      "revId": "2bb2634d59106e8fb811fba06ab87eafa16cba81",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68703fea_c9350708",
