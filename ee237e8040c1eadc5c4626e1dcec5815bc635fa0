@@ -18,6 +18,23 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46936742_913dc13e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-10T19:01:01Z",
+      "side": 1,
+      "message": "OK, so this is getting close -- do we want to squash it into the parent? Or keep them separate? After digging into it more, I\u0027m not sure we really want to be calling `pyeclib_c_seterr` in the destructor at all...",
+      "revId": "ee237e8040c1eadc5c4626e1dcec5815bc635fa0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92fb2c03_6003ddbd",
@@ -48,6 +65,24 @@
       "writtenOn": "2024-10-09T23:46:47Z",
       "side": 1,
       "message": "Great! So now we clean up the rest of the struct properly.",
+      "revId": "ee237e8040c1eadc5c4626e1dcec5815bc635fa0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e5aa28_fb8d6c95",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-10T19:01:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e21e724f_faddb5ee",
       "revId": "ee237e8040c1eadc5c4626e1dcec5815bc635fa0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },

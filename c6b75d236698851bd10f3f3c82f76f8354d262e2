@@ -122,6 +122,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a500137_3a6d5c6e",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-10T19:01:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "168a1adb_82e3417a",
+      "revId": "c6b75d236698851bd10f3f3c82f76f8354d262e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d119f939_6397322f",
@@ -188,6 +206,24 @@
       "side": 1,
       "message": "yup, got it. Read up on Py capsules. So the destructor is call back for when the capsule is destroyed. So yeah only need to `check_and_free_buffer` there!",
       "parentUuid": "e18d6bb2_0cd8031e",
+      "revId": "c6b75d236698851bd10f3f3c82f76f8354d262e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd5d282_a5430e39",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-10T19:01:01Z",
+      "side": 1,
+      "message": "Part of me really wants to try to simplify this all such that we don\u0027t need the capsule -- we ought to be able to just have `init` return the descriptor, without all the args attached... That\u0027ll surely be later, though.",
+      "parentUuid": "4ee00e44_c6a69fa7",
       "revId": "c6b75d236698851bd10f3f3c82f76f8354d262e2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
