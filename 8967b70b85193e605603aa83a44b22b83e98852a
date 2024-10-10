@@ -16,6 +16,41 @@
       "message": "where does this publish to? I only see it putting them in some dist folder or something",
       "revId": "8967b70b85193e605603aa83a44b22b83e98852a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab29c95d_93b3aaa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-10T17:07:43Z",
+      "side": 1,
+      "message": "So here\u0027s where the fun comes in. I\u0027m not adding any new jobs, I\u0027m just extending the *existing* python-release jobs. These get pulled in by the [`publish-to-pypi` template](https://opendev.org/openstack/openstack-zuul-jobs/src/commit/60acea0da6d2091d6a9814db61d9d9fe6b5754e7/zuul.d/project-templates.yaml#L129-L157) that [that\u0027s included over in project-config](https://opendev.org/openstack/project-config/src/commit/a91444b75702152927610d361e0a2e168a90e128/zuul.d/projects.yaml#L3806-L3810).\n\n(So, I can hear you asking, if the template\u0027s included over in project-config, why do we include so many jobs here? A while back when we were trying to update all the places with the IRC server change, [the pyeclib change](https://review.opendev.org/c/openstack/pyeclib/+/793985) hit some gate failures because the `test-openstack-release` job couldn\u0027t build wheels. At first I tried to add an option to [add bindep to the release job](https://review.opendev.org/c/openstack/project-config/+/794351), but it was pointed out that it wouldn\u0027t be useful anyway, since PyPI would reject the wheel. So instead I [added an option to skip wheel building](https://review.opendev.org/c/zuul/zuul-jobs/+/795419) and [we had to include a bunch of overrides](https://review.opendev.org/c/openstack/pyeclib/+/795420). IIRC all this was what really pushed me to start looking into manylinux builds.)\n\nOK, so -- no new jobs, extending existing jobs -- what do those existing jobs *do*? We\u0027re interested in [`test-release-openstack` and `release-openstack-python`](https://opendev.org/openstack/project-config/src/branch/master/zuul.d/jobs.yaml#L33-L63) -- but whether we\u0027re running [`check.yaml`](https://opendev.org/openstack/project-config/src/branch/master/playbooks/pti-python-tarball/check.yaml) or [`run.yaml`](https://opendev.org/openstack/project-config/src/branch/master/playbooks/pti-python-tarball/run.yaml), either way it includes the [`build-python-release` role](https://opendev.org/zuul/zuul-jobs/src/branch/master/roles/build-python-release/tasks/main.yaml) which *we* just use to build a tarball but most other projects (including Swift) have it also build a wheel. After that, it works off the contents of that `dist` folder -- either it runs `twine check dist/*` for `test-release-openstack` or (as post-run steps) it [discovers and signs all tarballs and wheels](https://opendev.org/openstack/project-config/src/branch/master/playbooks/pti-python-tarball/post.yaml) then [uploads them to PyPI](https://opendev.org/zuul/zuul-jobs/src/branch/master/roles/upload-pypi/tasks/main.yaml) for `release-openstack-python`.\n\nSo, by slipping in **before** the job *wants* to be building wheels, we can just drop in the pre-built wheels and let it behave as though it built them itself. I\u0027m definitely thinking about doing a release-candidate for next release, though, just to validate all the machinery.",
+      "parentUuid": "b7440728_65855d99",
+      "revId": "8967b70b85193e605603aa83a44b22b83e98852a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c53771_70380957",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-10T17:07:43Z",
+      "side": 1,
+      "message": "recheck\n\nI should really do something to diagnose the failure -- it\u0027s not the first time I\u0027ve seen `test_get_metadata_memory_usage` pop, but it always seems to pass on retry.",
+      "revId": "8967b70b85193e605603aa83a44b22b83e98852a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
