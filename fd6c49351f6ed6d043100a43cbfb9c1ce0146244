@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ce5866_d65edd49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-10T19:24:10Z",
+      "side": 1,
+      "message": "Test-only, low-risk, cleans up some `ResourceWarning`s if you run tests with `PYTHONDEVMODE\u003d1`",
+      "revId": "fd6c49351f6ed6d043100a43cbfb9c1ce0146244",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
