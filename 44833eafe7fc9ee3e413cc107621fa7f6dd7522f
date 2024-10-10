@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d45c351_f8b76213",
+        "filename": "tools/playbooks/build-wheel/post.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2024-10-10T03:41:46Z",
+      "side": 1,
+      "message": "I guess it would be nice to see what it looks like in zuul with the extra metadata.. but yeah awesome to have more info!",
+      "revId": "44833eafe7fc9ee3e413cc107621fa7f6dd7522f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
