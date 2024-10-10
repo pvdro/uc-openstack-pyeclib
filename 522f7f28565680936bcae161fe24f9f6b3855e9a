@@ -16,6 +16,23 @@
       "message": "recheck\n\nhttps://review.opendev.org/c/openstack/pyeclib/+/931846 fixed the py35 job.",
       "revId": "522f7f28565680936bcae161fe24f9f6b3855e9a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a872105_018d2b91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-10T19:01:28Z",
+      "side": 1,
+      "message": "OK, so https://review.opendev.org/c/openstack/pyeclib/+/931832 is getting close -- do we want to squash it into this? Or keep them separate? After digging into it more, I\u0027m not sure we really want to be calling `pyeclib_c_seterr` in the destructor at all...",
+      "revId": "522f7f28565680936bcae161fe24f9f6b3855e9a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
