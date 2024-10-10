@@ -51,6 +51,23 @@
       "message": "recheck\n\nI should really do something to diagnose the failure -- it\u0027s not the first time I\u0027ve seen `test_get_metadata_memory_usage` pop, but it always seems to pass on retry.",
       "revId": "8967b70b85193e605603aa83a44b22b83e98852a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa3e3dc_a98896e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-10T19:11:04Z",
+      "side": 1,
+      "message": "recheck\n\nBeen a couple hours, still don\u0027t see the last recheck anywhere in the queues.",
+      "revId": "8967b70b85193e605603aa83a44b22b83e98852a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
