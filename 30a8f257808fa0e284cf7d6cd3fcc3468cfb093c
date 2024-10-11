@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ca821c_09ca4317",
+        "filename": "test/test_pyeclib_c.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-11T14:39:44Z",
+      "side": 1,
+      "message": "Brought up in the other patch: Arguably, we could just swallow this exception. Caller wanted it destroyed, it\u0027s destroyed. Of course, we\u0027d still want to watch for *other* error codes.",
+      "revId": "30a8f257808fa0e284cf7d6cd3fcc3468cfb093c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
