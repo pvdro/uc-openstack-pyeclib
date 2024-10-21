@@ -85,6 +85,23 @@
       "message": "https://zuul.opendev.org/t/openstack/build/7f344c6c9cb24ae59ba28868074891f6/console#3/0/6/ubuntu-focal \u003c- `twine check` is picking up 4 wheels and a sdist!",
       "revId": "8967b70b85193e605603aa83a44b22b83e98852a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78326e37_ada1e7d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-21T22:25:42Z",
+      "side": 1,
+      "message": "I\u0027ll get an RC up some time this week to really exercise this. 🎉",
+      "revId": "8967b70b85193e605603aa83a44b22b83e98852a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
