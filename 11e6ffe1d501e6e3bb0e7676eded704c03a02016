@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f5cd29_545e1630",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-22T18:16:24Z",
+      "side": 1,
+      "message": "At least _one_ version of py2 is now dead and buried.",
+      "revId": "11e6ffe1d501e6e3bb0e7676eded704c03a02016",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}

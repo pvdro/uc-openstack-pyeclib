@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e8fb548_fc691be7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-22T18:16:24Z",
+      "side": 1,
+      "message": "Looking back at the [1.3.0](https://review.opendev.org/c/openstack/pyeclib/+/379793) and [1.2.1](https://review.opendev.org/c/openstack/pyeclib/+/321762) releases, I\u0027m not sure we\u0027ve *ever* tested against py26 (at least, not since it came under the openstack namespace)...",
+      "revId": "4fdd26ca42bc5c79275ed1b520d94863712e94c0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
