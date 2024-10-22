@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73685d63_d98c50bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-22T00:02:36Z",
+      "side": 1,
+      "message": "Looking good! https://zuul.opendev.org/t/openstack/build/24dfacd595e4418ab05316a459cc85a2/log/job-output.txt#617-630\n```\n2024-10-21 23:54:07.273763 | ubuntu-focal | dist/pyeclib-1.6.2rc1-cp27-cp27m-manylinux_2_5_x86_64.manylinux1_x86_64.manylinu\n2024-10-21 23:54:07.273836 | ubuntu-focal | x_2_12_x86_64.manylinux2010_x86_64.whl: \u001b[32mPASSED\u001b[0m\n2024-10-21 23:54:07.310301 | ubuntu-focal | Checking dist/pyeclib-1.6.2rc1-cp35-abi3-musllinux_1_1_aarch64.whl: \u001b[32mPASSED\u001b[0m\n2024-10-21 23:54:07.310742 | ubuntu-focal | Checking\n2024-10-21 23:54:07.349332 | ubuntu-focal | dist/pyeclib-1.6.2rc1-cp35-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux\n2024-10-21 23:54:07.349431 | ubuntu-focal | _2_12_x86_64.manylinux2010_x86_64.whl: \u001b[32mPASSED\u001b[0m\n2024-10-21 23:54:07.392430 | ubuntu-focal | Checking dist/pyeclib-1.6.2rc1-cp35-abi3-musllinux_1_1_x86_64.whl: \u001b[32mPASSED\u001b[0m\n2024-10-21 23:54:07.392824 | ubuntu-focal | Checking\n2024-10-21 23:54:07.429512 | ubuntu-focal | dist/pyeclib-1.6.2rc1-cp35-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl\n2024-10-21 23:54:07.429616 | ubuntu-focal | : \u001b[32mPASSED\u001b[0m\n2024-10-21 23:54:07.429977 | ubuntu-focal | Checking\n2024-10-21 23:54:07.472837 | ubuntu-focal | dist/pyeclib-1.6.2rc1-cp27-cp27mu-manylinux_2_5_x86_64.manylinux1_x86_64.manylin\n2024-10-21 23:54:07.472942 | ubuntu-focal | ux_2_12_x86_64.manylinux2010_x86_64.whl: \u001b[32mPASSED\u001b[0m\n2024-10-21 23:54:07.514453 | ubuntu-focal | Checking dist/pyeclib-1.6.2rc1.tar.gz: \u001b[32mPASSED\u001b[0m\n```",
+      "revId": "726f6379e034c2e696726e9a3639f6a25317906d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c737b0c_52146c21",
+        "filename": "ChangeLog",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-22T00:02:36Z",
+      "side": 1,
+      "message": "I think we were actually testing 3.11 last release, but didn\u0027t add the trove classifier until this one.",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "726f6379e034c2e696726e9a3639f6a25317906d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfb3b34c_6a5e54db",
+        "filename": "ChangeLog",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-22T00:02:36Z",
+      "side": 1,
+      "message": "*Plus*, we\u0027re building and publishing wheels to PyPI! But I\u0027ll hold off on adding that until we see it in action with the pre-release.\n\nOh! But I wonder if that would be worth going to 1.7.0...",
+      "revId": "726f6379e034c2e696726e9a3639f6a25317906d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9094ecd1_d8a9cd46",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-22T00:02:36Z",
+      "side": 1,
+      "message": "One down side to this RC: I\u0027ll need to remember about this bit come 1.6.3 (or whatever) and won\u0027t be able to rely on `git show 1.6.2` to tell me everything I\u0027ll need to change. Fortunately, the final 1.6.2 ChangeLog will only have one new item compared to this RC, so that should tip me off.",
+      "revId": "726f6379e034c2e696726e9a3639f6a25317906d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
