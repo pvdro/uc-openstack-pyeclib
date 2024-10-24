@@ -33,6 +33,23 @@
       "message": "recheck\n\nWith https://review.opendev.org/c/openstack/liberasurecode/+/933167 merged, the libec-* jobs should test the other side of the version divide. Even after OS packages upgrade, the py35 job will continue testing old liberasurecode. When we drop py35, we should make sure to carry that \"build our own oldest-supported libec\" forward to the lowest python.",
       "revId": "84ff0aef28dc10bc68caacf5ddefba25ce7f02ae",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad86e413_f638d20d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-24T03:30:45Z",
+      "side": 1,
+      "message": "recheck\n\nI don\u0027t think I\u0027ve seen that timeout fetching nasm before, but the `libec-pyeclib-unit-centos-9-stream` job passed and showed it working with libec 1.6.5",
+      "revId": "84ff0aef28dc10bc68caacf5ddefba25ce7f02ae",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
