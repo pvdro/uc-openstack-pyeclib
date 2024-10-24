@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef18f377_acb3db1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-24T17:16:02Z",
+      "side": 1,
+      "message": "TIL about https://github.com/pkgw/elfx86exts",
+      "revId": "9c1f5470a6377be6499748ed111810c9d3f80511",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
