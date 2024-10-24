@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a3dfb8_26600c16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-24T03:34:38Z",
+      "side": 1,
+      "message": "1.6.2 seems fairly busted. Not quite all-the-time busted, but pretty busted. Hopefully this\u0027ll fix it (once it\u0027s picked up by CI mirrors, etc...)\n\nIntentionally *not* bumping up the libec version in the packed wheels, because that\u0027d mask the issue and I want to see some burn-in with an older liberasurecode.",
+      "revId": "f58bd5313c1d94bcd6fef666b8af9eb5ad056da6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
