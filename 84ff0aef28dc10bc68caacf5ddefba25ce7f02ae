@@ -16,6 +16,23 @@
       "message": "oh yeah, nice to play it safe here",
       "revId": "84ff0aef28dc10bc68caacf5ddefba25ce7f02ae",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9132ea1a_79170660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-24T02:23:19Z",
+      "side": 1,
+      "message": "recheck\n\nWith https://review.opendev.org/c/openstack/liberasurecode/+/933167 merged, the libec-* jobs should test the other side of the version divide. Even after OS packages upgrade, the py35 job will continue testing old liberasurecode. When we drop py35, we should make sure to carry that \"build our own oldest-supported libec\" forward to the lowest python.",
+      "revId": "84ff0aef28dc10bc68caacf5ddefba25ce7f02ae",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
