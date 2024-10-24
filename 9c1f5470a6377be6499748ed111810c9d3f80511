@@ -16,6 +16,23 @@
       "message": "TIL about https://github.com/pkgw/elfx86exts",
       "revId": "9c1f5470a6377be6499748ed111810c9d3f80511",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf889ec_c5ba26ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-24T17:50:12Z",
+      "side": 1,
+      "message": "Before:\n```\nFile format and CPU architecture: Elf, X86_64\nMODE64 (call)\nAVX (vmovdqu)\nNOVLX (vmovaps)\nCMOV (cmove)\nInstruction set extensions used: AVX, CMOV, MODE64, NOVLX\nCPU Generation: Unknown\n```\nAfter:\n```\nFile format and CPU architecture: Elf, X86_64\nMODE64 (call)\nSSE2 (movdqu)\nSSE1 (movaps)\nCMOV (cmove)\nInstruction set extensions used: CMOV, MODE64, SSE1, SSE2\nCPU Generation: Intel Core\n```",
+      "revId": "9c1f5470a6377be6499748ed111810c9d3f80511",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
