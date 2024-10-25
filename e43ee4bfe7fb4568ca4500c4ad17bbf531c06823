@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6715bf1_b1cd7818",
+        "filename": "Dockerfile",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-25T16:33:53Z",
+      "side": 1,
+      "message": "If we do this, we probably need to be careful about what optimizations the compiler is allowed -- we were seeing `Illegal instruction` errors on CI nodes with old processors prior to https://review.opendev.org/c/openstack/pyeclib/+/933338 and I suspect jerasure/gf-complete are closer to liberasurecode than isa-l with regard to build-once-run-anywhere readiness.",
+      "revId": "e43ee4bfe7fb4568ca4500c4ad17bbf531c06823",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1746dad8_1564ca15",
+        "filename": "Dockerfile",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2024-10-25T16:33:53Z",
+      "side": 1,
+      "message": "Both projects.",
+      "revId": "e43ee4bfe7fb4568ca4500c4ad17bbf531c06823",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
