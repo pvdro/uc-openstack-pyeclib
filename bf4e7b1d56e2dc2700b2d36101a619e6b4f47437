@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641f147a_40443c15",
+        "filename": ".zuul.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-01-15T21:36:23Z",
+      "side": 0,
+      "message": "We might want to have these overrides on our py39 job now, as a pseudo-lower-constraints job.",
+      "revId": "bf4e7b1d56e2dc2700b2d36101a619e6b4f47437",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
