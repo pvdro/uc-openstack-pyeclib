@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97edd3a4_e1467f7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9816
+      },
+      "writtenOn": "2025-02-10T16:03:27Z",
+      "side": 1,
+      "message": "I didn\u0027t notice there is https://review.opendev.org/c/openstack/pyeclib/+/938098 proposed already. Probably that is a better path forward ?",
+      "revId": "34e76cb9ae6d0139375c95490e5e4b389254aac7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
