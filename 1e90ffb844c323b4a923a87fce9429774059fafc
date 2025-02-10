@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a863b7b_44f2d94f",
+        "filename": ".zuul.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-02-10T17:01:05Z",
+      "side": 1,
+      "message": "Oh! I forgot to add py313 to the gate pipeline!",
+      "revId": "1e90ffb844c323b4a923a87fce9429774059fafc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ba94e4f9_9c8aae0e",
