@@ -14,12 +14,6 @@
             pre-run: tools/playbooks/release-wheel/download-artifacts.yaml
             vars:
               build_wheel: false
-        - openstack-tox-py35: &py35_overrides
-            ansible-version: 8
-            vars:
-              tox_envlist: py35-compilelibs
-              tox_environment:
-                LIBERASURECODE_REF: '1.4.0'
         - openstack-tox-py36
         - openstack-tox-py37
         - openstack-tox-py38
@@ -36,7 +30,6 @@
         - pyeclib-build-wheels
         - pyeclib-build-wheels-arm64
         - test-release-openstack: *release_overrides
-        - openstack-tox-py35: *py35_overrides
         - openstack-tox-py36
         - openstack-tox-py37
         - openstack-tox-py38

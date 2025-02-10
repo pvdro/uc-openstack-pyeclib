@@ -22,10 +22,7 @@
 # THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 import os
-try:
-    import queue
-except ImportError:  # py2
-    import Queue as queue
+import queue
 import random
 import resource
 import string
@@ -35,8 +32,6 @@ import threading
 import unittest
 
 from itertools import combinations
-
-import six
 
 import pyeclib.ec_iface
 from pyeclib.ec_iface import ECBackendNotSupported
@@ -333,7 +328,7 @@ class TestPyECLibDriver(unittest.TestCase):
         self.assertGreater(len(pyeclib_drivers), 0)
         pyeclib_driver = pyeclib_drivers[0]
 
-        from six.moves import builtins
+        import builtins
         real_import = builtins.__import__
 
         def fake_import(*a, **kw):
@@ -836,8 +831,8 @@ class BackendsEnabledMetaclass(type):
         return type.__new__(meta, cls_name, cls_bases, cls_dict)
 
 
-class TestBackendsEnabled(six.with_metaclass(BackendsEnabledMetaclass,
-                                             unittest.TestCase)):
+class TestBackendsEnabled(
+    metaclass=(BackendsEnabledMetaclass, unittest.TestCase)):
     '''
     Based on TestPyECLibDriver.test_valid_algo above, but these tests
     should *always* either pass or skip.
