@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de0e93d1_d976f053",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-02-20T01:15:41Z",
+      "side": 1,
+      "message": "In light of https://governance.openstack.org/tc/reference/runtimes/2025.2.html I wonder if we should drop py39, too...",
+      "revId": "52b06628e061ac2feababfe509c5eea2f24d11c4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "055e1335_14fda4b3",
         "filename": "setup.py",
         "patchSetId": 4
