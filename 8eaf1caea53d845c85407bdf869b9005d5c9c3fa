@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea30670_f6cb5c30",
+        "filename": ".zuul.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-02-25T00:27:45Z",
+      "side": 1,
+      "message": "Forgot this in https://review.opendev.org/c/openstack/pyeclib/+/927605 !",
+      "revId": "8eaf1caea53d845c85407bdf869b9005d5c9c3fa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5242556_8449c131",
+        "filename": ".zuul.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-02-25T00:27:45Z",
+      "side": 1,
+      "message": "`py313t`",
+      "range": {
+        "startLine": 71,
+        "startChar": 29,
+        "endLine": 71,
+        "endChar": 34
+      },
+      "revId": "8eaf1caea53d845c85407bdf869b9005d5c9c3fa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8719ab10_a005fbb9",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-02-25T00:27:45Z",
+      "side": 1,
+      "message": "I think this maybe broke with https://github.com/pypa/virtualenv/pull/2809 ?\n\nAt any rate, tox already knows about the issue: https://github.com/tox-dev/tox/issues/3391",
+      "revId": "8eaf1caea53d845c85407bdf869b9005d5c9c3fa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
