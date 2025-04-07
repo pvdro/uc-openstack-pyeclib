@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98140119_52ab3122",
+        "filename": "Dockerfile",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-04-07T20:37:01Z",
+      "side": 1,
+      "message": "This should get updated if we\u0027re dropping py39...",
+      "revId": "4d30af8091b20b3eeb927eeacb5c06842852a87a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e54fb3_352d0f8c",
+        "filename": "README.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-04-07T20:37:01Z",
+      "side": 1,
+      "message": "3.10",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "4d30af8091b20b3eeb927eeacb5c06842852a87a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f8b55e_c6f18680",
+        "filename": "bindep.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-04-07T20:37:01Z",
+      "side": 1,
+      "message": "Ought to be able to clean up these tags, too.",
+      "range": {
+        "startLine": 13,
+        "startChar": 12,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "4d30af8091b20b3eeb927eeacb5c06842852a87a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a6180d_e806acaa",
+        "filename": "pack_wheel.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-04-07T20:37:01Z",
+      "side": 1,
+      "message": "310",
+      "range": {
+        "startLine": 106,
+        "startChar": 58,
+        "endLine": 106,
+        "endChar": 60
+      },
+      "revId": "4d30af8091b20b3eeb927eeacb5c06842852a87a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f1206d_17580078",
+        "filename": "tools/playbooks/build-wheel/roles/build-pyeclib-wheel/defaults/main.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-04-07T20:37:01Z",
+      "side": 1,
+      "message": "Needs updating.",
+      "revId": "4d30af8091b20b3eeb927eeacb5c06842852a87a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
