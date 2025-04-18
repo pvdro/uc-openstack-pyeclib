@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a71ba0_30895c7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-04-18T20:01:13Z",
+      "side": 1,
+      "message": "Gate passes again! The version roll-back is a little unfortunate, but seems necessary (at least, until we can stop testing on cent9 and xenial?)",
+      "revId": "da4e08ef4309994480d99a0da0ca9063d00e1a39",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
