@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0ac23f_e2811740",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-04-18T21:22:27Z",
+      "side": 1,
+      "message": "Boo! Not `abi3` wheels!",
+      "revId": "b9d5dfbbb8a7cc84c62e5942a23e23216430164b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
