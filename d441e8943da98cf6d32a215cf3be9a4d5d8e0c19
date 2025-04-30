@@ -16,6 +16,29 @@
       "message": "Confirmed that the built `manylinux1_x86_64` wheel (at least) still works to run pyeclib\u0027s tests in a fresh venv. I should really make test jobs that do that for each of the built wheels... make a fresh env, install the wheel and `-r test-requirements.txt`, copy over just `test/`, run tests...",
       "revId": "d441e8943da98cf6d32a215cf3be9a4d5d8e0c19",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec331b2_1821cd50",
+        "filename": "pyproject.toml",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-04-30T21:41:05Z",
+      "side": 1,
+      "message": "With this stacked on https://review.opendev.org/c/openstack/pyeclib/+/938098 these should go.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 44
+      },
+      "revId": "d441e8943da98cf6d32a215cf3be9a4d5d8e0c19",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
