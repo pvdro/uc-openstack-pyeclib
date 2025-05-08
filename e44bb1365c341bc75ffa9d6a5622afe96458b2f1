@@ -16,6 +16,24 @@
       "message": "Yup, happy to modernise the python.. but do we want to hold of on a +A until we\u0027re ready downstream or shall we just pin to an older version there?",
       "revId": "e44bb1365c341bc75ffa9d6a5622afe96458b2f1",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b52884_adde23aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-05-08T17:31:57Z",
+      "side": 1,
+      "message": "We already have plenty of version pins for other requirements, I don\u0027t see why we\u0027d need to treat pyeclib specially.",
+      "parentUuid": "b1f2e9f2_448fa313",
+      "revId": "e44bb1365c341bc75ffa9d6a5622afe96458b2f1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
