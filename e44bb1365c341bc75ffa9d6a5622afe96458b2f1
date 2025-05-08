@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f2e9f2_448fa313",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2025-05-08T10:34:55Z",
+      "side": 1,
+      "message": "Yup, happy to modernise the python.. but do we want to hold of on a +A until we\u0027re ready downstream or shall we just pin to an older version there?",
+      "revId": "e44bb1365c341bc75ffa9d6a5622afe96458b2f1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}

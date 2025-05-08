@@ -16,6 +16,24 @@
       "message": "Open question: should we continue pinning this (at a more-recent version) and just plan to periodically update?\n\nI was surprised by how much the images had changed since 2021 -- the musl image no longer has pip, for example, and the names for `PYTHON_VERSION` all dropped the `m`. Not sure how often they include some (mildly) breaking change like that.\n\nI think either way, we tend to have patches here so infrequently that\n- when we do, we should probably update the container base image anyway, and\n- it will have been long enough that the odds of *some* kind of breakage are reasonably high.",
       "revId": "e49b8bd53a45ec0530b66f45354f223f5c8bcfdf",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37b736cb_67e29c70",
+        "filename": "Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2025-05-08T10:34:55Z",
+      "side": 1,
+      "message": "oh will thats a good question. latest sounds good though, script remains more dynamic.\n\nI say we try and roll with it.",
+      "parentUuid": "f04b0097_4e75b027",
+      "revId": "e49b8bd53a45ec0530b66f45354f223f5c8bcfdf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
