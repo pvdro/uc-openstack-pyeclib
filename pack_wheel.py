@@ -72,12 +72,22 @@ def locate_library(name, missing_ok=False):
     if libpath:
         for d in libpath.split(':'):
             cmd.extend(['-L', d.rstrip('/')])
+    read_path = False
+    for flg in os.environ.get('LDFLAGS', '').split(' '):
+        if read_path:
+            cmd.append(flg)
+            read_path = False
+        elif flg == '-L':
+            cmd.append(flg)
+            read_path = True
+        elif flg.startswith('-L'):
+            cmd.append(flg)
     cmd.extend(['-o', os.devnull, '-l%s' % name])
     try:
         p = subprocess.Popen(cmd, stdout=subprocess.PIPE,
                              stderr=subprocess.PIPE,
                              universal_newlines=True)
-        out, _ = p.communicate()
+        out, err = p.communicate()
     except subprocess.CalledProcessError:
         pass
     else:
@@ -90,7 +100,9 @@ def locate_library(name, missing_ok=False):
     if missing_ok:
         return None
 
-    raise RuntimeError('Failed to locate %s (checked %s)' % (name, libpath))
+    print(f'{" ".join(cmd)!r} failed with status {p.returncode}:')
+    print(f'\x1b[31m{err}\x1b[0m', end='')
+    raise RuntimeError(f'Failed to locate {name}')
 
 
 def build_wheel(src_dir):
