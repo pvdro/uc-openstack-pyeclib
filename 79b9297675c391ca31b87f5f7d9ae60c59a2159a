@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b18447_81ae5b1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-06-03T18:33:15Z",
+      "side": 1,
+      "message": "recheck\n\nTLS error talking to quay.io",
+      "revId": "79b9297675c391ca31b87f5f7d9ae60c59a2159a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
