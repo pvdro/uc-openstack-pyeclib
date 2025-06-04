@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b7e850f_72fef3e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2025-06-04T23:10:58Z",
+      "side": 1,
+      "message": "Looks good. Trying to deref a NULL was silly, even if it didn\u0027t crash.",
+      "revId": "16f8dbeb8778df1e455dd5ed80f700c57da8c009",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
