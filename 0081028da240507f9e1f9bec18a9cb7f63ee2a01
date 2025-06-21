@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f3212ca_6ebb32af",
+        "filename": "pack_wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-06-21T17:49:11Z",
+      "side": 1,
+      "message": "We should set `err` here...",
+      "revId": "0081028da240507f9e1f9bec18a9cb7f63ee2a01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
