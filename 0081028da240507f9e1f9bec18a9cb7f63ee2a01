@@ -16,6 +16,24 @@
       "message": "We should set `err` here...",
       "revId": "0081028da240507f9e1f9bec18a9cb7f63ee2a01",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3558d14_a921274f",
+        "filename": "pack_wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-06-30T22:33:26Z",
+      "side": 1,
+      "message": "No, it turns out that error can never be raised. https://review.opendev.org/c/openstack/pyeclib/+/953845 to clean things up.",
+      "parentUuid": "8f3212ca_6ebb32af",
+      "revId": "0081028da240507f9e1f9bec18a9cb7f63ee2a01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
