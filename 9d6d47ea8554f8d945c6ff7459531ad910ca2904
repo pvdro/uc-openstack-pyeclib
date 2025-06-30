@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb5bd5a_5e16fc5c",
+        "filename": "pyeclib/bench.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-06-30T20:18:40Z",
+      "side": 1,
+      "message": "Odds are pretty good that the xor backends will fail, since [they have pretty strict requirements around n-data and n-parity](https://opendev.org/openstack/liberasurecode/src/commit/303e1466cf29659f8898bc8de3c7a7ea9deb6c43/src/builtin/xor_codes/xor_hd_code.c#L660-L684) -- we might want to offer a *little* more guidance than just `Please inspect syslog for liberasurecode error report.`\n\nOr maybe we want to just skip them by default? Opt in with another `--ec-type` arg?\n\n(Side note: I\u0027m not even sure how to *do that* anymore! I\u0027ve got a focal VM and I *do not* see any liberasurecode messages coming out to `/var/log/syslog` these days... but I\u0027m pretty sure they used to?)",
+      "revId": "9d6d47ea8554f8d945c6ff7459531ad910ca2904",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
