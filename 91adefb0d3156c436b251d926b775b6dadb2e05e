@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b691146_6a622ee9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-07-02T21:14:29Z",
+      "side": 1,
+      "message": "I don\u0027t remember exactly when or where or why I needed to build like that; maybe it was something before I worked out that\n```\nCFLAGS\u003d\"-I$HOME/.local/include\" LDFLAGS\u003d\"-L$HOME/.local/lib\" python -m build .\n```\nwould work?",
+      "revId": "91adefb0d3156c436b251d926b775b6dadb2e05e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "297b6b77_e79b6445",
+        "filename": "pyproject.toml",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-07-02T21:14:29Z",
+      "side": 1,
+      "message": "`:: Only`?",
+      "revId": "91adefb0d3156c436b251d926b775b6dadb2e05e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd38adad_4e4a0e71",
+        "filename": "pyproject.toml",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-07-02T21:14:29Z",
+      "side": 1,
+      "message": "Probably don\u0027t really need to continue carrying this around, but it was present in `setup.py`",
+      "revId": "91adefb0d3156c436b251d926b775b6dadb2e05e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
