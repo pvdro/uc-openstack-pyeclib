@@ -35,6 +35,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47fce0d4_3af6ad14",
+        "filename": "pyproject.toml",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-07-03T16:32:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "297b6b77_e79b6445",
+      "revId": "91adefb0d3156c436b251d926b775b6dadb2e05e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd38adad_4e4a0e71",
