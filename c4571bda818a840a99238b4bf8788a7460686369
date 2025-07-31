@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a347b15a_386f962e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2025-07-31T01:28:28Z",
+      "side": 1,
+      "message": "I want to merge your new tools. Because they\u0027re great to have and way better then anything we have now (my random hacky ec check script I have on my laptop somethere).\nBut now that we\u0027ll have 2 (this and 956106). I\u0027d probably push to move it somewhere more useful then under the pyeclib/\n\nMaybe pyeclib/tools or maybe even a tools/ dir in the root of the repo? If we choose the former there is probably something we should say in docs somewhere because it\u0027s in the pyeclib\u0027s sources as apposed to an auxillry tool in the repo",
+      "revId": "c4571bda818a840a99238b4bf8788a7460686369",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
