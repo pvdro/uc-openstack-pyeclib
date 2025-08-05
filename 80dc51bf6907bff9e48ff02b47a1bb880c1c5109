@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1731d2e8_977c3c10",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-05T23:04:25Z",
+      "side": 0,
+      "message": "Missed when cleaning out all the py2-compat stuff.",
+      "revId": "80dc51bf6907bff9e48ff02b47a1bb880c1c5109",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e8124d3_6babfd0d",
+        "filename": "pyeclib/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-05T23:04:25Z",
+      "side": 0,
+      "message": "People never seem to remember about `python3 -O`",
+      "range": {
+        "startLine": 34,
+        "startChar": 35,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "80dc51bf6907bff9e48ff02b47a1bb880c1c5109",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}

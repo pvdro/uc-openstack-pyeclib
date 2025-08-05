@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "832b02b1_c8614f90",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-05T23:04:25Z",
+      "side": 1,
+      "message": "Pretty sure this has been broken ever since we added py3 support -- I wonder if we could just remove `ECStripingDriver`.\n\nI think it was done so we could demonstrate how to use the `library_import_str` arg to `ECDriver`... but I\u0027m not really convinced anyone uses *that*, either.",
+      "revId": "9a97336bc25eca7087838a842f274aa3cb64ecc9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56727797_f45bfe52",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-05T23:04:25Z",
+      "side": 1,
+      "message": "I never really liked the arg parsing here. I still don\u0027t like it. But at least I can make this work with the typing.",
+      "revId": "9a97336bc25eca7087838a842f274aa3cb64ecc9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad9248b_7a775bee",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-05T23:04:25Z",
+      "side": 1,
+      "message": "Oops -- we missed this case before.",
+      "revId": "9a97336bc25eca7087838a842f274aa3cb64ecc9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e968d3_daff4820",
+        "filename": "test/test_pyeclib_c.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-05T23:04:25Z",
+      "side": 1,
+      "message": "I\u0027m still torn about whether we want type annotations for tests. This cleaned up two or three errors when I tried running `mypy --check-untyped-defs test` though.",
+      "revId": "9a97336bc25eca7087838a842f274aa3cb64ecc9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
