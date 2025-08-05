@@ -6,12 +6,11 @@ from typing import (
 from typing_extensions import NotRequired
 
 def get_liberasurecode_version() -> int: ...
-
 def check_backend_available(
     backend_id: int,
 ) -> bool: ...
 
-PyECLibHandle = NewType('PyECLibHandle', object)
+PyECLibHandle = NewType("PyECLibHandle", object)
 
 def init(
     k: int,
@@ -22,11 +21,8 @@ def init(
     algsig_checksum: int,
     validate: bool,
 ) -> PyECLibHandle: ...
-
 def destroy(instance: PyECLibHandle) -> None: ...
-
 def encode(instance: PyECLibHandle, data: bytes) -> list[bytes]: ...
-
 def decode(
     instance: PyECLibHandle,
     fragments: Sequence[bytes],
@@ -34,7 +30,6 @@ def decode(
     ranges: list[tuple[int, int]] | None = None,
     force_metadata_checks: bool = False,
 ) -> bytes: ...
-
 def reconstruct(
     instance: PyECLibHandle,
     fragments: Sequence[bytes],
@@ -67,7 +62,6 @@ def get_metadata(
     fragment: bytes,
     formatted: int,
 ) -> bytes | MetadataDict: ...
-
 def get_required_fragments(
     instance: PyECLibHandle,
     reconstruct_list: list[int],
