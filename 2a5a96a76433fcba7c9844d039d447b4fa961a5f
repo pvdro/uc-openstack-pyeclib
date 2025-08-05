@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb22bbfc_a9fbd18d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-05T23:06:48Z",
+      "side": 1,
+      "message": "So the trouble was that we could get the `.pyi` file in the sdist, but not the wheel. I tried a bunch of contortions in pyproject.toml, but it seemed like I was *really* fighting the tooling which wants a src layout.",
+      "revId": "2a5a96a76433fcba7c9844d039d447b4fa961a5f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
