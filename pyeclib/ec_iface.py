@@ -22,16 +22,21 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
 # THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+from __future__ import annotations
 from enum import Enum
 from enum import unique
+from typing import Any
+from typing import Collection
+from typing import Sequence
 import warnings
 
 from .utils import create_instance
 from .utils import positive_int_value
+import pyeclib_c
 from pyeclib_c import get_liberasurecode_version
 
 
-def check_backend_available(backend_name):
+def check_backend_available(backend_name: str) -> bool:
     from pyeclib_c import check_backend_available
 
     if backend_name.startswith('flat_xor_hd'):
@@ -43,7 +48,7 @@ def check_backend_available(backend_name):
     return check_backend_available(int_type.value)
 
 
-def PyECLibVersion(z, y, x):
+def PyECLibVersion(z: int, y: int, x: int) -> int:
     return (((z) << 16) + ((y) << 8) + (x))
 
 
@@ -95,12 +100,12 @@ class ECDriver(object):
 
     def __init__(
         self, *,
-        ec_type=None,
-        library_import_str='pyeclib.core.ECPyECLibDriver',
-        k,
-        m,
-        chksum_type='none',
-        validate=False,
+        ec_type: str | None = None,
+        library_import_str: str = 'pyeclib.core.ECPyECLibDriver',
+        k: int,
+        m: int,
+        chksum_type: str = 'none',
+        validate: bool = False,
     ):
         '''
         :param ec_type: the erasure coding type to use for this driver.
@@ -213,7 +218,7 @@ class ECDriver(object):
                 "The following required methods are not implemented "
                 "in %s: %s" % (self.library_import_str, missing_methods))
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         if self.ec_type is None:
             ec_type = 'None'
         elif self.ec_type.name == 'flat_xor_hd':
@@ -224,10 +229,10 @@ class ECDriver(object):
         return (f'{type(self).__name__}('
                 f'ec_type={ec_type!r}, k={self.k}, m={self.m})')
 
-    def close(self):
+    def close(self) -> None:
         self.ec_lib_reference.close()
 
-    def encode(self, data_bytes):
+    def encode(self, data_bytes: bytes) -> list[bytes]:
         """
         Encode an arbitrary-sized string
         :param data_bytes: the buffer to encode
@@ -237,8 +242,9 @@ class ECDriver(object):
         """
         return self.ec_lib_reference.encode(data_bytes)
 
-    def decode(self, fragment_payloads, ranges=None,
-               force_metadata_checks=False):
+    def decode(self, fragment_payloads: Sequence[bytes],
+               ranges: list[tuple[int, int]] | None = None,
+               force_metadata_checks: bool = False) -> bytes:
         """
         Decode a set of fragments into a buffer that represents the original
         buffer passed into encode().
@@ -255,8 +261,8 @@ class ECDriver(object):
         return self.ec_lib_reference.decode(fragment_payloads, ranges,
                                             force_metadata_checks)
 
-    def reconstruct(self, available_fragment_payloads,
-                    missing_fragment_indexes):
+    def reconstruct(self, available_fragment_payloads: Collection[bytes],
+                    missing_fragment_indexes: list[int]) -> list[bytes]:
         """
         Reconstruct a missing fragment from a subset of available fragments.
 
@@ -275,8 +281,11 @@ class ECDriver(object):
         return self.ec_lib_reference.reconstruct(
             available_fragment_payloads, missing_fragment_indexes)
 
-    def fragments_needed(self, reconstruction_indexes,
-                         exclude_indexes=None):
+    def fragments_needed(
+        self,
+        reconstruction_indexes: list[int],
+        exclude_indexes: list[int] | None = None,
+    ) -> list[int]:
         """
         Determine which fragments are needed to reconstruct some subset of
         missing fragments.
@@ -298,10 +307,14 @@ class ECDriver(object):
         return self.ec_lib_reference.fragments_needed(reconstruction_indexes,
                                                       exclude_indexes)
 
-    def min_parity_fragments_needed(self):
+    def min_parity_fragments_needed(self) -> list[int]:
         return self.ec_lib_reference.min_parity_fragments_needed()
 
-    def get_metadata(self, fragment, formatted=0):
+    def get_metadata(
+        self,
+        fragment: bytes,
+        formatted: int = 0,
+    ) -> bytes | pyeclib_c.MetadataDict:
         """
         Get opaque metadata for a fragment.  The metadata is opaque to the
         client, but meaningful to the underlying library.  It is used to verify
@@ -314,7 +327,10 @@ class ECDriver(object):
         """
         return self.ec_lib_reference.get_metadata(fragment, formatted)
 
-    def verify_stripe_metadata(self, fragment_metadata_list):
+    def verify_stripe_metadata(
+        self,
+        fragment_metadata_list: Sequence[bytes],
+    ) -> pyeclib_c.CheckMetadataResultDict:
         """
         Verify a subset of fragments generated by encode()
 
@@ -330,7 +346,11 @@ class ECDriver(object):
         return self.ec_lib_reference.verify_stripe_metadata(
             fragment_metadata_list)
 
-    def get_segment_info(self, data_len, segment_size):
+    def get_segment_info(
+        self,
+        data_len: int,
+        segment_size: int,
+    ) -> pyeclib_c.SegmentInfoDict:
         """
         Get segmentation info for a given data length and
         segment size.
@@ -359,7 +379,12 @@ class ECDriver(object):
     #
     # Map of segment indexes with a list of tuples
     #
-    def get_segment_info_byterange(self, ranges, data_len, segment_size):
+    def get_segment_info_byterange(
+        self,
+        ranges: list[tuple[int, int]],
+        data_len: int,
+        segment_size: int,
+    ) -> dict[tuple[int, int], dict[int, tuple[int, int]]]:
         """
         Get segmentation info for a byterange request, given a data length and
         segment size.
@@ -431,14 +456,14 @@ class ECDriver(object):
 
 # Generic ECDriverException
 class ECDriverError(Exception):
-    def __init__(self, error):
+    def __init__(self, error: Any):
         try:
             self.error_str = str(error)
         except Exception:
             self.error_str = 'Error retrieving the error message from %s' \
                 % error.__class__.__name__
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.error_str
 
 
@@ -509,7 +534,7 @@ ALL_EC_TYPES = [
 ]
 
 
-def _PyECLibValidECTypes():
+def _PyECLibValidECTypes() -> list[str]:
     available_ec_types = []
     for _type in ALL_EC_TYPES:
         if check_backend_available(_type):
@@ -520,7 +545,7 @@ def _PyECLibValidECTypes():
 VALID_EC_TYPES = _PyECLibValidECTypes()
 
 
-def _liberasurecode_version():
+def _liberasurecode_version() -> str:
     version_int = get_liberasurecode_version()
     major = (version_int >> 16) & 0xff
     minor = (version_int >> 8) & 0xff
