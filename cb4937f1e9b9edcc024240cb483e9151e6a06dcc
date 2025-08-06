@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f8da7f0_d886619b",
+        "filename": "pyeclib_c.pyi",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-06T18:29:56Z",
+      "side": 1,
+      "message": "Sure enough, hex-encoded.",
+      "range": {
+        "startLine": 60,
+        "startChar": 19,
+        "endLine": 60,
+        "endChar": 22
+      },
+      "revId": "cb4937f1e9b9edcc024240cb483e9151e6a06dcc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a68b27_78053d58",
+        "filename": "tox.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-06T18:29:56Z",
+      "side": 1,
+      "message": "Should add a `--python-version 3.10`",
+      "revId": "cb4937f1e9b9edcc024240cb483e9151e6a06dcc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
