@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee689cdc_7637ff5b",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-06T16:38:58Z",
+      "side": 1,
+      "message": "So, it\u0027s been broken longer than that -- since [`396807d8`](https://github.com/openstack/pyeclib/commit/396807d83f590a38c530ba890c4d4a8735ede882), it fails roughly like\n```\n\u003e\u003e\u003e ec \u003d pyeclib.ec_iface.ECDriver(library_import_str\u003d\"pyeclib.core.ECStripingDriver\", k\u003d8, m\u003d0)\nTraceback (most recent call last):\n  File \"/home/tburke/code/pyeclib/src/pyeclib/utils.py\", line 35, in positive_int_value\n    raise ValueError\nValueError\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/tburke/code/pyeclib/src/pyeclib/ec_iface.py\", line 148, in __init__\n    self.m \u003d positive_int_value(kwargs[\u0027m\u0027])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tburke/code/pyeclib/src/pyeclib/utils.py\", line 39, in positive_int_value\n    raise ValueError(\u0027Must be an integer \u003e 0, not \"%s\".\u0027 % param)\nValueError: Must be an integer \u003e 0, not \"0\".\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"\u003cstdin\u003e\", line 1, in \u003cmodule\u003e\n  File \"/home/tburke/code/pyeclib/src/pyeclib/ec_iface.py\", line 150, in __init__\n    raise ECDriverError(\npyeclib.ec_iface.ECDriverError: Invalid number of parity fragments (m)\n\n```",
+      "parentUuid": "832b02b1_c8614f90",
+      "revId": "9a97336bc25eca7087838a842f274aa3cb64ecc9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56727797_f45bfe52",
         "filename": "pyeclib/ec_iface.py",
         "patchSetId": 1
