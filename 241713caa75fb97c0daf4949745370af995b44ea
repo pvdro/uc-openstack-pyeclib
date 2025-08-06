@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61089095_edf7aabc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-06T18:30:09Z",
+      "side": 1,
+      "message": "... in wheels. It was going to get included in sdists with the previous patch at least.",
+      "revId": "241713caa75fb97c0daf4949745370af995b44ea",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8795b7b0_46d439c7",
+        "filename": "pyproject.toml",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-06T18:30:09Z",
+      "side": 1,
+      "message": "Oh, right -- yeah, this isn\u0027t necessary.\n\nBut we probably still should do *some* managing regarding what goes in the wheel -- while it picked up `pyeclib_c/__init__.pyi` (yay!) it also got `pyeclib_c/pyeclib_c.c`/`.h`",
+      "revId": "241713caa75fb97c0daf4949745370af995b44ea",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
