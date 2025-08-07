@@ -16,6 +16,23 @@
       "message": "That was just obviously wrong before.",
       "revId": "cf4609a5c2e9953cea00c0161b86c631138924aa",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6006a3c_3389d2cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-07T21:45:45Z",
+      "side": 1,
+      "message": "recheck\n```\ntest/test_pyeclib_api.py:798: in _test_get_metadata_memory_usage\n    self.assertEqual(baseline_usage, new_usage,\nE   AssertionError: 80536 !\u003d 80664 : Memory usage is increased unexpectedly 80536 -\u003e 80664\n```\nPretty sure I\u0027ve seen that guy be flakey before...",
+      "revId": "cf4609a5c2e9953cea00c0161b86c631138924aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
