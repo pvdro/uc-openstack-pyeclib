@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e06fbfe_09e7430a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-18T16:27:00Z",
+      "side": 1,
+      "message": "Per https://095ca77e3bdf497b6122-ca2e3b66e82d72743efde75ca034fa19.ssl.cf2.rackcdn.com/openstack/0a9c7358228a4510a199a7f02dc7a69d/job-output.txt\n```\ntest/test_pyeclib_api.py::TestBackendsEnabled::test_isa_l_rs_vand_inv_available PASSED [ 71%]\n```\n(Though I needed to get https://review.opendev.org/c/openstack/pyeclib/+/956827 merged to get there.)",
+      "revId": "2131827ba607d51c65e79c3f0e4137359a19df12",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
