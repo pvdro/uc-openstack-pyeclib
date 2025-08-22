@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e866698_3e190a38",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-22T17:30:04Z",
+      "side": 0,
+      "message": "I might leave these ones for now, as being out of scope for the CLI-tools change.",
+      "revId": "17f5c6a88e992b3403fbe0a87671f0bf1b00d673",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
