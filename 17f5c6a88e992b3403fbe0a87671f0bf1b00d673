@@ -18,6 +18,41 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e18128d_58615899",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-22T15:26:54Z",
+      "side": 1,
+      "message": "So my goal was more to make it so you could do any of\n```\npyeclib-backend version\npython3 -m pyeclib.cli version\npython3 -m pyeclib.cli.version\n```\nand have them all work the same way -- I suppose I wasn\u0027t really thinking about the\n```\npython3 pyeclib/cli/version.py\n```\npossibility... sure! Run it all the ways!",
+      "parentUuid": "ba81b6b9_6391a114",
+      "revId": "17f5c6a88e992b3403fbe0a87671f0bf1b00d673",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac619a4_3fc7c71b",
+        "filename": "pyeclib/cli/__init__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-22T15:26:54Z",
+      "side": 1,
+      "message": "I just realized all these new files should have copyright lines.",
+      "revId": "17f5c6a88e992b3403fbe0a87671f0bf1b00d673",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2ca2a3a_fb281ccd",
@@ -43,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "546975e5_ebd6bfab",
+        "filename": "pyeclib/cli/verify.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-22T15:26:54Z",
+      "side": 1,
+      "message": "`flake8` complains by default if you have more than one import per line; it\u0027s also why `ec_iface.py` has some imports like\n```\nfrom enum import Enum\nfrom enum import unique\nimport warnings\n\nfrom .utils import create_instance\nfrom .utils import positive_int_value\n```\n(Interestingly, the history there goes back way beyond [`2884a6b8`](https://github.com/openstack/pyeclib/commit/2884a6b882d1c893816116d7c5330e8b4face569) when I introduced the hacking checks; Tushar was using that convention at least as far back as [`ef051208`](https://github.com/openstack/pyeclib/commit/ef051208e1ac7a13f508c8810435325c1af9a5e5).)\n\nMaybe it\u0027d be simpler to just\n```\nfrom pyeclib import ec_iface\nfrom pyeclib import cli\n```\nthough...",
+      "parentUuid": "b2ca2a3a_fb281ccd",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "17f5c6a88e992b3403fbe0a87671f0bf1b00d673",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "695b8938_1ed05b30",
         "filename": "pyeclib/cli/version.py",
         "patchSetId": 1
@@ -54,6 +113,24 @@
       "writtenOn": "2025-08-22T05:26:09Z",
       "side": 1,
       "message": "Is there a reason we\u0027re doing relative imports everywhere? I have trouble running them directly them in my venv. Using version because it\u0027s the simplest as an example.\n\n```\n$ python pyeclib/cli/version.py \nTraceback (most recent call last):\n  File \"/home/matt/code/pyeclib/pyeclib/cli/version.py\", line 3, in \u003cmodule\u003e\n    from .. import ec_iface\nImportError: attempted relative import with no known parent package\n\n$ cd pyeclib/cli\n$ python version.py \nTraceback (most recent call last):\n  File \"/home/matt/code/pyeclib/pyeclib/cli/version.py\", line 3, in \u003cmodule\u003e\n    from .. import ec_iface\nImportError: attempted relative import with no known parent package\n```\n\nBut all is happy if I just set them up properly:\n\n```\ndiff --git i/pyeclib/cli/version.py w/pyeclib/cli/version.py\nindex 0be6139..56fdb11 100644\n--- i/pyeclib/cli/version.py\n+++ w/pyeclib/cli/version.py\n@@ -1,7 +1,6 @@\n import platform\n \n-from .. import ec_iface\n-\n+from pyeclib import ec_iface\n \n version_description \u003d \"print pyeclib and liberasurecode versions\"\n```\n\nAnd..\n```\n$ python pyeclib/cli/version.py \npyeclib 1.6.4\nliberasurecode 1.6.5\nCPython 3.10.18\n```",
+      "revId": "17f5c6a88e992b3403fbe0a87671f0bf1b00d673",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a72da9_ec5c408c",
+        "filename": "pyeclib/cli/version.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-22T15:26:54Z",
+      "side": 1,
+      "message": "Not really; it\u0027s not like I\u0027m expecting someone to want to vendor this or something. I\u0027ll squash in your follow-up. (Thanks!)",
+      "parentUuid": "695b8938_1ed05b30",
       "revId": "17f5c6a88e992b3403fbe0a87671f0bf1b00d673",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
