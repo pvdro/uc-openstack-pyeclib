@@ -26,8 +26,8 @@ from enum import Enum
 from enum import unique
 import warnings
 
-from .utils import create_instance
-from .utils import positive_int_value
+from pyeclib.utils import create_instance
+from pyeclib.utils import positive_int_value
 from pyeclib_c import get_liberasurecode_version
 
 

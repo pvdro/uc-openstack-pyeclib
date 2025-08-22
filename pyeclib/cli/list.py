@@ -1,8 +1,8 @@
 import argparse
 import sys
 
-from .. import ec_iface
-from . import expand_ec_types
+from pyeclib import ec_iface
+from pyeclib.cli import expand_ec_types
 
 
 def add_list_args(parser):

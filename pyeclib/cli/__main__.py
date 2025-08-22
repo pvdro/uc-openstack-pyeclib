@@ -1,20 +1,12 @@
 import argparse
 import sys
 
-from .bench import add_bench_args
-from .bench import bench_command
-from .bench import bench_description
-from .check import add_check_args
-from .check import check_command
-from .check import check_description
-from .list import add_list_args
-from .list import list_command
-from .list import list_description
-from .verify import add_verify_args
-from .verify import verify_command
-from .verify import verify_description
-from .version import version_command
-from .version import version_description
+from pyeclib.cli.bench import add_bench_args, bench_command, bench_description
+from pyeclib.cli.check import add_check_args, check_command, check_description
+from pyeclib.cli.list import add_list_args, list_command, list_description
+from pyeclib.cli.verify import add_verify_args, verify_command, \
+    verify_description
+from pyeclib.cli.version import version_command, version_description
 
 
 def main(args=None):

@@ -1,7 +1,7 @@
 import argparse
 import sys
 
-from .. import ec_iface
+from pyeclib import ec_iface
 
 
 def add_check_args(parser):

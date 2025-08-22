@@ -1,7 +1,6 @@
 import platform
 
-from .. import ec_iface
-
+from pyeclib import ec_iface
 
 version_description = "print pyeclib and liberasurecode versions"
 

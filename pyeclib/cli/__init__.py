@@ -1,4 +1,4 @@
-from .. import ec_iface
+from pyeclib import ec_iface
 
 
 _type_abbreviations = {

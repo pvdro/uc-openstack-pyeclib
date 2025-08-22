@@ -3,12 +3,10 @@ import itertools
 import os
 import sys
 
-from . import add_instance_args
-from ..ec_iface import ALL_EC_TYPES
-from ..ec_iface import ECDriver
-from ..ec_iface import ECDriverError
-from ..ec_iface import VALID_EC_TYPES
-from . import expand_ec_types
+from pyeclib.cli import add_instance_args
+from pyeclib.ec_iface import ALL_EC_TYPES, ECDriver, ECDriverError, \
+    VALID_EC_TYPES
+from pyeclib.cli import expand_ec_types
 
 
 def add_verify_args(parser):
