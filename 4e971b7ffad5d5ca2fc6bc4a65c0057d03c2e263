@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b74062_64cbb311",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-22T18:11:33Z",
+      "side": 1,
+      "message": "Both suggested by Cursor! I\u0027m not sure which model... but seemed like solid suggestions.",
+      "revId": "4e971b7ffad5d5ca2fc6bc4a65c0057d03c2e263",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
