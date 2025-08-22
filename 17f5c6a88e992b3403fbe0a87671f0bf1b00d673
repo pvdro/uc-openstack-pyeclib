@@ -53,6 +53,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65cac47a_46dc7cb9",
+        "filename": "pyeclib/cli/__init__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-22T17:22:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ac619a4_3fc7c71b",
+      "revId": "17f5c6a88e992b3403fbe0a87671f0bf1b00d673",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2ca2a3a_fb281ccd",
@@ -100,6 +118,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c2c1ce8_e93afb55",
+        "filename": "pyeclib/cli/verify.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-22T17:22:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "546975e5_ebd6bfab",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "17f5c6a88e992b3403fbe0a87671f0bf1b00d673",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "695b8938_1ed05b30",
@@ -131,6 +173,41 @@
       "side": 1,
       "message": "Not really; it\u0027s not like I\u0027m expecting someone to want to vendor this or something. I\u0027ll squash in your follow-up. (Thanks!)",
       "parentUuid": "695b8938_1ed05b30",
+      "revId": "17f5c6a88e992b3403fbe0a87671f0bf1b00d673",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e564a53c_aa88c9a9",
+        "filename": "pyeclib/cli/version.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-22T17:22:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77a72da9_ec5c408c",
+      "revId": "17f5c6a88e992b3403fbe0a87671f0bf1b00d673",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5cc7351_79e08f4d",
+        "filename": "pyproject.toml",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-22T17:22:45Z",
+      "side": 1,
+      "message": "This strikes me as weird (why wouldn\u0027t `packages \u003d [\"pyeclib\"]` pick things up recursively?) but I couldn\u0027t get this working right without it 😕",
       "revId": "17f5c6a88e992b3403fbe0a87671f0bf1b00d673",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
