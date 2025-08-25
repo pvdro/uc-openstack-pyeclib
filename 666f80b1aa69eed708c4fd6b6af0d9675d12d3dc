@@ -16,6 +16,97 @@
       "message": "Works well for me.\n\nRan it in all 3 modes, pyeclib-backend, full path, and `python -m pyeclib.clu.` modes.\n\nNice one Tim, love having some useful CI tools in pyeclib.",
       "revId": "666f80b1aa69eed708c4fd6b6af0d9675d12d3dc",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8469c224_b30b03bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-25T22:34:10Z",
+      "side": 1,
+      "message": "OK, I think I like this type-annotation kick I\u0027ve been on -- definitely turned up a few issues.",
+      "revId": "666f80b1aa69eed708c4fd6b6af0d9675d12d3dc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b9134b8_c4ec811d",
+        "filename": "pyeclib/cli/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-25T22:34:10Z",
+      "side": 1,
+      "message": "So that\u0027s an unfortunate shadowing... especially if we want to add type annotations later.",
+      "range": {
+        "startLine": 29,
+        "startChar": 24,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "666f80b1aa69eed708c4fd6b6af0d9675d12d3dc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "034498aa_d67c545e",
+        "filename": "pyeclib/cli/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-25T22:34:10Z",
+      "side": 1,
+      "message": "Might want to split args-in from parsed-args.",
+      "revId": "666f80b1aa69eed708c4fd6b6af0d9675d12d3dc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c22507a_2eb449ac",
+        "filename": "pyeclib/cli/list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-25T22:34:10Z",
+      "side": 1,
+      "message": "Better to do something like `return 0 if found else 1`.",
+      "revId": "666f80b1aa69eed708c4fd6b6af0d9675d12d3dc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79800848_0de407f0",
+        "filename": "pyeclib/cli/verify.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-25T22:34:10Z",
+      "side": 1,
+      "message": "Oughta explicitly `return 0` rather than let it fall off and return `None`.",
+      "revId": "666f80b1aa69eed708c4fd6b6af0d9675d12d3dc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
