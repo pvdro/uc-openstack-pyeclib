@@ -228,6 +228,24 @@
       "parentUuid": "a5cc7351_79e08f4d",
       "revId": "17f5c6a88e992b3403fbe0a87671f0bf1b00d673",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2122eeb_d0b46514",
+        "filename": "pyproject.toml",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-25T15:42:25Z",
+      "side": 1,
+      "message": "I should maybe try stacking up through https://review.opendev.org/c/openstack/pyeclib/+/956612 on this -- with the change to a `src/` layout, I found I didn\u0027t need to specify `packages` at all.",
+      "parentUuid": "64cccada_d5542e95",
+      "revId": "17f5c6a88e992b3403fbe0a87671f0bf1b00d673",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
