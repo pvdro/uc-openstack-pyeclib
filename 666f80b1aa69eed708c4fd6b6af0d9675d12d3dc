@@ -58,6 +58,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a86e37b7_b5ee8b50",
+        "filename": "pyeclib/cli/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2025-08-26T00:05:18Z",
+      "side": 1,
+      "message": "Yup, great call!",
+      "parentUuid": "7b9134b8_c4ec811d",
+      "range": {
+        "startLine": 29,
+        "startChar": 24,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "666f80b1aa69eed708c4fd6b6af0d9675d12d3dc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "034498aa_d67c545e",
@@ -71,6 +95,24 @@
       "writtenOn": "2025-08-25T22:34:10Z",
       "side": 1,
       "message": "Might want to split args-in from parsed-args.",
+      "revId": "666f80b1aa69eed708c4fd6b6af0d9675d12d3dc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "540ac2e9_4a450522",
+        "filename": "pyeclib/cli/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2025-08-26T00:05:18Z",
+      "side": 1,
+      "message": "Makes sense! Nice one.",
+      "parentUuid": "034498aa_d67c545e",
       "revId": "666f80b1aa69eed708c4fd6b6af0d9675d12d3dc",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
@@ -92,6 +134,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9c699f_64a34d6a",
+        "filename": "pyeclib/cli/list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2025-08-26T00:05:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9c22507a_2eb449ac",
+      "revId": "666f80b1aa69eed708c4fd6b6af0d9675d12d3dc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79800848_0de407f0",
@@ -105,6 +165,24 @@
       "writtenOn": "2025-08-25T22:34:10Z",
       "side": 1,
       "message": "Oughta explicitly `return 0` rather than let it fall off and return `None`.",
+      "revId": "666f80b1aa69eed708c4fd6b6af0d9675d12d3dc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe3d021_9539590a",
+        "filename": "pyeclib/cli/verify.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 7233
+      },
+      "writtenOn": "2025-08-26T00:05:18Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "79800848_0de407f0",
       "revId": "666f80b1aa69eed708c4fd6b6af0d9675d12d3dc",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
