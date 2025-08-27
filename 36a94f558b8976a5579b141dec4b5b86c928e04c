@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85cb431b_da27e9b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-08-27T20:39:13Z",
+      "side": 1,
+      "message": "Since the wheels include binary distributions, they ought to include the licenses, too.",
+      "revId": "36a94f558b8976a5579b141dec4b5b86c928e04c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
