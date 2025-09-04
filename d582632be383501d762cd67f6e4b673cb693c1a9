@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de307dd6_fe06c844",
+        "filename": "README.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-09-04T18:10:10Z",
+      "side": 1,
+      "message": "As good a way as any to trigger a `test-release-openstack` job until https://review.opendev.org/c/openstack/project-config/+/958709 lands ;-)",
+      "revId": "d582632be383501d762cd67f6e4b673cb693c1a9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
