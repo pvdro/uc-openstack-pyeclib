@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c379de5_ada1874e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-09-17T21:41:29Z",
+      "side": 1,
+      "message": "Speaking of, things are looking good with Python 3.14.0rc2 (both standard and free-threaded)",
+      "range": {
+        "startLine": 11,
+        "startChar": 26,
+        "endLine": 11,
+        "endChar": 44
+      },
+      "revId": "c90b658036207117e44aefba1860cb702a0f5624",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
