@@ -24,13 +24,14 @@
 from pyeclib.ec_iface import ECDriver
 import argparse
 
-parser = argparse.ArgumentParser(description='Decoder for PyECLib.')
-parser.add_argument('k', type=int, help='number of data elements')
-parser.add_argument('m', type=int, help='number of parity elements')
-parser.add_argument('ec_type', help='EC algorithm used')
-parser.add_argument('fragments', metavar='fragment', nargs='+',
-                    help='fragments to decode')
-parser.add_argument('filename', help='output file')
+parser = argparse.ArgumentParser(description="Decoder for PyECLib.")
+parser.add_argument("k", type=int, help="number of data elements")
+parser.add_argument("m", type=int, help="number of parity elements")
+parser.add_argument("ec_type", help="EC algorithm used")
+parser.add_argument(
+    "fragments", metavar="fragment", nargs="+", help="fragments to decode"
+)
+parser.add_argument("filename", help="output file")
 
 args = parser.parse_args()
 
