@@ -32,7 +32,7 @@ version_description = "print pyeclib and liberasurecode versions"
 def version_command(args=None):
     print(f"pyeclib {ec_iface.__version__}")
     print(f"liberasurecode {ec_iface.LIBERASURECODE_VERSION}")
-    version_str = sys.version.split(' (', 1)[0]
+    version_str = sys.version.split(" (", 1)[0]
     print(f"{platform.python_implementation()} {version_str}")
 
 

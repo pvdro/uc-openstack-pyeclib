@@ -42,8 +42,10 @@ def verify_command(args):
     total_corrupt = 0
     data = os.urandom(args.segment_size)
     width = max(len(ec_type) for ec_type in args.ec_type)
-    print(f"Using {args.n_data} data + {args.n_parity} parity with "
-          f"{args.unavailable} unavailable frags")
+    print(
+        f"Using {args.n_data} data + {args.n_parity} parity with "
+        f"{args.unavailable} unavailable frags"
+    )
 
     for ec_type in args.ec_type:
         if ec_type not in ec_iface.ALL_EC_TYPES:
@@ -63,12 +65,15 @@ def verify_command(args):
             continue
         frags = instance.encode(data)
         combinations, failures, corrupt = check_instance(
-            instance, args.reconstruct, frags, args.unavailable, data)
+            instance, args.reconstruct, frags, args.unavailable, data
+        )
         total_failures += failures
         total_corrupt += corrupt
         if corrupt:
-            print(f"\x1b[91;40m{ec_type:<{width}} {combinations=}, "
-                  f"{failures=}, {corrupt=}\x1b[0m")
+            print(
+                f"\x1b[91;40m{ec_type:<{width}} {combinations=}, "
+                f"{failures=}, {corrupt=}\x1b[0m"
+            )
         elif failures:
             if args.reconstruct and failures < combinations:
                 # Some codes (xor, lrc) are expected to be able to reconstruct
@@ -76,8 +81,10 @@ def verify_command(args):
                 # unavailable frags
                 print(f"{ec_type:<{width}} {combinations=}, {failures=}")
             else:
-                print(f"\x1b[1;91m{ec_type:<{width}} {combinations=}, "
-                      f"{failures=}\x1b[0m")
+                print(
+                    f"\x1b[1;91m{ec_type:<{width}} {combinations=}, "
+                    f"{failures=}\x1b[0m"
+                )
         else:
             print(f"{ec_type:<{width}} {combinations=}")
 
@@ -99,7 +106,7 @@ def check_instance(instance, reconstruct, frags, unavailable, data):
                     continue
                 combinations += 1
                 try:
-                    rebuilt, = instance.reconstruct(to_decode, [i])
+                    (rebuilt,) = instance.reconstruct(to_decode, [i])
                     if rebuilt != ref:
                         corrupt += 1
                 except ec_iface.ECDriverError:
