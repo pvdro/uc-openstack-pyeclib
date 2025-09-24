@@ -50,6 +50,24 @@
       "message": "black likes it the other way ;-)",
       "revId": "46f35aa64a9482b32e6e1f85c5f05021784221c0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ddd021_11e7b9f1",
+        "filename": "tox.ini",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 34930
+      },
+      "writtenOn": "2025-09-24T21:49:46Z",
+      "side": 1,
+      "message": "ack.\n\nblack also recommends to ignore E701, but probably pyeclib doesn\u0027t use that style yet, see: https://black.readthedocs.io/en/stable/guides/using_black_with_other_tools.html#e701-e704",
+      "parentUuid": "652fe869_52270111",
+      "revId": "46f35aa64a9482b32e6e1f85c5f05021784221c0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
