@@ -293,6 +293,19 @@ class TestPyECLibDriver(unittest.TestCase):
                                    chksum_type=csum))
             pyeclib_drivers.append(ECDriver(k=11, m=7, ec_type=_type8,
                                    chksum_type=csum))
+
+        _type9 = 'isa_l_rs_lrc'
+        if _type9 in VALID_EC_TYPES:
+            pyeclib_drivers.append(ECDriver(k=12, m=4, local_parity=2, ec_type=_type9,
+                                   chksum_type=csum))
+            pyeclib_drivers.append(ECDriver(k=11, m=4, local_parity=2, ec_type=_type9,
+                                   chksum_type=csum))
+            pyeclib_drivers.append(ECDriver(k=10, m=5, local_parity=3, ec_type=_type9,
+                                   chksum_type=csum))
+            pyeclib_drivers.append(ECDriver(k=8, m=5, local_parity=3, ec_type=_type9,
+                                   chksum_type=csum))
+            pyeclib_drivers.append(ECDriver(k=7, m=6, local_parity=3, ec_type=_type9,
+                                   chksum_type=csum))
         return pyeclib_drivers
 
     def test_use_after_close(self):
@@ -656,6 +669,8 @@ class TestPyECLibDriver(unittest.TestCase):
             if pyeclib_driver.ec_type == PyECLib_EC_Types.flat_xor_hd:
                 # flat_xord_hd is guaranteed to work with 2 or 3 failures
                 tolerable_failures = pyeclib_driver.hd - 1
+            elif pyeclib_driver.ec_type == PyECLib_EC_Types.isa_l_rs_lrc:
+                tolerable_failures = pyeclib_driver.m - pyeclib_driver.local_parity + 1
             else:
                 # ... while others can tolerate more
                 tolerable_failures = pyeclib_driver.m
@@ -710,7 +725,6 @@ class TestPyECLibDriver(unittest.TestCase):
                     decoded_string = pyeclib_driver.decode(fragments)
 
                     self.assertTrue(encode_input == decoded_string)
-
                     #
                     # Test reconstructor
                     #

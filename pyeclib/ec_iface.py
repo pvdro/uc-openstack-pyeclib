@@ -73,6 +73,7 @@ class PyECLib_EC_Types(Enum):
     isa_l_rs_cauchy = 7
     libphazr = 8
     isa_l_rs_vand_inv = 9
+    isa_l_rs_lrc = 10
 
 
 # Output of Erasure (en)Coding process are data "fragments".  Fragment data
@@ -101,6 +102,8 @@ class ECDriver(object):
         m,
         chksum_type='none',
         validate=False,
+        local_parity=-1,
+
     ):
         '''
         :param ec_type: the erasure coding type to use for this driver.
@@ -141,6 +144,8 @@ class ECDriver(object):
             raise ECDriverError(
                 "Invalid number of parity fragments (m)")
 
+        self.local_parity = int(local_parity)
+
         if ec_type:
             if ec_type in ["flat_xor_hd", "flat_xor_hd_3", "flat_xor_hd_4"]:
                 if ec_type == "flat_xor_hd" or ec_type == "flat_xor_hd_3":
@@ -174,7 +179,7 @@ class ECDriver(object):
         self.validate = validate
 
         if self.hd == -1:
-            self.hd = self.m
+            self.hd = self.m+1
 
         self.library_import_str = library_import_str
         #
@@ -187,7 +192,9 @@ class ECDriver(object):
             hd=self.hd,
             ec_type=self.ec_type,
             chksum_type=self.chksum_type,
-            validate=int(self.validate)
+            validate=int(self.validate),
+
+            local_parity=self.local_parity
         )
 
         #
@@ -506,6 +513,7 @@ ALL_EC_TYPES = [
     'isa_l_rs_cauchy',
     'libphazr',
     'isa_l_rs_vand_inv',
+    'isa_l_rs_lrc',
 ]
 
 
