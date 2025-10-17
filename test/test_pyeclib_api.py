@@ -293,6 +293,19 @@ class TestPyECLibDriver(unittest.TestCase):
                                    chksum_type=csum))
             pyeclib_drivers.append(ECDriver(k=11, m=7, ec_type=_type8,
                                    chksum_type=csum))
+
+        _type9 = 'isa_l_rs_lrc'
+        if _type9 in VALID_EC_TYPES:
+            pyeclib_drivers.append(ECDriver(k=12, m=4, local_parity=2, ec_type=_type9,
+                                   chksum_type=csum))
+            pyeclib_drivers.append(ECDriver(k=11, m=4, local_parity=2, ec_type=_type9,
+                                   chksum_type=csum))
+            pyeclib_drivers.append(ECDriver(k=10, m=5, local_parity=3, ec_type=_type9,
+                                   chksum_type=csum))
+            pyeclib_drivers.append(ECDriver(k=8, m=5, local_parity=3, ec_type=_type9,
+                                   chksum_type=csum))
+            pyeclib_drivers.append(ECDriver(k=11, m=7, local_parity=3, ec_type=_type9,
+                                   chksum_type=csum))
         return pyeclib_drivers
 
     def test_use_after_close(self):
