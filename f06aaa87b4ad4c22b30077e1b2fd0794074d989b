@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7afc312_ba59579a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-11-28T00:01:01Z",
+      "side": 1,
+      "message": "😬\n```\n% pyeclib-backend verify --ec-type flat_xor_hd_3 -k 3 -m 3 -u 3 -r\nUsing 3 data + 3 parity with 3 unavailable frags\nflat_xor_hd_3 combinations\u003d60, failures\u003d0, corrupt\u003d33\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 46,
+        "endLine": 9,
+        "endChar": 65
+      },
+      "revId": "f06aaa87b4ad4c22b30077e1b2fd0794074d989b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
