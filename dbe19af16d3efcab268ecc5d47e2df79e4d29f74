@@ -16,6 +16,207 @@
       "message": "Is there a way to branch the CI into a specefic branch in liberasurecode?\nThanks",
       "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c753671_17da5b52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-12-03T01:42:15Z",
+      "side": 1,
+      "message": "So there\u0027s something that *could* be done if we set liberasurecode as a `required-project` in `.zuul.yaml` but I haven\u0027t looked into it much. But **if** we had it properly set up, you could (in theory) just say\n```\nDepends-On: https://review.opendev.org/c/openstack/liberasurecode/+/959280\n```\nin the commit message.\n\nAt the same time, I sometimes find it useful that we\u0027re building against not-master -- I feel like that\u0027s a not-uncommon state for packagers (and sometimes users, though probably less so now that we publish binary wheels) to find themselves in. While I love to see people running latest-and-greatest everywhere, sometimes they just want to upgrade one or the other for whatever reason, and I like to be able to support that.",
+      "parentUuid": "4c7c2a58_82b8a2e5",
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa48631_bd037e36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-12-03T01:42:15Z",
+      "side": 1,
+      "message": "See what you think of https://review.opendev.org/c/openstack/pyeclib/+/969332 as some fixups.",
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9fc6ac3_b4d9d8f4",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-12-03T01:42:15Z",
+      "side": 1,
+      "message": "Or maybe default to zero? \\**shrug*\\*",
+      "range": {
+        "startLine": 37,
+        "startChar": 46,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7429c562_263e18fd",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-12-03T01:42:15Z",
+      "side": 1,
+      "message": "Could also just ignore the arg, like we do with `ec_type`, `chksum_type`, and `validate`",
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2fce32b_531b3ec3",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-12-03T01:42:15Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this -- on the one hand, this is more in line with how the xor codes use Hamming distance (i.e., we can recover from at most `hd - 1` failures), but on the other, we\u0027ve said things like [`hd - hamming distance (\u003dm for Reed-Solomon)`](https://github.com/openstack/liberasurecode/blob/master/doc/api_definition.md?plain\u003d1#L19) for an awfully long time....\n\nI guess the good news is, only the flat xor codes and libphazr backends seem to look at `hd`, and for them, it should get set explicitly before now.\n\nBut then again, why fix this now, in this patch?",
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "868f2487_2ea58cce",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-12-03T01:42:15Z",
+      "side": 1,
+      "message": "\"total\"",
+      "range": {
+        "startLine": 218,
+        "startChar": 59,
+        "endLine": 218,
+        "endChar": 64
+      },
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f0e9d4c_333b7089",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-12-03T01:42:15Z",
+      "side": 1,
+      "message": "Oh jeeze -- we\u0027ve had this wrong all this time?? At least it\u0027s right now...",
+      "range": {
+        "startLine": 231,
+        "startChar": 35,
+        "endLine": 231,
+        "endChar": 40
+      },
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e069007_18e186ff",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-12-03T01:42:15Z",
+      "side": 1,
+      "message": "So if we use `.priv_args1.reserved.x` here, we should be able to continue building against older liberasurecode -- and we can move to this more-explicit construction when we\u0027re ready to bump up that minimum build version.",
+      "range": {
+        "startLine": 249,
+        "startChar": 37,
+        "endLine": 249,
+        "endChar": 47
+      },
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cceb4bab_eea4d9d4",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-12-03T01:42:15Z",
+      "side": 1,
+      "message": "Not `m - local_parity`? I was expecting just `m - local_parity`...",
+      "range": {
+        "startLine": 674,
+        "startChar": 48,
+        "endLine": 674,
+        "endChar": 51
+      },
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9fbd0d_a30f5e67",
+        "filename": "tools/pyeclib_encode.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-12-03T01:42:15Z",
+      "side": 1,
+      "message": "Debugging?",
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
