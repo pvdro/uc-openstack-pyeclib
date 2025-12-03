@@ -22,6 +22,47 @@
       },
       "revId": "f06aaa87b4ad4c22b30077e1b2fd0794074d989b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb40de9_788c2cb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-12-03T18:35:39Z",
+      "side": 1,
+      "message": "See https://review.opendev.org/c/openstack/liberasurecode/+/969331 for the fix.",
+      "parentUuid": "a7afc312_ba59579a",
+      "range": {
+        "startLine": 9,
+        "startChar": 46,
+        "endLine": 9,
+        "endChar": 65
+      },
+      "revId": "f06aaa87b4ad4c22b30077e1b2fd0794074d989b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80be4095_5a903c30",
+        "filename": "pyeclib/cli/verify.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-12-03T18:35:39Z",
+      "side": 1,
+      "message": "Some failures may be expected when doing reconstruction verification (think xor codes with many frags unavailable); we probably don\u0027t want to change the color for that. Instead rely on the presence of failures at all to differentiate from the \"all good\" case.",
+      "revId": "f06aaa87b4ad4c22b30077e1b2fd0794074d989b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
