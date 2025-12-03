@@ -36,7 +36,6 @@ parser.add_argument('fragment_dir', help='directory to drop encoded fragments')
 
 args = parser.parse_args()
 
-print("laa %s", args)
 print("k = %d, m = %d" % (args.k, args.m))
 print("ec_type = %s" % args.ec_type)
 print("filename = %s" % args.filename)

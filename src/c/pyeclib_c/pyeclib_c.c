@@ -215,7 +215,7 @@ static void restore_stderr(void)
  * @param use_inline_chksum type of inline fragment header checksum
  * @param use_algsig_chksum use algorithmic signature for fragment header checksum
  * @param validate only validate backend and params, close handle immediately
- * @param local_parity number of local parity (included in totla m.
+ * @param local_parity number of local parity (included in total m).
  * @return pointer to PyObject or NULL on error
  */
 static PyObject *
@@ -246,7 +246,12 @@ pyeclib_c_init(PyObject *self, PyObject *args)
   pyeclib_handle->ec_args.m = m;
   pyeclib_handle->ec_args.hd = hd;
   pyeclib_handle->ec_args.ct = use_inline_chksum ? CHKSUM_CRC32 : CHKSUM_NONE;
-  pyeclib_handle->ec_args.priv_args1.lrc_args.l = local_parity;
+  /**
+   * TODO: replace with
+   *    pyeclib_handle->ec_args.priv_args1.lrc_args.l
+   * when we start requiring liberasurecode>=1.8.0 to build pyeclib
+   */
+  pyeclib_handle->ec_args.priv_args1.reserved.x = local_parity;
 
   if (validate)
     redirect_stderr();

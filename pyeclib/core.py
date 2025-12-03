@@ -159,7 +159,6 @@ class ECNullDriver(object):
         self.k = k
         self.m = m
         self.hd = hd
-        self.local_partiy = local_parity
 
     def close(self):
         pass

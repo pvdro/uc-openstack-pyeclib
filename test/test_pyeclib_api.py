@@ -671,7 +671,7 @@ class TestPyECLibDriver(unittest.TestCase):
                 tolerable_failures = pyeclib_driver.hd - 1
             elif pyeclib_driver.ec_type == PyECLib_EC_Types.isa_l_rs_lrc:
                 tolerable_failures = pyeclib_driver.m - \
-                    pyeclib_driver.local_parity + 1
+                    pyeclib_driver.local_parity
             else:
                 # ... while others can tolerate more
                 tolerable_failures = pyeclib_driver.m
@@ -726,6 +726,7 @@ class TestPyECLibDriver(unittest.TestCase):
                     decoded_string = pyeclib_driver.decode(fragments)
 
                     self.assertTrue(encode_input == decoded_string)
+
                     #
                     # Test reconstructor
                     #

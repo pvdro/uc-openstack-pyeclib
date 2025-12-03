@@ -103,7 +103,6 @@ class ECDriver(object):
         chksum_type='none',
         validate=False,
         local_parity=-1,
-
     ):
         '''
         :param ec_type: the erasure coding type to use for this driver.
@@ -179,7 +178,7 @@ class ECDriver(object):
         self.validate = validate
 
         if self.hd == -1:
-            self.hd = self.m + 1
+            self.hd = self.m
 
         self.library_import_str = library_import_str
         #
@@ -193,8 +192,7 @@ class ECDriver(object):
             ec_type=self.ec_type,
             chksum_type=self.chksum_type,
             validate=int(self.validate),
-
-            local_parity=self.local_parity
+            local_parity=self.local_parity,
         )
 
         #
