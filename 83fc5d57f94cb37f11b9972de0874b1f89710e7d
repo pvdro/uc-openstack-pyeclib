@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9755cde_60330e07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38169
+      },
+      "writtenOn": "2025-12-04T14:01:20Z",
+      "side": 1,
+      "message": "Thanks for proposition, it speeds up the work",
+      "revId": "83fc5d57f94cb37f11b9972de0874b1f89710e7d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}

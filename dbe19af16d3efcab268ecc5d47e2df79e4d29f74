@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27c67ada_c2a7a29d",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 38169
+      },
+      "writtenOn": "2025-12-04T14:01:20Z",
+      "side": 1,
+      "message": "No that we check against backend we could set to zero",
+      "parentUuid": "e9fc6ac3_b4d9d8f4",
+      "range": {
+        "startLine": 37,
+        "startChar": 46,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7429c562_263e18fd",
         "filename": "pyeclib/core.py",
         "patchSetId": 3
@@ -89,6 +113,24 @@
       "writtenOn": "2025-12-03T01:42:15Z",
       "side": 1,
       "message": "Could also just ignore the arg, like we do with `ec_type`, `chksum_type`, and `validate`",
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a82f11ba_1c42e651",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 38169
+      },
+      "writtenOn": "2025-12-04T14:01:20Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "7429c562_263e18fd",
       "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
@@ -112,6 +154,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb687c31_1be026f3",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 38169
+      },
+      "writtenOn": "2025-12-04T14:01:20Z",
+      "side": 1,
+      "message": "I think I found something suspicious about hamming distance , this why this change",
+      "parentUuid": "d2fce32b_531b3ec3",
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "868f2487_2ea58cce",
         "filename": "src/c/pyeclib_c/pyeclib_c.c",
         "patchSetId": 3
@@ -123,6 +183,30 @@
       "writtenOn": "2025-12-03T01:42:15Z",
       "side": 1,
       "message": "\"total\"",
+      "range": {
+        "startLine": 218,
+        "startChar": 59,
+        "endLine": 218,
+        "endChar": 64
+      },
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "743793b2_0570bce8",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 38169
+      },
+      "writtenOn": "2025-12-04T14:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "868f2487_2ea58cce",
       "range": {
         "startLine": 218,
         "startChar": 59,
@@ -204,6 +288,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c305108b_1962f8c5",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 38169
+      },
+      "writtenOn": "2025-12-04T14:01:20Z",
+      "side": 1,
+      "message": "for our case it will be m - local_parity, but I hope find something that make general for all LRCS to correct up to m - local_parity + 1 systematically",
+      "parentUuid": "cceb4bab_eea4d9d4",
+      "range": {
+        "startLine": 674,
+        "startChar": 48,
+        "endLine": 674,
+        "endChar": 51
+      },
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d9fbd0d_a30f5e67",
         "filename": "tools/pyeclib_encode.py",
         "patchSetId": 3
@@ -215,6 +323,24 @@
       "writtenOn": "2025-12-03T01:42:15Z",
       "side": 1,
       "message": "Debugging?",
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce5ac0dd_926d5d98",
+        "filename": "tools/pyeclib_encode.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 38169
+      },
+      "writtenOn": "2025-12-04T14:01:20Z",
+      "side": 1,
+      "message": "forgot",
+      "parentUuid": "9d9fbd0d_a30f5e67",
       "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
