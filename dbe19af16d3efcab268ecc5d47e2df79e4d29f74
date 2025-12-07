@@ -135,6 +135,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92f38ee_ea5b57d5",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-12-07T21:41:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a82f11ba_1c42e651",
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2fce32b_531b3ec3",
@@ -263,6 +281,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "395d3051_29e6c3b1",
+        "filename": "src/c/pyeclib_c/pyeclib_c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-12-07T21:41:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e069007_18e186ff",
+      "range": {
+        "startLine": 249,
+        "startChar": 37,
+        "endLine": 249,
+        "endChar": 47
+      },
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cceb4bab_eea4d9d4",
@@ -310,6 +352,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26290e19_f497cf7f",
+        "filename": "test/test_pyeclib_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-12-07T21:41:51Z",
+      "side": 1,
+      "message": "What about when `local_parity \u003d 0`, and it degenerates to `isa_l_rs_vand_inv`? Or should that cause an initialization failure over in https://review.opendev.org/c/openstack/liberasurecode/+/959280?\n\nYou\u0027re right, though, for all the cases we care about _here_, `m - local_parity + 1` should work. I thought I\u0027d seen a failure here at one point, but I must\u0027ve had some weird dirty tree or something...",
+      "parentUuid": "c305108b_1962f8c5",
+      "range": {
+        "startLine": 674,
+        "startChar": 48,
+        "endLine": 674,
+        "endChar": 51
+      },
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d9fbd0d_a30f5e67",
@@ -341,6 +407,24 @@
       "side": 1,
       "message": "forgot",
       "parentUuid": "9d9fbd0d_a30f5e67",
+      "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b608bf59_341fd4ae",
+        "filename": "tools/pyeclib_encode.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2025-12-07T21:41:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce5ac0dd_926d5d98",
       "revId": "dbe19af16d3efcab268ecc5d47e2df79e4d29f74",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
