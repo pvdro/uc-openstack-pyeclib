@@ -16,6 +16,23 @@
       "message": "Corruption is bad. Detecting the possibility of corruption is good.",
       "revId": "797b7cc93672f109bea03da6e9dec716fa350393",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d26127c3_34da7126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-01-09T23:20:36Z",
+      "side": 1,
+      "message": "recheck\n\nI don\u0027t like how flakey `test/test_pyeclib_api.py::TestPyECLibDriver::test_get_metadata_memory_usage` is...",
+      "revId": "797b7cc93672f109bea03da6e9dec716fa350393",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
