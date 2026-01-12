@@ -18,6 +18,23 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e454799_aa7994f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-01-12T20:24:34Z",
+      "side": 1,
+      "message": "OK, it comes down to `test-release-openstack` still using focal, so it uses py38 -- and setuptools dropped support for that before 77.0.0, so only the older versions are available.\n\nThere\u0027s a patch to [move it to noble](https://review.opendev.org/c/openstack/project-config/+/951395), but seems like that might be stalled. I guess I could add a project override here...",
+      "revId": "d80f3e360af050f1a4d7147d299669889c1501bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c4c0230_b377aee9",
