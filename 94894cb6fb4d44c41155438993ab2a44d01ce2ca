@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "343eba59_630d7daf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-01-27T17:09:54Z",
+      "side": 1,
+      "message": "Change makes a lot of sense -- more/better error information is always appreciated. Tests need updating, though, and I had a thought on tactics.",
+      "revId": "94894cb6fb4d44c41155438993ab2a44d01ce2ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de268a3_2712f951",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-01-27T17:09:54Z",
+      "side": 1,
+      "message": "I feel like we\u0027d be happier just raising from here:\n```\nif len(fragments) \u003d\u003d 0:\n    raise ECDriverError(\"No fragments payload in ...\")\n\nif len(fragments[0]) \u003d\u003d 0:\n    raise ECDriverErrorWithId(\"Invalid fragment payload in ...\", 0)\n    ...\n```\nThen\n\n1. we don\u0027t need to remember how to map negative returns to `fragments` indexes and\n2. we get similar handling in `reconstruct` almost for free.\n\nDownside is that we\u0027d want to plumb in some `func` arg or something to interpolate, but that seems pretty manageable.",
+      "revId": "94894cb6fb4d44c41155438993ab2a44d01ce2ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0d0a37_c01ae380",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-01-27T17:09:54Z",
+      "side": 1,
+      "message": "Maybe better as\n```\nreturn f\"{self.error_str} (index {self.id_failing})\"\n```\nor\n```\nreturn f\"{self.error_str} (position {self.id_failing})\"\n```",
+      "range": {
+        "startLine": 451,
+        "startChar": 15,
+        "endLine": 451,
+        "endChar": 52
+      },
+      "revId": "94894cb6fb4d44c41155438993ab2a44d01ce2ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
