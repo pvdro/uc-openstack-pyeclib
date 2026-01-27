@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef5f1e4_a2a8c6ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-01-27T21:34:43Z",
+      "side": 1,
+      "message": "Sorry, I might be getting into some bikeshedding now, feel free to push back on it -- I\u0027m just aware that this new error represents a new interface, so I want to make sure we\u0027re reasonably happy with it.",
+      "revId": "c1aa13b739288e83b4195b9f1ae22749a7b6271e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c6b635e_237930d0",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-01-27T21:34:43Z",
+      "side": 1,
+      "message": "nit: `for idx, fragment in enumerate(fragments[1:], start\u003d1):`",
+      "revId": "c1aa13b739288e83b4195b9f1ae22749a7b6271e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a2ba1a_f1973d96",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-01-27T21:34:43Z",
+      "side": 1,
+      "message": "Bonus: we can drop this check now!",
+      "revId": "c1aa13b739288e83b4195b9f1ae22749a7b6271e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "571fbc69_01895f2e",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-01-27T21:34:43Z",
+      "side": 1,
+      "message": "Maybe better as `ECDriverErrorWithIndex`? IDK, I\u0027m struggling to think of a name I *really* **like**...",
+      "range": {
+        "startLine": 445,
+        "startChar": 6,
+        "endLine": 445,
+        "endChar": 25
+      },
+      "revId": "c1aa13b739288e83b4195b9f1ae22749a7b6271e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eeed448_601a186a",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-01-27T21:34:43Z",
+      "side": 1,
+      "message": "Maybe better named `position`? Or `index`?",
+      "range": {
+        "startLine": 448,
+        "startChar": 13,
+        "endLine": 448,
+        "endChar": 23
+      },
+      "revId": "c1aa13b739288e83b4195b9f1ae22749a7b6271e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
