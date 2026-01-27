@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6160b9b5_95e6e2ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38169
+      },
+      "writtenOn": "2026-01-27T10:26:58Z",
+      "side": 1,
+      "message": "Good to get such information for retry logic: if we know the failing chunk we can choose another chunk combination",
+      "revId": "7f1acb6dab8b2285d67acee26b991d4875b01326",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
