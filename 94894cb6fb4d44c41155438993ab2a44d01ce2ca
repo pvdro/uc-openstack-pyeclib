@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fd225ea_c8463f18",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 38169
+      },
+      "writtenOn": "2026-01-27T19:06:12Z",
+      "side": 1,
+      "message": "Yes better than my version",
+      "parentUuid": "9de268a3_2712f951",
+      "revId": "94894cb6fb4d44c41155438993ab2a44d01ce2ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee0d0a37_c01ae380",
         "filename": "pyeclib/ec_iface.py",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2026-01-27T17:09:54Z",
       "side": 1,
       "message": "Maybe better as\n```\nreturn f\"{self.error_str} (index {self.id_failing})\"\n```\nor\n```\nreturn f\"{self.error_str} (position {self.id_failing})\"\n```",
+      "range": {
+        "startLine": 451,
+        "startChar": 15,
+        "endLine": 451,
+        "endChar": 52
+      },
+      "revId": "94894cb6fb4d44c41155438993ab2a44d01ce2ca",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5dfb550_b26d842f",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 38169
+      },
+      "writtenOn": "2026-01-27T19:06:12Z",
+      "side": 1,
+      "message": "agree",
+      "parentUuid": "ee0d0a37_c01ae380",
       "range": {
         "startLine": 451,
         "startChar": 15,
