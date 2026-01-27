@@ -388,7 +388,7 @@ class TestPyECLibDriver(unittest.TestCase):
                 with self.assertRaises(ECDriverError) as exc_mgr:
                     pyeclib_driver.decode(frag_iter)
                 self.assertEqual(
-                    'Invalid fragment payload in ECPyECLibDriver.decode',
+                    'Invalid fragment payload in ECPyECLibDriver.decode position 0',
                     str(exc_mgr.exception))
 
                 frag_iter = iter(available_fragments)

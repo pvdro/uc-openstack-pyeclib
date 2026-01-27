@@ -23,6 +23,7 @@
 
 from .ec_iface import ECBackendInstanceNotAvailable
 from .ec_iface import ECDriverError
+from .ec_iface import ECDriverErrorWithId
 from .ec_iface import ECInsufficientFragments
 from .ec_iface import PyECLib_FRAGHDRCHKSUM_Types
 
@@ -77,12 +78,19 @@ class ECPyECLibDriver(object):
         return pyeclib_c.encode(self.handle, data_bytes)
 
     def _validate_and_return_fragment_size(self, fragments):
-        if len(fragments) == 0 or len(fragments[0]) == 0:
-            return -1
+        if len(fragments) == 0:
+            raise ECDriverError("No fragments payload in ECPyECLibDriver.decode")
+
+        if len(fragments[0]) == 0:
+            raise ECDriverErrorWithId("Invalid fragment payload in ECPyECLibDriver.decode", 0)
+
         fragment_len = len(fragments[0])
+        idx = 0
         for fragment in fragments[1:]:
+            idx += 1
             if len(fragment) != fragment_len:
-                return -1
+                raise ECDriverErrorWithId(
+                "Invalid fragment payload in ECPyECLibDriver.decode", idx)
         return fragment_len
 
     def decode(self, fragment_payloads, ranges=None,
@@ -90,9 +98,6 @@ class ECPyECLibDriver(object):
         _fragment_payloads = list(fragment_payloads)
         fragment_len = self._validate_and_return_fragment_size(
             _fragment_payloads)
-        if fragment_len < 0:
-            raise ECDriverError(
-                "Invalid fragment payload in ECPyECLibDriver.decode")
 
         if len(_fragment_payloads) < self.k:
             raise ECInsufficientFragments(
