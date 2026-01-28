@@ -53,6 +53,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b05ff0fe_b2c580c2",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-01-28T18:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2c968ce_f794e366",
+      "revId": "c1aa13b739288e83b4195b9f1ae22749a7b6271e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89a2ba1a_f1973d96",
@@ -88,6 +106,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9bf9d5_ad25d78f",
+        "filename": "pyeclib/core.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-01-28T18:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe1400ee_c47408c1",
+      "revId": "c1aa13b739288e83b4195b9f1ae22749a7b6271e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "571fbc69_01895f2e",
@@ -101,6 +137,30 @@
       "writtenOn": "2026-01-27T21:34:43Z",
       "side": 1,
       "message": "Maybe better as `ECDriverErrorWithIndex`? IDK, I\u0027m struggling to think of a name I *really* **like**...",
+      "range": {
+        "startLine": 445,
+        "startChar": 6,
+        "endLine": 445,
+        "endChar": 25
+      },
+      "revId": "c1aa13b739288e83b4195b9f1ae22749a7b6271e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99caf86a_6a0b113b",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-01-28T18:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "571fbc69_01895f2e",
       "range": {
         "startLine": 445,
         "startChar": 6,
@@ -148,6 +208,30 @@
       "side": 1,
       "message": "position seems better",
       "parentUuid": "9eeed448_601a186a",
+      "range": {
+        "startLine": 448,
+        "startChar": 13,
+        "endLine": 448,
+        "endChar": 23
+      },
+      "revId": "c1aa13b739288e83b4195b9f1ae22749a7b6271e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05c013fa_22880e5b",
+        "filename": "pyeclib/ec_iface.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-01-28T18:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2416130_ca904e85",
       "range": {
         "startLine": 448,
         "startChar": 13,
