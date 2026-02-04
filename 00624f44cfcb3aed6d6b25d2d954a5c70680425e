@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e363ef7_fd8a66d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-02-04T20:53:42Z",
+      "side": 1,
+      "message": "Actually, this *also* kills off RHEL 5 -- the old `manylinux2010` image had `auditwheel` saying things like\n```\nWheel is eligible for a higher priority tag. You requested\nmanylinux2010_x86_64 but I have found this wheel is eligible\nfor manylinux_2_5_x86_64.\n```\nso we\u0027d get a free upgrade (er, downgrade?) on the tags and publish `manylinux1` wheels. Still, 2014 is more than 10 years ago now... and at least there\u0027s *something* available (now! today!) for those old platforms for people stuck on them.\n\n(Apparently it comes down to `memcpy@@GLIBC_2.14` instead of `memcpy@@GLIBC_2.2.5`)",
+      "revId": "00624f44cfcb3aed6d6b25d2d954a5c70680425e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
