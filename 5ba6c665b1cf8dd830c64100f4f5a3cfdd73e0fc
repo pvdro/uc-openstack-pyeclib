@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b87f224_5cfc1771",
+        "filename": "pack_wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-02-08T00:38:37Z",
+      "side": 1,
+      "message": "This is still only an approximation of what we really want -- the trick is, we can\u0027t go to `setup.py` on sufficiently new python versions, but we also **need** to do `setup.py` to get `abi3` -- I\u0027ve not figured out any way to get that `--py-limited-api` arg plumbed in through `pyproject.toml`. Fortunately, we don\u0027t need any sort of limited ABI stuff for free-threaded builds -- upstream hasn\u0027t established what that should look like yet.\n\n(Not that I\u0027d be opposed to us using that if they figured it out. A huge win with the abi3 wheels is that they Just Work with new python versions; we don\u0027t need to go getting a release out to publish new wheels to support a new version.)",
+      "revId": "5ba6c665b1cf8dd830c64100f4f5a3cfdd73e0fc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
