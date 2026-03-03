@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df343c12_b2467a69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-03-03T23:14:19Z",
+      "side": 1,
+      "message": "Well dang -- looks like wheel building _is_ impacted by https://github.com/intel/isa-l/issues/398 -- quay.io/pypa/manylinux2014_aarch64 provides gcc 10.2.1",
+      "revId": "ea34ade89435ac928b1b8947e3e5e10deb7237c1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
