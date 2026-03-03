@@ -16,6 +16,24 @@
       "message": "Well dang -- looks like wheel building _is_ impacted by https://github.com/intel/isa-l/issues/398 -- quay.io/pypa/manylinux2014_aarch64 provides gcc 10.2.1",
       "revId": "ea34ade89435ac928b1b8947e3e5e10deb7237c1",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a50255_77083a29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-03-03T23:40:25Z",
+      "side": 1,
+      "message": "No! I misread the log! quay.io/pypa/manylinux2014_aarch64 is fine (hopefully? Actually, maybe we need to worry about what\u0027ll happen when we hit that first `dlopen`...), it was quay.io/pypa/musllinux_1_1_aarch64 that was causing trouble since it provides gcc 9.3.0 -- but quay.io/pypa/musllinux_1_2_aarch64 (gcc 14.2.0) looks better.\n\nAll the more reason for us to want to upgrade those base docker images... and I should definitely do some testing with the built wheels...",
+      "parentUuid": "df343c12_b2467a69",
+      "revId": "ea34ade89435ac928b1b8947e3e5e10deb7237c1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
