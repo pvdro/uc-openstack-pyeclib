@@ -52,6 +52,24 @@
       "parentUuid": "b1a50255_77083a29",
       "revId": "ea34ade89435ac928b1b8947e3e5e10deb7237c1",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e397367_81d025a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-03-04T00:18:02Z",
+      "side": 1,
+      "message": "OK, seems increasingly likely that the runtime issue is a *valgrind* issue -- the latest build\u0027s pyeclib-1.7.0-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl can be installed on noble and used under valgrind 3.22.0 without any issues.",
+      "parentUuid": "40ea5bdb_47dd83a1",
+      "revId": "ea34ade89435ac928b1b8947e3e5e10deb7237c1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
