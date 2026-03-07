@@ -16,6 +16,23 @@
       "message": "According to https://github.com/pypa/manylinux?tab\u003dreadme-ov-file#musllinux_1_1-alpine-linux-312-based---eol moving from musllinux_1_1 to musllinux_1_2 should only drop Alpine 3.12 (and derivatives), which was released almost six years ago on 2020-05-29 and PyPA dropped support on 2024-11-01. Seems reasonable to drop it to me, especially if it means we get to keep up-to-date on ISA-L.",
       "revId": "744e1d20c03b26228f210b0abb42f9d67a6a22d8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91bbe202_2d50e8ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-03-07T00:00:54Z",
+      "side": 1,
+      "message": "recheck",
+      "revId": "744e1d20c03b26228f210b0abb42f9d67a6a22d8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
