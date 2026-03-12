@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7444c693_d583b90b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-03-12T19:13:23Z",
+      "side": 1,
+      "message": "recheck\n\nDocker got a 502 trying to `ADD` nasm.",
+      "revId": "ff973b5ecc62c0e3a313bfbbab9b8c3bcaf9a176",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
