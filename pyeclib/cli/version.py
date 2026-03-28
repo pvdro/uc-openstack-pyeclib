@@ -21,6 +21,7 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
 # THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+import importlib.metadata
 import platform
 import sys
 
@@ -31,7 +32,11 @@ version_description = "print pyeclib and liberasurecode versions"
 
 def version_command(args=None):
     print(f"pyeclib {ec_iface.__version__}")
-    print(f"liberasurecode {ec_iface.LIBERASURECODE_VERSION}")
+    if any(x.name.startswith('liberasurecode-pyeclib.so')
+           for x in importlib.metadata.files('pyeclib')):
+        print(f"liberasurecode {ec_iface.LIBERASURECODE_VERSION} (bundled)")
+    else:
+        print(f"liberasurecode {ec_iface.LIBERASURECODE_VERSION}")
     version_str = sys.version.split(' (', 1)[0]
     print(f"{platform.python_implementation()} {version_str}")
 
