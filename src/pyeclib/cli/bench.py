@@ -27,6 +27,7 @@ import random
 import time
 
 from pyeclib import cli
+from pyeclib import core
 from pyeclib import ec_iface
 
 
@@ -35,6 +36,7 @@ def add_bench_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("-d", "--decode", action="store_true")
     cli.add_instance_args(parser, default_segment_size=2**20)
     parser.add_argument("--iterations", "-i", type=int, default=200)
+    parser.add_argument("--use-session", action="store_true")
 
 
 def bench_command(args: argparse.Namespace) -> None:
@@ -67,36 +69,62 @@ def bench_command(args: argparse.Namespace) -> None:
 
         if args.encode or not args.decode:
             start = time.time()
-            for i in range(args.iterations):
-                _ = instance.encode(data[i : i + args.segment_size])
+            if args.use_session:
+                with instance.session(args.segment_size) as session:
+                    run_encode(session, args, data)
+            else:
+                run_encode(instance, args, data)
             dt = time.time() - start
             mb_encoded = args.iterations * args.segment_size / (2**20)
             print(f"{ec_type} (encode): {mb_encoded / dt:.1f}MB/s")
 
         if args.decode or not args.encode:
             start = time.time()
-            for i in range(args.iterations):
-                data_frags = random.sample(
-                    frags[: args.n_data],
-                    args.n_data - args.unavailable,
-                )
-                if ec_type.startswith("flat_xor"):
-                    # The math is actually more complicated than this, but ...
-                    parity_frags = frags[args.n_data :]
-                elif ec_type == "isa_l_rs_lrc":
-                    parity_frags = random.sample(
-                        frags[args.n_data :],
-                        args.unavailable + args.local_parity - 1,
-                    )
-                else:
-                    parity_frags = random.sample(
-                        frags[args.n_data :],
-                        args.unavailable,
-                    )
-                _ = instance.decode(data_frags + parity_frags)
+            if args.use_session:
+                with instance.session(args.segment_size) as session:
+                    run_decode(session, args, ec_type, frags)
+            else:
+                run_decode(instance, args, ec_type, frags)
             dt = time.time() - start
             mb_encoded = args.iterations * args.segment_size / (2**20)
             print(f"{ec_type} (decode): {mb_encoded / dt:.1f}MB/s")
+
+
+def run_encode(
+    encoder: ec_iface.ECDriver | core.ECLibSession | core.ECLibSessionCompat,
+    args: argparse.Namespace,
+    data: bytes,
+) -> None:
+    for i in range(args.iterations):
+        _ = encoder.encode(data[i : i + args.segment_size])
+
+
+def run_decode(
+    decoder: ec_iface.ECDriver | core.ECLibSession | core.ECLibSessionCompat,
+    args: argparse.Namespace,
+    ec_type: str,
+    frags: list[bytes],
+) -> None:
+    for i in range(args.iterations):
+        data_frags = random.sample(
+            frags[: args.n_data],
+            args.n_data - args.unavailable,
+        )
+        if ec_type.startswith("flat_xor"):
+            # The math is actually more complicated than this,
+            # but ...
+            parity_frags = frags[args.n_data :]
+        elif ec_type == "isa_l_rs_lrc":
+            parity_frags = random.sample(
+                frags[args.n_data :],
+                args.unavailable + args.local_parity - 1,
+            )
+        else:
+            parity_frags = random.sample(
+                frags[args.n_data :],
+                args.unavailable,
+            )
+        _ = decoder.decode(data_frags + parity_frags)
 
 
 bench_description = "benchmark EC schemas"
