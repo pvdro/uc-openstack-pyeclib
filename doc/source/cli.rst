@@ -41,9 +41,12 @@ If ``--quiet`` is provided, output nothing; rely only on exit codes.
 
    pyeclib-backend verify [-q | --quiet] [--ec-type=all]
        [--n-data=10] [--n-parity=5] [--unavailable=2] [--segment-size=1024]
+       [--reconstruct] [--iterations=<N>] [--use-session]
 
-Verify the ability to decode all combinations of fragments given some number
-of unavailable fragments.
+Verify the ability to decode or reconstruct all combinations of fragments
+given some number of unavailable fragments. When verifying schemes with large
+number of fragments, use `--iterations` to randomly sample from possible
+combinations.
 
 ``bench`` subcommand
 --------------------
@@ -51,6 +54,6 @@ of unavailable fragments.
 
    pyeclib-backend bench [-e | --encode] [-d | --decode] [--ec-type=all]
        [--n-data=10] [--n-parity=5] [--unavailable=2] [--segment-size=1048576]
-       [--iterations=200]
+       [--iterations=200] [--use-session]
 
 Benchmark one or more backends.
