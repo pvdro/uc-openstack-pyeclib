@@ -35,6 +35,7 @@ def add_bench_args(parser):
     parser.add_argument("-d", "--decode", action="store_true")
     cli.add_instance_args(parser, default_segment_size=2**20)
     parser.add_argument("--iterations", "-i", type=int, default=200)
+    parser.add_argument("--use-session", action="store_true")
 
 
 def bench_command(args):
@@ -65,33 +66,62 @@ def bench_command(args):
 
         if args.encode or not args.decode:
             start = time.time()
-            for i in range(args.iterations):
-                _ = instance.encode(data[i:i + args.segment_size])
+            if args.use_session:
+                with instance.session(args.segment_size) as session:
+                    for i in range(args.iterations):
+                        _ = session.encode(data[i:i + args.segment_size])
+            else:
+                for i in range(args.iterations):
+                    _ = instance.encode(data[i:i + args.segment_size])
             dt = time.time() - start
             mb_encoded = args.iterations * args.segment_size / (2 ** 20)
             print(f'{ec_type} (encode): {mb_encoded / dt:.1f}MB/s')
 
         if args.decode or not args.encode:
             start = time.time()
-            for i in range(args.iterations):
-                data_frags = random.sample(
-                    frags[:args.n_data],
-                    args.n_data - args.unavailable,
-                )
-                if ec_type.startswith('flat_xor'):
-                    # The math is actually more complicated than this, but ...
-                    parity_frags = frags[args.n_data:]
-                elif ec_type == 'isa_l_rs_lrc':
-                    parity_frags = random.sample(
-                        frags[args.n_data:],
-                        args.unavailable + args.local_parity - 1,
+            if args.use_session:
+                with instance.session(args.segment_size) as session:
+                    for i in range(args.iterations):
+                        data_frags = random.sample(
+                            frags[:args.n_data],
+                            args.n_data - args.unavailable,
+                        )
+                        if ec_type.startswith('flat_xor'):
+                            # The math is actually more complicated than this,
+                            # but ...
+                            parity_frags = frags[args.n_data:]
+                        elif ec_type == 'isa_l_rs_lrc':
+                            parity_frags = random.sample(
+                                frags[args.n_data:],
+                                args.unavailable + args.local_parity - 1,
+                            )
+                        else:
+                            parity_frags = random.sample(
+                                frags[args.n_data:],
+                                args.unavailable,
+                            )
+                        _ = session.decode(data_frags + parity_frags)
+            else:
+                for i in range(args.iterations):
+                    data_frags = random.sample(
+                        frags[:args.n_data],
+                        args.n_data - args.unavailable,
                     )
-                else:
-                    parity_frags = random.sample(
-                        frags[args.n_data:],
-                        args.unavailable,
-                    )
-                _ = instance.decode(data_frags + parity_frags)
+                    if ec_type.startswith('flat_xor'):
+                        # The math is actually more complicated than this,
+                        # but ...
+                        parity_frags = frags[args.n_data:]
+                    elif ec_type == 'isa_l_rs_lrc':
+                        parity_frags = random.sample(
+                            frags[args.n_data:],
+                            args.unavailable + args.local_parity - 1,
+                        )
+                    else:
+                        parity_frags = random.sample(
+                            frags[args.n_data:],
+                            args.unavailable,
+                        )
+                    _ = instance.decode(data_frags + parity_frags)
             dt = time.time() - start
             mb_encoded = args.iterations * args.segment_size / (2 ** 20)
             print(f'{ec_type} (decode): {mb_encoded / dt:.1f}MB/s')

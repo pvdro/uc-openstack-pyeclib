@@ -35,6 +35,7 @@ def add_verify_args(parser):
     parser.add_argument("-q", "--quiet", action="store_true")
     parser.add_argument("--reconstruct", "-r", action="store_true")
     parser.add_argument("-i", "--iterations", type=int, default=None)
+    parser.add_argument("--use-session", action="store_true")
     cli.add_instance_args(parser)
 
 
@@ -69,10 +70,17 @@ def verify_command(args):
         except ec_iface.ECDriverError:
             print(f"{ec_type:<{width}} could not be instantiated")
             continue
-        frags = instance.encode(data)
-        combinations, failures, corrupt = check_instance(
-            instance, args.reconstruct, frags, args.unavailable, data,
-            args.iterations)
+        if args.use_session:
+            with instance.session(args.segment_size) as session:
+                frags = session.encode(data)
+                combinations, failures, corrupt = check_instance(
+                    session, args.reconstruct, frags, args.unavailable, data,
+                    args.iterations)
+        else:
+            frags = instance.encode(data)
+            combinations, failures, corrupt = check_instance(
+                instance, args.reconstruct, frags, args.unavailable, data,
+                args.iterations)
         total_failures += failures
         total_corrupt += corrupt
         if corrupt:
