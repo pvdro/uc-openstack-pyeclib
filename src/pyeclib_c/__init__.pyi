@@ -81,3 +81,37 @@ def get_segment_info(
     data_length: int,
     segment_size: int,
 ) -> SegmentInfoDict: ...
+
+PyECLibSessionHandle = NewType("PyECLibSessionHandle", object)
+
+def session_create(
+    instance: PyECLibHandle,
+    max_data_size: int,
+) -> PyECLibSessionHandle: ...
+def session_destroy(session: PyECLibSessionHandle) -> None: ...
+def encode_s(
+    session: PyECLibSessionHandle | None,
+    data: bytes,
+    k: int,
+    m: int,
+) -> list[bytes]: ...
+def decode_s(
+    session: PyECLibSessionHandle | None,
+    fragments: Sequence[bytes],
+    fragment_length: int,
+    ranges: list[tuple[int, int]] | None = None,
+    force_metadata_checks: bool = False,
+) -> bytes: ...
+def reconstruct_s(
+    session: PyECLibSessionHandle | None,
+    fragments: Sequence[bytes],
+    fragment_length: int,
+    index_to_rebuild: int,
+) -> bytes: ...
+def get_required_fragments_s(
+    session: PyECLibSessionHandle | None,
+    reconstruct_list: list[int],
+    exclude_list: list[int],
+    k: int,
+    m: int,
+) -> list[int]: ...

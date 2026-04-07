@@ -36,5 +36,9 @@ typedef struct pyeclib_s
 
 #define PYECC_HANDLE_NAME           "pyeclib_handle"
 
+#ifdef EC_SUPPORTS_SESSIONS
+#define PYECC_SESSION_NAME          "pyeclib_session"
+#endif
+
 #endif
 
