@@ -28,13 +28,41 @@ from .exceptions import ECBackendInstanceNotAvailable
 from .exceptions import ECDriverError
 from .exceptions import ECDriverErrorWithPosition
 from .exceptions import ECInsufficientFragments
+from .exceptions import ECInvalidParameter
 
 import math
 import pyeclib_c
+import threading
+from types import TracebackType
 from typing import Any
 from typing import Collection
+import warnings
 
 NO_CHECKSUM = PyECLib_FRAGHDRCHKSUM_Types.none
+
+
+def _validate_and_return_fragment_size(
+    method: str,
+    fragments: list[bytes],
+) -> int:
+    if len(fragments) == 0:
+        raise ECDriverError(
+            f"No fragments payload in ECPyECLibDriver.{method}"
+        )
+
+    if len(fragments[0]) == 0:
+        raise ECDriverErrorWithPosition(
+            f"Invalid fragment payload in ECPyECLibDriver.{method}", 0
+        )
+
+    fragment_len = len(fragments[0])
+    for idx, fragment in enumerate(fragments[1:], start=1):
+        if len(fragment) != fragment_len:
+            raise ECDriverErrorWithPosition(
+                f"Invalid fragment payload in ECPyECLibDriver.{method}",
+                idx + 1,
+            )
+    return fragment_len
 
 
 class ECPyECLibDriver(object):
@@ -99,30 +127,6 @@ class ECPyECLibDriver(object):
     def encode(self, data_bytes: bytes) -> list[bytes]:
         return pyeclib_c.encode(self.handle, data_bytes)
 
-    def _validate_and_return_fragment_size(
-        self,
-        method: str,
-        fragments: list[bytes],
-    ) -> int:
-        if len(fragments) == 0:
-            raise ECDriverError(
-                f"No fragments payload in ECPyECLibDriver.{method}"
-            )
-
-        if len(fragments[0]) == 0:
-            raise ECDriverErrorWithPosition(
-                f"Invalid fragment payload in ECPyECLibDriver.{method}", 0
-            )
-
-        fragment_len = len(fragments[0])
-        for idx, fragment in enumerate(fragments[1:], start=1):
-            if len(fragment) != fragment_len:
-                raise ECDriverErrorWithPosition(
-                    f"Invalid fragment payload in ECPyECLibDriver.{method}",
-                    idx + 1,
-                )
-        return fragment_len
-
     def decode(
         self,
         fragment_payloads: Collection[bytes],
@@ -130,7 +134,7 @@ class ECPyECLibDriver(object):
         force_metadata_checks: bool = False,
     ) -> bytes:
         _fragment_payloads = list(fragment_payloads)
-        fragment_len = self._validate_and_return_fragment_size(
+        fragment_len = _validate_and_return_fragment_size(
             "decode", _fragment_payloads
         )
 
@@ -153,7 +157,7 @@ class ECPyECLibDriver(object):
         indexes_to_reconstruct: list[int],
     ) -> list[bytes]:
         _fragment_payloads = list(fragment_payloads)
-        fragment_len = self._validate_and_return_fragment_size(
+        fragment_len = _validate_and_return_fragment_size(
             "reconstruct", _fragment_payloads
         )
 
@@ -182,6 +186,15 @@ class ECPyECLibDriver(object):
             self.handle, reconstruct_indexes, exclude_indexes
         )
         return required_fragments
+
+    def session(
+        self, max_data_size: int = 0
+    ) -> ECLibSession | ECLibSessionCompat:
+        """Return a context manager that opens a session for this driver."""
+        if hasattr(pyeclib_c, "session_create"):
+            return ECLibSession(self.handle, self.k, self.m, max_data_size)
+        else:
+            return ECLibSessionCompat(self, max_data_size)
 
     def min_parity_fragments_needed(self) -> int:
         """FIXME - fix this to return a function of HD"""
@@ -213,6 +226,165 @@ class ECPyECLibDriver(object):
             self.handle, data_len, segment_size
         )
         return segment_info
+
+
+class ECLibSession:
+    """Context manager wrapping a liberasurecode session.
+
+    Obtain via ``ECDriver.session(max_data_size=...)``.
+    Must be used only from the thread that entered the context manager.
+    """
+
+    def __init__(
+        self,
+        driver_handle: pyeclib_c.PyECLibHandle,
+        k: int,
+        m: int,
+        max_data_size: int,
+    ):
+        self._driver_handle = driver_handle
+        self._k = k
+        self._m = m
+        self._max_data_size = max_data_size
+        self._session: pyeclib_c.PyECLibSessionHandle | None = None
+
+    def __enter__(self) -> ECLibSession:
+        self._session = pyeclib_c.session_create(
+            self._driver_handle, self._max_data_size
+        )
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
+        self.close()
+
+    def close(self) -> None:
+        if self._session is not None:
+            pyeclib_c.session_destroy(self._session)
+            self._session = None
+
+    def encode(self, data_bytes: bytes) -> list[bytes]:
+        return pyeclib_c.encode_s(self._session, data_bytes, self._k, self._m)
+
+    def decode(
+        self,
+        fragment_payloads: Collection[bytes],
+        ranges: list[tuple[int, int]] | None = None,
+        force_metadata_checks: bool = False,
+    ) -> bytes:
+        _frags = list(fragment_payloads)
+        fragment_len = _validate_and_return_fragment_size("decode", _frags)
+        return pyeclib_c.decode_s(
+            self._session, _frags, fragment_len, ranges, force_metadata_checks
+        )
+
+    def reconstruct(
+        self,
+        fragment_payloads: Collection[bytes],
+        indexes_to_reconstruct: list[int],
+    ) -> list[bytes]:
+        _frags = list(fragment_payloads)
+        fragment_len = _validate_and_return_fragment_size(
+            "reconstruct", _frags
+        )
+        reconstructed = []
+        for index in sorted(indexes_to_reconstruct):
+            frag = pyeclib_c.reconstruct_s(
+                self._session, _frags, fragment_len, index
+            )
+            reconstructed.append(frag)
+            _frags.append(frag)
+        return reconstructed
+
+    def fragments_needed(
+        self, reconstruct_indexes: list[int], exclude_indexes: list[int]
+    ) -> list[int]:
+        return pyeclib_c.get_required_fragments_s(
+            self._session,
+            reconstruct_indexes,
+            exclude_indexes,
+            self._k,
+            self._m,
+        )
+
+
+class ECLibSessionCompat:
+    """Context manager wrapping a liberasurecode instance to act as a session.
+
+    Used when built against a liberasurecode that pre-dates sessions.
+    """
+
+    def __init__(self, driver: ECPyECLibDriver, max_data_size: int):
+        warnings.warn(
+            "Application wants to use sessions, but pyeclib was "
+            "built against an old version of liberasurecode."
+        )
+        self.driver = driver
+        self._session: None | object = None
+        self.max_data_size = max_data_size
+        self.owner_thread = threading.get_ident()
+
+    def __enter__(self) -> ECLibSessionCompat:
+        self._session = object()
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
+        self.close()
+
+    def close(self) -> None:
+        self._session = None
+
+    def encode(self, data_bytes: bytes) -> list[bytes]:
+        if self._session is None:
+            raise ECInvalidParameter("Session closed")
+        if threading.get_ident() != self.owner_thread:
+            raise ECDriverError("Session used from wrong thread")
+        if len(data_bytes) > self.max_data_size > 0:
+            raise ECInvalidParameter("Data length exceeds session max")
+        return self.driver.encode(data_bytes)
+
+    def decode(
+        self,
+        fragment_payloads: Collection[bytes],
+        ranges: list[tuple[int, int]] | None = None,
+        force_metadata_checks: bool = False,
+    ) -> bytes:
+        if self._session is None:
+            raise ECInvalidParameter("Session closed")
+        if threading.get_ident() != self.owner_thread:
+            raise ECDriverError("Session used from wrong thread")
+        return self.driver.decode(
+            fragment_payloads, ranges, force_metadata_checks
+        )
+
+    def reconstruct(
+        self,
+        fragment_payloads: Collection[bytes],
+        indexes_to_reconstruct: list[int],
+    ) -> list[bytes]:
+        if self._session is None:
+            raise ECInvalidParameter("Session closed")
+        if threading.get_ident() != self.owner_thread:
+            raise ECDriverError("Session used from wrong thread")
+        return self.driver.reconstruct(
+            fragment_payloads, indexes_to_reconstruct
+        )
+
+    def fragments_needed(
+        self, reconstruct_indexes: list[int], exclude_indexes: list[int]
+    ) -> list[int]:
+        return self.driver.fragments_needed(
+            reconstruct_indexes, exclude_indexes
+        )
 
 
 class ECNullDriver(object):
