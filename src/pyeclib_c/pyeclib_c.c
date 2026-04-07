@@ -160,6 +160,13 @@ void pyeclib_c_seterr(int ret, const char * prefix) {
             err_class = "ECOutOfMemory";
             err_msg = "Out of memory";
             break;
+#ifdef EC_SUPPORTS_SESSIONS
+        /* liberasurecode with session support */
+        case -EWRONGTHREAD:
+            err_class = "ECDriverError";
+            err_msg = "Session used from wrong thread";
+            break;
+#endif
         case EDEADLK:
             err_class = "ECDriverError";
             err_msg = "Thread already owns lock";
@@ -1196,6 +1203,426 @@ error:
   return ret_obj;
 }
 
+#ifdef EC_SUPPORTS_SESSIONS
+/* liberasurecode with session support */
+
+static void
+pyeclib_session_destructor(PyObject *obj)
+{
+  ec_session_t session = (ec_session_t)
+      PyCapsule_GetPointer(obj, PYECC_SESSION_NAME);
+  if (session)
+    liberasurecode_session_destroy(session);
+}
+
+static PyObject *
+pyeclib_c_session_create(PyObject *self, PyObject *args)
+{
+  PyObject *pyeclib_obj_handle = NULL;
+  pyeclib_t *pyeclib_handle = NULL;
+  unsigned long long max_data_size = 0;
+  ec_session_t session = NULL;
+  int ret;
+
+  if (!PyArg_ParseTuple(args, "O|K", &pyeclib_obj_handle, &max_data_size)) {
+    pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_session_create");
+    return NULL;
+  }
+  pyeclib_handle = (pyeclib_t *)PyCapsule_GetPointer(
+      pyeclib_obj_handle, PYECC_HANDLE_NAME);
+  if (pyeclib_handle == NULL) {
+    pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_session_create");
+    return NULL;
+  }
+
+  ret = liberasurecode_session_create(pyeclib_handle->ec_desc,
+                                    (uint64_t)max_data_size,
+                                    &session);
+  if (ret < 0) {
+    pyeclib_c_seterr(ret, "pyeclib_c_session_create");
+    return NULL;
+  }
+  assert(session != NULL);
+
+  return PyCapsule_New(session, PYECC_SESSION_NAME, NULL);
+  // Would be better to include some automatic cleanup, but it can race with the explicit close in the context manager
+  // return PyCapsule_New(session, PYECC_SESSION_NAME, pyeclib_session_destructor);
+}
+
+static PyObject *
+pyeclib_c_session_destroy(PyObject *self, PyObject *obj)
+{
+  ec_session_t session = (ec_session_t)
+      PyCapsule_GetPointer(obj, PYECC_SESSION_NAME);
+  int ret;
+
+  if (session == NULL) {
+    pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_session_destroy");
+    return NULL;
+  }
+
+  ret = liberasurecode_session_destroy(session);
+  if (ret < 0) {
+    pyeclib_c_seterr(ret, "pyeclib_c_session_destroy");
+    return NULL;
+  }
+
+  Py_RETURN_NONE;
+}
+
+static PyObject *
+pyeclib_c_encode_s(PyObject *self, PyObject *args)
+{
+  PyObject *session_obj = NULL;
+  ec_session_t session = NULL;
+  char **encoded_data = NULL;
+  char **encoded_parity = NULL;
+  PyObject *list_of_strips = NULL;
+  char *data;
+  Py_ssize_t data_len;
+  uint64_t fragment_len;
+  int k, m;
+  int i;
+  int ret = 0;
+
+  if (!PyArg_ParseTuple(args, "Oy#ii",
+                        &session_obj, &data, &data_len, &k, &m)) {
+    pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_encode_s");
+    return NULL;
+  }
+  session = (ec_session_t)PyCapsule_GetPointer(session_obj, PYECC_SESSION_NAME);
+  if (session == NULL) {
+    pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_encode_s");
+    return NULL;
+  }
+
+  ret = liberasurecode_encode_s(session, data, data_len,
+                                &encoded_data, &encoded_parity, &fragment_len);
+  if (ret < 0) {
+    pyeclib_c_seterr(ret, "pyeclib_c_encode_s");
+    return NULL;
+  }
+
+  list_of_strips = PyList_New(k + m);
+  if (NULL == list_of_strips) {
+    pyeclib_c_seterr(-ENOMEM, "pyeclib_c_encode_s");
+    goto cleanup;
+  }
+
+  for (i = 0; i < k; i++) {
+    PyList_SetItem(list_of_strips, i,
+                   PY_BUILDVALUE_OBJ_LEN(encoded_data[i], fragment_len));
+  }
+  for (i = 0; i < m; i++) {
+    PyList_SetItem(list_of_strips, k + i,
+                   PY_BUILDVALUE_OBJ_LEN(encoded_parity[i], fragment_len));
+  }
+
+cleanup:
+  liberasurecode_encode_cleanup_s(session, encoded_data, encoded_parity);
+  return list_of_strips;
+}
+
+static PyObject *
+pyeclib_c_decode_s(PyObject *self, PyObject *args)
+{
+  PyObject *session_obj = NULL;
+  ec_session_t session = NULL;
+  PyObject *fragments = NULL;
+  PyObject *ret_payload = NULL;
+  PyObject *ranges = NULL;
+  PyObject *metadata_checks_obj = NULL;
+  pyeclib_byte_range_t *c_ranges = NULL;
+  int num_ranges = 0;
+  int fragment_len;
+  char **c_fragments = NULL;
+  int num_fragments;
+  char *c_orig_payload = NULL;
+  uint64_t range_payload_size = 0;
+  uint64_t orig_data_size = 0;
+  int i = 0;
+  int force_metadata_checks = 0;
+  int ret = 0;
+
+  if (!PyArg_ParseTuple(args, "OOi|OO",
+                        &session_obj, &fragments, &fragment_len,
+                        &ranges, &metadata_checks_obj)) {
+    pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_decode_s");
+    return NULL;
+  }
+
+  if (NULL != ranges && ranges == Py_None)
+    ranges = NULL;
+
+  if (NULL != metadata_checks_obj && PyObject_IsTrue(metadata_checks_obj))
+    force_metadata_checks = 1;
+
+  session = (ec_session_t)PyCapsule_GetPointer(session_obj, PYECC_SESSION_NAME);
+  if (session == NULL) {
+    pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_decode_s");
+    return NULL;
+  }
+
+  if (!PyList_Check(fragments)) {
+    pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_decode_s");
+    return NULL;
+  }
+
+  num_fragments = PyList_Size(fragments);
+
+  if (ranges)
+    num_ranges = PyList_Size(ranges);
+
+  if (num_ranges > 0) {
+    c_ranges = (pyeclib_byte_range_t *)malloc(
+        sizeof(pyeclib_byte_range_t) * num_ranges);
+    if (NULL == c_ranges) {
+      pyeclib_c_seterr(-ENOMEM, "pyeclib_c_decode_s");
+      goto error;
+    }
+    for (i = 0; i < num_ranges; i++) {
+      PyObject *tuple = PyList_GetItem(ranges, i);
+      if (PyTuple_Size(tuple) == 2) {
+        PyObject *py_begin = PyTuple_GetItem(tuple, 0);
+        PyObject *py_end   = PyTuple_GetItem(tuple, 1);
+        long begin, end;
+        if (PyLong_Check(py_begin))
+          begin = PyLong_AsLong(py_begin);
+        else {
+          pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_decode_s invalid range");
+          goto error;
+        }
+        if (PyLong_Check(py_end))
+          end = PyLong_AsLong(py_end);
+        else {
+          pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_decode_s invalid range");
+          goto error;
+        }
+        c_ranges[i].offset = begin;
+        c_ranges[i].length = end - begin + 1;
+        range_payload_size += c_ranges[i].length;
+      } else {
+        pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_decode_s invalid range");
+        goto error;
+      }
+    }
+  }
+
+  c_fragments = (char **)alloc_zeroed_buffer(sizeof(char *) * num_fragments);
+  if (NULL == c_fragments) {
+    pyeclib_c_seterr(-ENOMEM, "pyeclib_c_decode_s");
+    goto error;
+  }
+
+  for (i = 0; i < num_fragments; i++) {
+    PyObject *tmp_data = PyList_GetItem(fragments, i);
+    Py_ssize_t len = 0;
+    PyBytes_AsStringAndSize(tmp_data, &(c_fragments[i]), &len);
+  }
+
+  ret = liberasurecode_decode_s(session, c_fragments, num_fragments,
+                                fragment_len, force_metadata_checks,
+                                &c_orig_payload, &orig_data_size);
+  if (ret < 0) {
+    pyeclib_c_seterr(ret, "pyeclib_c_decode_s");
+    goto error;
+  }
+
+  if (num_ranges == 0) {
+    ret_payload = PY_BUILDVALUE_OBJ_LEN(c_orig_payload, orig_data_size);
+  } else {
+    ret_payload = PyList_New(num_ranges);
+    if (NULL == ret_payload) {
+      pyeclib_c_seterr(-ENOMEM, "pyeclib_c_decode_s");
+      goto error;
+    }
+    range_payload_size = 0;
+    for (i = 0; i < num_ranges; i++) {
+      if (c_ranges[i].offset + c_ranges[i].length > orig_data_size) {
+        pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_decode_s invalid range");
+        goto error;
+      }
+      PyList_SetItem(ret_payload, i,
+        PY_BUILDVALUE_OBJ_LEN(c_orig_payload + c_ranges[i].offset,
+                               c_ranges[i].length));
+    }
+  }
+
+  goto exit;
+
+error:
+  ret_payload = NULL;
+
+exit:
+  check_and_free_buffer(c_fragments);
+  check_and_free_buffer(c_ranges);
+  liberasurecode_decode_cleanup_s(session, c_orig_payload);
+
+  return ret_payload;
+}
+
+static PyObject *
+pyeclib_c_reconstruct_s(PyObject *self, PyObject *args)
+{
+  PyObject *session_obj = NULL;
+  ec_session_t session = NULL;
+  PyObject *fragments = NULL;
+  PyObject *reconstructed = NULL;
+  char *c_reconstructed = NULL;
+  int fragment_len;
+  int num_fragments;
+  char **c_fragments = NULL;
+  int destination_idx;
+  int ret;
+  int i = 0;
+
+  if (!PyArg_ParseTuple(args, "OOii",
+                        &session_obj, &fragments,
+                        &fragment_len, &destination_idx)) {
+    pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_reconstruct_s");
+    return NULL;
+  }
+  session = (ec_session_t)PyCapsule_GetPointer(session_obj, PYECC_SESSION_NAME);
+  if (session == NULL) {
+    pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_reconstruct_s");
+    return NULL;
+  }
+
+  if (!PyList_Check(fragments)) {
+    pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_reconstruct_s");
+    return NULL;
+  }
+
+  num_fragments = PyList_Size(fragments);
+
+  c_fragments = (char **)alloc_zeroed_buffer(sizeof(char *) * num_fragments);
+  if (NULL == c_fragments) {
+    pyeclib_c_seterr(-ENOMEM, "pyeclib_c_reconstruct_s");
+    goto error;
+  }
+
+  c_reconstructed = (char *)alloc_zeroed_buffer(sizeof(char) * fragment_len);
+  if (NULL == c_reconstructed) {
+    pyeclib_c_seterr(-ENOMEM, "pyeclib_c_reconstruct_s");
+    goto error;
+  }
+
+  for (i = 0; i < num_fragments; i++) {
+    PyObject *tmp_data = PyList_GetItem(fragments, i);
+    Py_ssize_t len = 0;
+    PyBytes_AsStringAndSize(tmp_data, &(c_fragments[i]), &len);
+  }
+
+  ret = liberasurecode_reconstruct_fragment_s(session, c_fragments,
+                                              num_fragments, fragment_len,
+                                              destination_idx, c_reconstructed);
+  if (ret < 0) {
+    pyeclib_c_seterr(ret, "pyeclib_c_reconstruct_s");
+    reconstructed = NULL;
+  } else {
+    reconstructed = PY_BUILDVALUE_OBJ_LEN(c_reconstructed, fragment_len);
+  }
+
+  goto out;
+
+error:
+  reconstructed = NULL;
+
+out:
+  check_and_free_buffer(c_fragments);
+  check_and_free_buffer(c_reconstructed);
+
+  return reconstructed;
+}
+
+static PyObject *
+pyeclib_c_get_required_fragments_s(PyObject *self, PyObject *args)
+{
+  PyObject *session_obj = NULL;
+  ec_session_t session = NULL;
+  PyObject *reconstruct_list = NULL;
+  PyObject *exclude_list = NULL;
+  PyObject *fragment_idx_list = NULL;
+  int *c_reconstruct_list = NULL;
+  int *c_exclude_list = NULL;
+  int num_missing;
+  int num_exclude;
+  int i = 0;
+  int k, m;
+  int *fragments_needed = NULL;
+  int ret;
+
+  if (!PyArg_ParseTuple(args, "OOOii",
+                        &session_obj, &reconstruct_list, &exclude_list,
+                        &k, &m)) {
+    pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_get_required_fragments_s");
+    return NULL;
+  }
+  session = (ec_session_t)PyCapsule_GetPointer(session_obj, PYECC_SESSION_NAME);
+  if (session == NULL) {
+    pyeclib_c_seterr(-EINVALIDPARAMS, "pyeclib_c_get_required_fragments_s");
+    return NULL;
+  }
+
+  num_missing = (int)PyList_Size(reconstruct_list);
+  c_reconstruct_list = (int *)alloc_zeroed_buffer(
+      (num_missing + 1) * sizeof(int));
+  if (NULL == c_reconstruct_list) {
+    pyeclib_c_seterr(-ENOMEM, "pyeclib_c_get_required_fragments_s");
+    return NULL;
+  }
+  c_reconstruct_list[num_missing] = -1;
+  for (i = 0; i < num_missing; i++) {
+    PyObject *obj_idx = PyList_GetItem(reconstruct_list, i);
+    c_reconstruct_list[i] = (int)PyLong_AsLong(obj_idx);
+  }
+
+  num_exclude = (int)PyList_Size(exclude_list);
+  c_exclude_list = (int *)alloc_zeroed_buffer(
+      (num_exclude + 1) * sizeof(int));
+  if (NULL == c_exclude_list) {
+    pyeclib_c_seterr(-ENOMEM, "pyeclib_c_get_required_fragments_s");
+    goto exit;
+  }
+  c_exclude_list[num_exclude] = -1;
+  for (i = 0; i < num_exclude; i++) {
+    PyObject *obj_idx = PyList_GetItem(exclude_list, i);
+    c_exclude_list[i] = (int)PyLong_AsLong(obj_idx);
+  }
+
+  fragments_needed = alloc_zeroed_buffer(sizeof(int) * (k + m));
+  if (NULL == fragments_needed) {
+    pyeclib_c_seterr(-ENOMEM, "pyeclib_c_get_required_fragments_s");
+    goto exit;
+  }
+
+  ret = liberasurecode_fragments_needed_s(session, c_reconstruct_list,
+                                          c_exclude_list, fragments_needed);
+  if (ret < 0) {
+    pyeclib_c_seterr(ret, "pyeclib_c_get_required_fragments_s");
+    goto exit;
+  }
+
+  fragment_idx_list = PyList_New(0);
+  if (NULL == fragment_idx_list) {
+    pyeclib_c_seterr(-ENOMEM, "pyeclib_c_get_required_fragments_s");
+    goto exit;
+  }
+
+  for (i = 0; fragments_needed[i] > -1; i++) {
+    PyList_Append(fragment_idx_list, Py_BuildValue("i", fragments_needed[i]));
+  }
+
+exit:
+  check_and_free_buffer(c_reconstruct_list);
+  check_and_free_buffer(c_exclude_list);
+  check_and_free_buffer(fragments_needed);
+
+  return fragment_idx_list;
+}
+
+#endif  /* def liberasurecode_session_create */
+
 static PyObject*
 pyeclib_c_check_backend_available(PyObject *self, PyObject *args)
 {
@@ -1230,6 +1657,15 @@ static PyMethodDef PyECLibMethods[] = {
     {"check_metadata", pyeclib_c_check_metadata, METH_VARARGS, "Check the integrity checking metadata for a set of fragments"},
     {"get_liberasurecode_version", pyeclib_c_liberasurecode_version, METH_NOARGS, "Get libersaurecode version in use"},
     {"check_backend_available", pyeclib_c_check_backend_available, METH_VARARGS, "Check if a backend is available"},
+#ifdef EC_SUPPORTS_SESSIONS
+    {"session_create",  pyeclib_c_session_create,  METH_VARARGS, "Open a session for lock-free data-path operations"},
+    {"session_destroy", pyeclib_c_session_destroy, METH_O,       "Close a previously opened session"},
+    {"encode_s",        pyeclib_c_encode_s,        METH_VARARGS, "Encode using a session"},
+    {"decode_s",        pyeclib_c_decode_s,        METH_VARARGS, "Decode using a session"},
+    {"reconstruct_s",   pyeclib_c_reconstruct_s,   METH_VARARGS, "Reconstruct a fragment using a session"},
+    {"get_required_fragments_s", pyeclib_c_get_required_fragments_s, METH_VARARGS,
+     "Return required fragments using a session"},
+#endif
     {NULL, NULL, 0, NULL}        /* Sentinel */
 };
 
