@@ -137,6 +137,10 @@ class ECPyECLibDriver(object):
             self.handle, reconstruct_indexes, exclude_indexes)
         return required_fragments
 
+    def session(self, max_data_size=0):
+        """Return a context manager that opens a session for this driver."""
+        return ECLibSession(self.handle, self.k, self.m, max_data_size)
+
     def min_parity_fragments_needed(self):
         """FIXME - fix this to return a function of HD"""
         return 1
@@ -154,6 +158,59 @@ class ECPyECLibDriver(object):
         segment_info = pyeclib_c.get_segment_info(self.handle, data_len,
                                                   segment_size)
         return segment_info
+
+
+class ECLibSession:
+    """Context manager wrapping a liberasurecode session.
+
+    Obtain via ``ECDriver.session(max_data_size=...)``.
+    Must be used only from the thread that entered the context manager.
+    """
+
+    def __init__(self, driver_handle, k, m, max_data_size):
+        self._driver_handle = driver_handle
+        self._k = k
+        self._m = m
+        self._max_data_size = max_data_size
+        self._session = None
+
+    def __enter__(self):
+        self._session = pyeclib_c.session_create(
+            self._driver_handle, self._max_data_size)
+        return self
+
+    def __exit__(self, *exc_info):
+        if self._session is not None:
+            pyeclib_c.session_destroy(self._session)
+            self._session = None
+        return False
+
+    def encode(self, data_bytes):
+        return pyeclib_c.encode_s(self._session, data_bytes, self._k, self._m)
+
+    def decode(self, fragment_payloads, ranges=None, force_metadata_checks=False):
+        _frags = list(fragment_payloads)
+        fragment_len = ECPyECLibDriver._validate_and_return_fragment_size(
+            self, "decode", _frags)
+        return pyeclib_c.decode_s(self._session, _frags, fragment_len,
+                                  ranges, force_metadata_checks)
+
+    def reconstruct(self, fragment_payloads, indexes_to_reconstruct):
+        _frags = list(fragment_payloads)
+        fragment_len = ECPyECLibDriver._validate_and_return_fragment_size(
+            self, "reconstruct", _frags)
+        reconstructed = []
+        for index in sorted(indexes_to_reconstruct):
+            frag = pyeclib_c.reconstruct_s(
+                self._session, _frags, fragment_len, index)
+            reconstructed.append(frag)
+            _frags.append(frag)
+        return reconstructed
+
+    def fragments_needed(self, reconstruct_indexes, exclude_indexes=None):
+        return pyeclib_c.get_required_fragments_s(
+            self._session, reconstruct_indexes, exclude_indexes or [],
+            self._k, self._m)
 
 
 class ECNullDriver(object):
