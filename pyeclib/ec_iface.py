@@ -335,6 +335,24 @@ class ECDriver(object):
         return self.ec_lib_reference.verify_stripe_metadata(
             fragment_metadata_list)
 
+    def session(self, max_data_size=0):
+        """Open a session for lock-free data-path operations.
+
+        Returns a context manager; the yielded object supports ``encode``,
+        ``decode``, ``reconstruct``, and ``fragments_needed`` with the same
+        semantics as the driver methods but without acquiring the global
+        liberasurecode lock on each call.
+
+        The session must be used only from the thread that entered the
+        context manager.
+
+        :param max_data_size: if > 0, pre-allocate working buffers for
+            payloads up to this size; encode/decode with a larger payload
+            will raise ECInvalidParameter.  Pass 0 (default) for per-call
+            allocation (same performance as non-session calls).
+        """
+        return self.ec_lib_reference.session(max_data_size)
+
     def get_segment_info(self, data_len, segment_size):
         """
         Get segmentation info for a given data length and
