@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f8e1bc_0c404390",
+        "filename": "pyeclib/cli/version.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-04-08T15:38:03Z",
+      "side": 1,
+      "message": "Should probably catch `importlib.metadata.PackageNotFoundError` and add an `or []` here... I know [we\u0027ve seen issues with busted installs before](https://bugs.launchpad.net/swift/+bug/2120591).",
+      "range": {
+        "startLine": 36,
+        "startChar": 20,
+        "endLine": 36,
+        "endChar": 44
+      },
+      "revId": "c7bcd306197dbd8291f8e988f5ddeeccebbc8699",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
