@@ -22,6 +22,30 @@
       },
       "revId": "c7bcd306197dbd8291f8e988f5ddeeccebbc8699",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5ba3d0_24708854",
+        "filename": "pyeclib/cli/version.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-04-08T16:20:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6f8e1bc_0c404390",
+      "range": {
+        "startLine": 36,
+        "startChar": 20,
+        "endLine": 36,
+        "endChar": 44
+      },
+      "revId": "c7bcd306197dbd8291f8e988f5ddeeccebbc8699",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
