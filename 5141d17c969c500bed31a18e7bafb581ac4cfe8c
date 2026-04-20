@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c240e5bb_c6cb5ffd",
+        "filename": "tools/test-setup.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-04-20T18:09:25Z",
+      "side": 1,
+      "message": "Hmm. This may prove more difficult than expected -- https://mirror.stream.centos.org/SIGs/10-stream/cloud/x86_64/ only mentions okd, no openstack -- unlike https://mirror.stream.centos.org/SIGs/9-stream/cloud/x86_64/ (which only has packages through to epoxy!)\n\nWe could still have move the build-liberasurecode-off-master job to centos 10 stream, though. I kind of also wonder if this could be an opportunity to start testing the binary wheels we produce... but maybe it\u0027s better to keep those concerns separated.",
+      "revId": "5141d17c969c500bed31a18e7bafb581ac4cfe8c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
