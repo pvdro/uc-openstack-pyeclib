@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec7c9cf_360efb56",
+        "filename": ".zuul.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-04-20T17:46:18Z",
+      "side": 1,
+      "message": "Alternatively, we could base this on `openstack-tox-py312` and stop using pyenv (judging by how we install `python3-devel-3.12.12-6.el10.x86_64` during \"bindep: Install distro packages from bindep\") -- should reduce setup time.\n\nI think I mainly started using pyenv because CentOS 9 defaults to py39, but we raised our minimum to py310.",
+      "range": {
+        "startLine": 69,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "127bc588199f8dd75f616451dbb62f2af5599b6d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
