@@ -21,9 +21,9 @@
         - openstack-tox-py313
         - openstack-tox-py314:
             voting: true
-        - pyeclib-tox-py311-centos-9-stream
         - libec-pyeclib-unit
-        - libec-pyeclib-unit-centos-9-stream
+        - libec-pyeclib-unit-centos-10-stream
+        - libec-14-pyeclib-unit-centos-10-stream
     gate:
       jobs:
         - pyeclib-build-wheels
@@ -34,9 +34,9 @@
         - openstack-tox-py312
         - openstack-tox-py313
         - openstack-tox-py314
-        - pyeclib-tox-py311-centos-9-stream
         - libec-pyeclib-unit
-        - libec-pyeclib-unit-centos-9-stream
+        - libec-pyeclib-unit-centos-10-stream
+        - libec-14-pyeclib-unit-centos-10-stream
     post:
       jobs:
         - publish-openstack-python-branch-tarball:
@@ -53,23 +53,32 @@
         - pyeclib-build-wheels-arm64
         - release-openstack-python: *release_overrides
 
-- job:
-    name: pyeclib-tox-py311-centos-9-stream
-    parent: openstack-tox-py311
-    description: |
-      Run unit tests using ``py311`` environment on CentOS 9.
-    nodeset: centos-9-stream
-    vars:
-      python_use_pyenv: true
+- nodeset:
+    name: pyeclib-centos-10-stream
+    nodes:
+      name: centos-10-stream
+      label: centos-10-stream-4GB
 
 - job:
-    name: libec-pyeclib-unit-centos-9-stream
-    parent: openstack-tox-py311
+    name: libec-pyeclib-unit-centos-10-stream
+    parent: openstack-tox-py314
     timeout: 1800
-    nodeset: centos-9-stream
+    nodeset: pyeclib-centos-10-stream
     vars:
       python_use_pyenv: true
-      tox_envlist: py311-compilelibs
+      tox_envlist: py314-compilelibs
+
+- job:
+    name: libec-14-pyeclib-unit-centos-10-stream
+    parent: libec-pyeclib-unit-centos-10-stream
+    vars:
+      tox_environment:
+        LIBERASURECODE_REF: '1.4.0'
+        # Need to work around some old compilation troubles for the old version; see
+        # https://review.opendev.org/c/openstack/liberasurecode/+/459028,
+        # https://review.opendev.org/c/openstack/liberasurecode/+/636558, and
+        # https://review.opendev.org/c/openstack/liberasurecode/+/702530
+        CFLAGS: '-Wno-error=address-of-packed-member -Wno-error=stringop-truncation'
 
 - job:
     name: libec-pyeclib-unit
