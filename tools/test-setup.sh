@@ -11,10 +11,23 @@ function is_rhel9 {
         cat /etc/*release | grep -q 'release 9'
 }
 
+function is_rhel10 {
+    [ -f /usr/bin/dnf ] && \
+        cat /etc/*release | grep -q -e "Red Hat" -e "CentOS" -e "CloudLinux" && \
+        cat /etc/*release | grep -q 'release 10'
+}
+
 
 if is_rhel9; then
     # Install CentOS OpenStack repos so that we have access to some extra
     # packages.
     sudo dnf install -y centos-release-openstack-zed
+    sudo dnf install -y liberasurecode-devel nasm
+fi
+
+if is_rhel10; then
+    # Install CentOS OpenStack repos so that we have access to some extra
+    # packages.
+    sudo dnf install -y centos-release-openstack-flamingo
     sudo dnf install -y liberasurecode-devel nasm
 fi
