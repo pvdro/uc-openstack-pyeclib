@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1349492_fc41cb94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-04-21T16:14:44Z",
+      "side": 1,
+      "message": "Useful validation:\n```\ngit checkout @~ -- .\ngit checkout @ -- tox.ini\nblack --target-version py310 --line-length 79 pyeclib/ tools/ test/ setup.py doc/ pack_wheel.py\ngit diff --name-only | xargs git add\ngit status\n```\n(I.e. back out all of the `*.py` changes, then run `black` exactly like the updated CI will, minus the `--check --diff` flags, then compare.)\n\nThis revealed one small delta:\n```\ndiff --git a/test/test_pyeclib_api.py b/test/test_pyeclib_api.py\nindex 1c0243b..8aea57d 100644\n--- a/test/test_pyeclib_api.py\n+++ b/test/test_pyeclib_api.py\n@@ -202,10 +202,7 @@ class TestPyECLibDriver(unittest.TestCase):\n                 \"local_parity\": 2,\n             }\n             threads \u003d [\n-                threading.Thread(\n-                    target\u003dcreate_backend,\n-                    args\u003d(ec_params, q),\n-                )\n+                threading.Thread(target\u003dcreate_backend, args\u003d(ec_params, q))\n                 for _ in range(5)\n             ]\n             for t in threads:\n```\nbut I like it just fine and black seems OK with it being written either way.",
+      "revId": "d42982f2dea2bd8574a4bd2c1057dc04f8ccb9d2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
