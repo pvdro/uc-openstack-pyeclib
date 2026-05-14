@@ -33,7 +33,7 @@ extensions = ["openstackdocstheme"]
 source_suffix = ".rst"
 
 # openstackdocstheme options
-openstack_repository_name = "openstack/pyeclib"
+openstack_repo_name = "openstack/pyeclib"
 openstack_bug_project = "pyeclib"
 openstack_bug_tag = ""
 
