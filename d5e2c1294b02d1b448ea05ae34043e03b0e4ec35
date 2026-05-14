@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf2dd153_3b4c2e03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-05-14T17:26:11Z",
+      "side": 1,
+      "message": "Wheel builds should get fixed by https://review.opendev.org/c/openstack/pyeclib/+/988654 -- sorry about that.",
+      "revId": "d5e2c1294b02d1b448ea05ae34043e03b0e4ec35",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
