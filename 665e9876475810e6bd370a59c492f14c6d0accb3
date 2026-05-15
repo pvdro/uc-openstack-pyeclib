@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7de199a_3a3c5028",
+        "filename": "doc/source/conf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 15343
+      },
+      "writtenOn": "2026-05-15T21:08:20Z",
+      "side": 1,
+      "message": "Should be `openstackdocs_repo_name`, no? https://github.com/openstack/openstackdocstheme/commit/7ad72dc8\n\nSimilarly elsewhere.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "665e9876475810e6bd370a59c492f14c6d0accb3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
