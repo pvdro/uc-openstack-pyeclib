@@ -24,6 +24,7 @@
 import argparse
 import os
 import random
+import threading
 import time
 
 from pyeclib import cli
@@ -36,6 +37,7 @@ def add_bench_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("-d", "--decode", action="store_true")
     cli.add_instance_args(parser, default_segment_size=2**20)
     parser.add_argument("--iterations", "-i", type=int, default=200)
+    parser.add_argument("--threads", "-t", type=int, default=1)
     parser.add_argument("--use-session", action="store_true")
 
 
@@ -69,7 +71,9 @@ def bench_command(args: argparse.Namespace) -> None:
 
         if args.encode or not args.decode:
             start = time.time()
-            if args.use_session:
+            if args.threads > 1:
+                run_encode_with_threads(instance, args, data)
+            elif args.use_session:
                 with instance.session(args.segment_size) as session:
                     run_encode(session, args, data)
             else:
@@ -80,7 +84,9 @@ def bench_command(args: argparse.Namespace) -> None:
 
         if args.decode or not args.encode:
             start = time.time()
-            if args.use_session:
+            if args.threads > 1:
+                run_decode_with_threads(instance, args, ec_type, frags)
+            elif args.use_session:
                 with instance.session(args.segment_size) as session:
                     run_decode(session, args, ec_type, frags)
             else:
@@ -99,13 +105,52 @@ def run_encode(
         _ = encoder.encode(data[i : i + args.segment_size])
 
 
+def run_encode_with_threads(
+    instance: ec_iface.ECDriver,
+    args: argparse.Namespace,
+    data: bytes,
+):
+    base, extra = divmod(args.iterations, args.threads)
+    threads = [
+        threading.Thread(
+            target=_encode_with_threads,
+            args=(
+                instance,
+                args.segment_size,
+                data,
+                base * n + min(n, extra),
+                base * (n + 1) + min(n + 1, extra),
+            ),
+            name=f"worker-{n}",
+            daemon=True,
+        ) for n in range(args.threads)
+    ]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+
+
+def _encode_with_threads(
+    instance: ec_iface.ECDriver,
+    segment_size: int,
+    data: bytes,
+    start: int,
+    end: int,
+) -> None:
+    with instance.session(segment_size) as session:
+        for i in range(start, end):
+            _ = session.encode(data[i : i + segment_size])
+
+
 def run_decode(
     decoder: ec_iface.ECDriver | core.ECLibSession | core.ECLibSessionCompat,
     args: argparse.Namespace,
     ec_type: str,
     frags: list[bytes],
+    iterations: Optional[int] = None,
 ) -> None:
-    for i in range(args.iterations):
+    for i in range(iterations if iterations is not None else args.iterations):
         data_frags = random.sample(
             frags[: args.n_data],
             args.n_data - args.unavailable,
@@ -125,6 +170,44 @@ def run_decode(
                 args.unavailable,
             )
         _ = decoder.decode(data_frags + parity_frags)
+
+
+def run_decode_with_threads(
+    instance: ec_iface.ECDriver,
+    args: argparse.Namespace,
+    ec_type: str,
+    frags: list[bytes],
+):
+    base, extra = divmod(args.iterations, args.threads)
+    threads = [
+        threading.Thread(
+            target=_decode_with_threads,
+            args=(
+                instance,
+                args,
+                ec_type,
+                frags,
+                base + (1 if n < extra else 0),
+            ),
+            name=f"worker-{n}",
+            daemon=True,
+        ) for n in range(args.threads)
+    ]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+
+
+def _decode_with_threads(
+    instance: ec_iface.ECDriver,
+    args: argparse.Namespace,
+    ec_type: str,
+    frags: list[bytes],
+    iterations: int,
+) -> None:
+    with instance.session(args.segment_size) as session:
+        run_decode(session, args, ec_type, frags, iterations)
 
 
 bench_description = "benchmark EC schemas"

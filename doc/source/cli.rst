@@ -54,6 +54,6 @@ combinations.
 
    pyeclib-backend bench [-e | --encode] [-d | --decode] [--ec-type=all]
        [--n-data=10] [--n-parity=5] [--unavailable=2] [--segment-size=1048576]
-       [--iterations=200] [--use-session]
+       [--iterations=200] [--threads=1] [--use-session]
 
 Benchmark one or more backends.
